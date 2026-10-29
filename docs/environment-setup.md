@@ -149,3 +149,34 @@ pnpm git:profile
 | `pnpm db:push` | Push pending local migrations to remote Supabase | Supabase |
 | `pnpm db:pull` | Pull remote database schema | Supabase |
 | `pnpm deploy:prod` | Deploy directory to Vercel production using `./.vercel` | Vercel |
+| `pnpm ai:doctor` | Live diagnostic benchmark for AI providers & latency | Groq, NVIDIA, Cloudflare, Gemini, Jev |
+| `pnpm test:ai` | Execute AI Gateway integration & fallback tests | Vitest |
+
+---
+
+## 8. AI Gateway & Intelligence Provider Configuration
+
+The platform integrates a dual-cognitive architecture:
+1. **System One (Fast / Deterministic)**: TypeSafe AI (Jev System One) for classified decision logic.
+2. **System Two (Generative)**: Multi-provider client cascade supporting Groq Cloud, NVIDIA NIM, Cloudflare AI Gateway & Workers AI, Google Gemini, and OpenRouter.
+
+### Required & Optional AI Variables in `.env.local`
+
+| Variable | Provider | Purpose | Where to get (Free) |
+| :--- | :--- | :--- | :--- |
+| `AI_DEFAULT_PROVIDER` | Internal | Preferred provider (`groq`, `nvidia`, `cloudflare`, `gemini`, `openrouter`, `local`) | Self-configured in `.env.local` |
+| `GROQ_API_KEY` | Groq Cloud | Ultra-fast Llama 3.3 70B inference (~500 tok/s) | [console.groq.com/keys](https://console.groq.com/keys) |
+| `NVIDIA_API_KEY` | NVIDIA NIM | H100 GPU inference for Llama 3.1 70B | [build.nvidia.com](https://build.nvidia.com) |
+| `CLOUDFLARE_AI_TOKEN` | Cloudflare | Workers AI serverless models & edge caching | [dash.cloudflare.com](https://dash.cloudflare.com) |
+| `GEMINI_API_KEY` | Google | Gemini 2.0 Flash generation | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) |
+| `TYPESAFE_API_KEY` | TypeSafe AI | Jev System One sub-100ms classifier | [typesafe.ai](https://typesafe.ai) |
+| `OPENROUTER_API_KEY` | OpenRouter | Unified aggregator fallback | [openrouter.ai/keys](https://openrouter.ai/keys) |
+
+### Verifying AI Provider Health
+Whenever you add or change keys in `.env.local`, run the health inspector:
+```powershell
+powershell -NoProfile -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; pnpm ai:doctor"
+```
+See full runbook in [`docs/infra/ai-gateway-runbook.md`](file:///c:/Users/Naween/projects/BFSU-web/docs/infra/ai-gateway-runbook.md).
+
+

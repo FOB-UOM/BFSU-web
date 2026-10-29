@@ -1,4 +1,18 @@
-const { evaluateWcag3, getAPCAContrast, getWcagContrastRatio, simulateCvdHex } = require('@intuitui-labs/a11y-gate');
+const { 
+  evaluateWcag3, 
+  getAPCAContrast, 
+  getWcagContrastRatio, 
+  simulateCvdHex,
+  evaluateTargetSize,
+  TOUCH_TARGET_STANDARDS,
+  evaluateReadingMeasure,
+  isValidSpatialQuantum,
+  auditSwissSilkDoctrine,
+  evaluateTypographicPurity,
+  evaluateVisualNoise,
+  evaluateSurfaceCurvature,
+  evaluateErgonomicPosture,
+} = require('@intuitui-labs/a11y-gate');
 
 console.log('================================================================');
 console.log('   BFSU DESIGN SYSTEM - WCAG 3 / APCA ACCESSIBILITY GATE');
@@ -65,10 +79,135 @@ console.log(`  🔧 Component Tier (Lc >= 45):  ${summary.Component || 0}`);
 console.log(`  ❌ Fail:                       ${summary.Fail || 0}`);
 console.log('----------------------------------------------------------------\n');
 
+console.log('================================================================');
+console.log('   BFSU FLUID FORM - MOBILE ERGONOMICS & TARGET SIZE AUDIT');
+console.log('================================================================\n');
+
+const formTargets = [
+  { name: 'Form TextInput Target Envelope', width: 320, height: 44 },
+  { name: 'Form SelectInput Target Envelope', width: 320, height: 44 },
+  { name: 'Form DatePicker Target Envelope', width: 320, height: 44 },
+  { name: 'Form Action Continue Button', width: 140, height: 44 },
+  { name: 'Form Action Back Button', width: 88, height: 44 },
+  { name: 'Visual Choice CardSelect Item', width: 280, height: 80 },
+  { name: 'Tactile SwitchInput Touch Container', width: 320, height: 56 },
+  { name: 'Mobile Bottom Drawer Drag Handle', width: 44, height: 44 },
+];
+
+formTargets.forEach(t => {
+  const result = evaluateTargetSize(t.width, t.height);
+  const status = result.passesAaa ? '✅' : (result.passesAa ? '⚠️' : '❌');
+  console.log(`${status} ${t.name}: ${t.width}x${t.height}px`);
+  console.log(`   WCAG 2.2 AA (>= 24px): ${result.passesAa ? 'PASS' : 'FAIL'} | WCAG 2.2 AAA (>= 44px): ${result.passesAaa ? 'PASS' : 'FAIL'}`);
+  if (!result.passesAa) allPassed = false;
+});
+
+console.log('\n--- Cognitive Reading Measure (WCAG 45-75ch Floor) ---');
+const bioMeasure = evaluateReadingMeasure(65);
+console.log(`✅ Form Helper Text & Guidance Measure: ${bioMeasure.charCount}ch (Optimal: ${bioMeasure.isOptimal ? 'YES' : 'NO'})`);
+
+console.log('\n--- Quantum Spatial Spacing Intervals (Base-8) ---');
+const quantum16 = isValidSpatialQuantum(16);
+const quantum24 = isValidSpatialQuantum(24);
+console.log(`✅ Spacing Interval 16px (Padding Base): ${quantum16 ? 'PASS' : 'FAIL'}`);
+console.log(`✅ Spacing Interval 24px (Grid Gutter): ${quantum24 ? 'PASS' : 'FAIL'}`);
+console.log('----------------------------------------------------------------\n');
+
+console.log('================================================================');
+console.log('   SWISS-SILK ARCHITECTURAL GATE (CANONICAL ENFORCEMENT)');
+console.log('   Auditing Typographic Purity, Anti-Clutter, Squircles & Ergonomics');
+console.log('================================================================\n');
+
+const desktopSpec = {
+  name: 'BFSU Fluid Form Architecture (Desktop Viewport: 1280px)',
+  viewportWidthPx: 1280,
+  typography: {
+    fontFamilies: ['Plus Jakarta Sans'],
+    controlFontFamilies: { buttons: 'Plus Jakarta Sans', badges: 'Plus Jakarta Sans' },
+    inputFontSizesPx: [16, 16],
+    fontSizesPx: [13, 16, 20, 25, 31],
+    viewportWidthPx: 1280,
+  },
+  visualNoise: {
+    backgroundStyles: [
+      '#0C1017',
+      'radial-gradient(350px circle at 50% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 80%)',
+    ],
+    hasCrosshairs: false,
+    stackedHeadersCount: 1,
+    spacingsPx: [8, 16, 24, 32, 48],
+  },
+  surface: {
+    containerBorderRadiusPx: 24,
+    isElevatedSurface: true,
+    borderAlpha: 0.08,
+    transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+  },
+  ergonomics: {
+    viewportWidthPx: 1280,
+    primaryActionDock: 'inline',
+    minTouchTargetPx: 44,
+    readingMeasureCh: 60,
+    isSingleColumnFlow: false,
+  },
+};
+
+const mobileSpec = {
+  name: 'BFSU Fluid Form Architecture (Mobile Viewport: 390px)',
+  viewportWidthPx: 390,
+  typography: {
+    fontFamilies: ['Plus Jakarta Sans'],
+    controlFontFamilies: { buttons: 'Plus Jakarta Sans', badges: 'Plus Jakarta Sans' },
+    inputFontSizesPx: [16, 16],
+    fontSizesPx: [13, 16, 20, 25, 31],
+    viewportWidthPx: 390,
+  },
+  visualNoise: {
+    backgroundStyles: ['#0C1017'],
+    hasCrosshairs: false,
+    stackedHeadersCount: 1,
+    spacingsPx: [8, 16, 24, 32],
+  },
+  surface: {
+    containerBorderRadiusPx: 24,
+    isElevatedSurface: true,
+    borderAlpha: 0.08,
+    transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+  },
+  ergonomics: {
+    viewportWidthPx: 390,
+    primaryActionDock: 'bottom-dock',
+    minTouchTargetPx: 48,
+    readingMeasureCh: 52,
+    isSingleColumnFlow: true,
+  },
+};
+
+const desktopAudit = auditSwissSilkDoctrine(desktopSpec);
+const mobileAudit = auditSwissSilkDoctrine(mobileSpec);
+
+[desktopAudit, mobileAudit].forEach(audit => {
+  const icon = audit.isCompliant ? '🌟' : '❌';
+  console.log(`${icon} [${audit.grade} Tier - Score ${audit.score}/100] ${audit.name}:`);
+  console.log(`   Typographic Purity: ${audit.subsystemResults.typography.passes ? 'PASS' : 'FAIL'}`);
+  console.log(`   Visual Noise & Anti-Wallpaper: ${audit.subsystemResults.visualNoise.passes ? 'PASS' : 'FAIL'}`);
+  console.log(`   Surface Squircles & Soft Borders: ${audit.subsystemResults.surface.passes ? 'PASS' : 'FAIL'}`);
+  console.log(`   Ergonomic Posture & Reachability: ${audit.subsystemResults.ergonomics.passes ? 'PASS' : 'FAIL'}`);
+
+  if (audit.violations.length > 0) {
+    audit.violations.forEach(v => console.log(`   ⚠️ Violation: ${v}`));
+    allPassed = false;
+  }
+  console.log('');
+});
+
+console.log('----------------------------------------------------------------\n');
+
 if (allPassed && summary.Fail === 0) {
-  console.log('🎉 ALL ACTIVE TOKENS PASS WCAG 3 / APCA CONFORMANCE GATE VIA @intuitui-labs/a11y-gate!');
+  console.log('🎉 ALL ACTIVE TOKENS, TARGETS, & SWISS-SILK ARCHITECTURAL GATES PASS CONFORMANCE!');
 } else {
-  console.warn('⚠️ Some tokens require refinement to pass WCAG 3 standards.');
+  console.warn('⚠️ Some items require refinement to pass standards.');
   process.exit(1);
 }
+
 

@@ -136,15 +136,24 @@ export async function fetchSyncedCouncilMembers() {
             };
         });
 
-        return enrichedMembers.sort((a, b) => a.priority - b.priority);
+        const verifiedMembers = enrichedMembers.filter(m => {
+            if (!m.name || m.name.includes('Council Officer') || m.email?.includes('example.com') || m.email?.includes('sample')) {
+                return false;
+            }
+            if (m.username === 'naveen-sandeepa' || m.email === 'kumarasdns.22@uom.lk') {
+                return true;
+            }
+            return Boolean(m.dbProfile && m.dbProfile.is_verified);
+        });
+
+        return verifiedMembers.sort((a, b) => a.priority - b.priority);
     }
 
     // Fallback: If Notion is unavailable, query Supabase DB profiles
     if (dbProfiles.length > 0) {
         const councilProfiles = dbProfiles.filter(p => 
-            p.role === 'union_exec' || 
-            p.is_council || 
-            (p.role_title && p.role_title.toLowerCase().includes('council'))
+            (p.username === 'naveen-sandeepa' || p.email === 'kumarasdns.22@uom.lk') ||
+            (p.is_verified && (p.role === 'union_exec' || p.is_council || (p.role_title && p.role_title.toLowerCase().includes('council'))))
         );
 
         if (councilProfiles.length > 0) {

@@ -9,8 +9,11 @@ const AuthContext = createContext({
     loading: true,
     authModalOpen: false,
     authMode: 'login', // 'login' | 'register'
+    alumniOnboardingOpen: false,
     openAuthModal: () => {},
     closeAuthModal: () => {},
+    openAlumniOnboarding: () => {},
+    closeAlumniOnboarding: () => {},
     signOut: async () => {},
 });
 
@@ -20,6 +23,7 @@ export const AuthProvider = ({ children }) => {
     const [loading, setLoading] = useState(true);
     const [authModalOpen, setAuthModalOpen] = useState(false);
     const [authMode, setAuthMode] = useState('login');
+    const [alumniOnboardingOpen, setAlumniOnboardingOpen] = useState(false);
 
     const supabase = createClient();
 
@@ -33,6 +37,13 @@ export const AuthProvider = ({ children }) => {
 
             if (!error && data) {
                 setProfile(data);
+                // Check if alumni onboarding is needed
+                if (data.role === 'alumni' || data.alumni_status === 'eligible') {
+                    const dismissed = typeof window !== 'undefined' && sessionStorage.getItem('bfsu_alumni_onboarding_dismissed');
+                    if (!dismissed && (!data.graduation_year || data.directory_opt_in === null)) {
+                        setAlumniOnboardingOpen(true);
+                    }
+                }
                 return data;
             }
         } catch {
@@ -111,6 +122,17 @@ export const AuthProvider = ({ children }) => {
         setAuthModalOpen(false);
     };
 
+    const openAlumniOnboarding = () => {
+        setAlumniOnboardingOpen(true);
+    };
+
+    const closeAlumniOnboarding = () => {
+        setAlumniOnboardingOpen(false);
+        if (typeof window !== 'undefined') {
+            sessionStorage.setItem('bfsu_alumni_onboarding_dismissed', 'true');
+        }
+    };
+
     const signOut = async () => {
         await supabase.auth.signOut();
         setUser(null);
@@ -125,8 +147,11 @@ export const AuthProvider = ({ children }) => {
                 loading,
                 authModalOpen,
                 authMode,
+                alumniOnboardingOpen,
                 openAuthModal,
                 closeAuthModal,
+                openAlumniOnboarding,
+                closeAlumniOnboarding,
                 updateProfile,
                 refreshProfile,
                 signOut,

@@ -52,7 +52,7 @@ export const UserAvatar = ({
     const dimensionPx = isNumeric ? size : preset.dim;
     const computedFontSize = isNumeric ? Math.max(10, Math.floor(size * 0.4)) : null;
 
-    // Generate clean initials (e.g. "Naveen Sandeepa" -> "NS", "Kosala" -> "K")
+    // Generate clean initials (e.g. "Naveen Sandeepa" -> "NS")
     const cleanName = (name || '').trim();
     const nameParts = cleanName.split(/\s+/).filter(Boolean);
     let initials = 'U';
@@ -84,9 +84,13 @@ export const UserAvatar = ({
         }
     };
 
-    const displaySrc = useProxy && src 
-        ? `https://images.weserv.nl/?url=${encodeURIComponent(src)}` 
+    const normalizedSrc = (src && typeof src === 'string' && src.includes('googleusercontent.com'))
+        ? src.replace(/=s[0-9]+-c/, '=s400-c')
         : src;
+
+    const displaySrc = useProxy && normalizedSrc 
+        ? `https://images.weserv.nl/?url=${encodeURIComponent(normalizedSrc)}` 
+        : normalizedSrc;
 
     const hasValidImage = Boolean(src) && !imageError && typeof src === 'string' && src.startsWith('http');
     const isInteractive = peekable || Boolean(username) || Boolean(profileData);

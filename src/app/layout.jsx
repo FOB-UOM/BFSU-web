@@ -8,6 +8,7 @@ import { ScrollToAnchor } from '../components/ScrollToAnchor';
 import { BackgroundCanvas } from '../components/BackgroundCanvas';
 import { GridBackground } from '../components/GridBackground';
 import { AuthModal } from '../components/AuthModal';
+import { AlumniOnboardingModal } from '../components/alumni/AlumniOnboardingModal';
 import { ProfilePeekProvider } from '../context/ProfilePeekContext';
 import { getOrganizationJsonLd, getWebsiteJsonLd } from '../lib/seo/schema';
 
@@ -108,8 +109,9 @@ export default function RootLayout({ children }) {
                                 <MobileBottomNav />
                             </div>
 
-                            {/* Global Authentication Modal */}
+                            {/* Global Authentication & Onboarding Modals */}
                             <AuthModal />
+                            <AlumniOnboardingModal />
                         </ProfilePeekProvider>
                     </AuthProvider>
                 </ThemeProvider>

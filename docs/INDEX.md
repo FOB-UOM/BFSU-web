@@ -18,10 +18,16 @@ All documentation adheres to the standards defined in [`docs/docs-sop.md`](file:
 
 ## 1. Documentation Index
 
-### Standards & SOPs
+### Standards & Onboarding
 * [`docs/docs-sop.md`](file:///c:/Users/Naween/projects/BFSU-web/docs/docs-sop.md): Official standard operating procedure for platform documentation, directory structure, naming conventions, and lifecycle management.
+* [`docs/onboarding.md`](file:///c:/Users/Naween/projects/BFSU-web/docs/onboarding.md): Comprehensive developer onboarding handbook covering 5-minute quickstart, scoped credentials, local fallbacks, and command reference.
+
+### Core Architecture & Component Doctrines (`docs/Core/`)
+* [`docs/Core/fluid-form-engine-guide.md`](file:///c:/Users/Naween/projects/BFSU-web/docs/Core/fluid-form-engine-guide.md): Developer guide for the Fluid Form Engine and Conversational Agent Flow, detailing 16px iOS font floors, 44px touch targets, atomic primitives, and draft state recovery.
 
 ### Architecture & System Design (`docs/architecture/`)
+* [`docs/architecture/ai-gateway-typesafe-jev-and-llm-orchestration.md`](file:///c:/Users/Naween/projects/BFSU-web/docs/architecture/ai-gateway-typesafe-jev-and-llm-orchestration.md): Specification for the BFSU AI Gateway, TypeSafe AI (Jev System One) structured decision engine, Groq/NVIDIA/Cloudflare/Gemini generative client, and semantic caching.
+* [`docs/architecture/fluid-forms-and-supabase-data-connectors.md`](file:///c:/Users/Naween/projects/BFSU-web/docs/architecture/fluid-forms-and-supabase-data-connectors.md): Architecture of the kinetic Fluid Form Engine, Conversational Agent Flow, 5-Stage Alumni Guild Application, and Supabase data connectors.
 * [`docs/architecture/information-architecture-and-mobile-navigation.md`](file:///c:/Users/Naween/projects/BFSU-web/docs/architecture/information-architecture-and-mobile-navigation.md): Restructuring of desktop mega-hubs, app-style mobile bottom navigation, postgraduate master mappings, and wild innovations.
 * [`docs/architecture/notion-operational-backplane-plan.md`](file:///c:/Users/Naween/projects/BFSU-web/docs/architecture/notion-operational-backplane-plan.md): Specification for enriched Notion databases (`Committee Members`, `Event calendar`, `Updates`), CLI evolution, and non-blocking defensive fallbacks.
 * [`docs/architecture/bi-directional-sync-engine-specification.md`](file:///c:/Users/Naween/projects/BFSU-web/docs/architecture/bi-directional-sync-engine-specification.md): Two-way sync architecture, institutional email identity resolution, forward/reverse pipelines, and error tolerance.
@@ -33,21 +39,40 @@ All documentation adheres to the standards defined in [`docs/docs-sop.md`](file:
 * [`docs/master-plan.md`](file:///c:/Users/Naween/projects/BFSU-web/docs/master-plan.md): Master architecture, Supabase authentication, database schema, and global expansion roadmap.
 
 ### Architecture Decision Records (`docs/decisions/`)
+* [`docs/decisions/2026-10-02-fluid-forms-conversational-agent-and-ai-gateway.md`](file:///c:/Users/Naween/projects/BFSU-web/docs/decisions/2026-10-02-fluid-forms-conversational-agent-and-ai-gateway.md): Architecture Decision Record for the Fluid Form Engine, Conversational Agent Flow intake, and Dual-Cognitive AI Gateway (TypeSafe Jev + Free LLMs).
 * [`docs/decisions/2026-09-24-bi-directional-notion-web-identity-ontology.md`](file:///c:/Users/Naween/projects/BFSU-web/docs/decisions/2026-09-24-bi-directional-notion-web-identity-ontology.md): Architecture Decision Record for the bi-directional Notion-to-Web identity resolution and departmental student society ontology.
+
+### Quality, Testing & Workflows (`docs/workflow/`)
+* [`docs/workflow/verification-and-testing-suite.md`](file:///c:/Users/Naween/projects/BFSU-web/docs/workflow/verification-and-testing-suite.md): Specification for the 6-Tier Quality Pyramid, chaos testing, `@intuitui-labs/a11y-gate` accessibility thresholds, and link integrity verification.
+* [`docs/workflow/branching-and-release-gates.md`](file:///c:/Users/Naween/projects/BFSU-web/docs/workflow/branching-and-release-gates.md): Git branching conventions, trunk-based delivery, and automated release gates.
 
 ### Active Plans & Current Progress (`docs/current_progress/`)
 * [`docs/current_progress/2026-09-25-zero-hardcoding-database-migration-plan.md`](file:///c:/Users/Naween/projects/BFSU-web/docs/current_progress/2026-09-25-zero-hardcoding-database-migration-plan.md): Architectural roadmap and execution strategy for eliminating scattered hardcoded data, establishing database-backed services, and deprecating static files.
 * [`docs/current_progress/web-platform-refactor-plan.md`](file:///c:/Users/Naween/projects/BFSU-web/docs/current_progress/web-platform-refactor-plan.md): 7-phase granular execution roadmap for web refactor, dynamic council rendering, mobile bottom tabs, and bi-directional forms.
 * [`docs/current_progress/2026-09-24-erd-notion-profiles-implementation-plan.md`](file:///c:/Users/Naween/projects/BFSU-web/docs/current_progress/2026-09-24-erd-notion-profiles-implementation-plan.md): Granular execution roadmap for ERD migrations, Profile Peek Modals, 3 Departmental Society pages, and Notion Hub widgets.
 
-### Infrastructure, Deployment & Environment (`docs/infra/`)
+### Infrastructure, Operations & Runbooks (`docs/infra/`)
+* [`docs/infra/ai-gateway-runbook.md`](file:///c:/Users/Naween/projects/BFSU-web/docs/infra/ai-gateway-runbook.md): Master operational runbook for the AI Gateway, free API key acquisition, `pnpm ai:doctor` benchmarking, and zero-breakage fallbacks.
 * [`docs/deployment.md`](file:///c:/Users/Naween/projects/BFSU-web/docs/deployment.md): Vercel edge deployment and Cloudflare DNS setup.
-* [`docs/environment-setup.md`](file:///c:/Users/Naween/projects/BFSU-web/docs/environment-setup.md): Local developer environment configuration and dependency orchestration.
+* [`docs/environment-setup.md`](file:///c:/Users/Naween/projects/BFSU-web/docs/environment-setup.md): Local developer environment configuration, scoped credentials, and multi-provider AI env variables.
 * [`docs/tooling.md`](file:///c:/Users/Naween/projects/BFSU-web/docs/tooling.md): Development scripts and command-line tools.
 
 ---
 
 ## 2. Chronological Changelog
+
+### 2026-10-02
+* **Fluid Form Engine & Conversational Agent Flow Launch**:
+  - Engineered atomic kinetic primitives (`FormField`, `TextInput`, `SelectInput`, `CardSelect`, `TagCloudSelect`, `SwitchInput`, `DatePicker`, `FileUpload`) with 16px mobile font floors (iOS auto-zoom immune) and 44px min touch envelopes.
+  - Implemented the **Conversational Agent Flow Form Engine** ([`AgenticFlowForm.jsx`](file:///c:/Users/Naween/projects/BFSU-web/src/components/forms/AgenticFlowForm.jsx) and [`AgenticAlumniFlow.jsx`](file:///c:/Users/Naween/projects/BFSU-web/src/components/alumni/AgenticAlumniFlow.jsx)) featuring 3-dot typing indicators, dynamic prompt personalization, single-click auto-advancing choice pills, auto-scroll, and click-to-edit history.
+  - Deployed the **5-Stage Comprehensive Alumni Guild Application** ([`ComprehensiveAlumniWizard.jsx`](file:///c:/Users/Naween/projects/BFSU-web/src/components/alumni/ComprehensiveAlumniWizard.jsx)) across both modal and dedicated standalone route [`/alumni/register`](file:///c:/Users/Naween/projects/BFSU-web/src/app/alumni/register/page.jsx).
+* **Dual-Cognitive AI Gateway & TypeSafe Jev Integration**:
+  - Implemented System One structured decision engine via **TypeSafe AI (Jev)** (`Noul`, `Choice`, `Score`) with sub-100ms latency and spam filtering.
+  - Engineered multi-provider generative client supporting **Groq Cloud** (~500 tok/s free), **NVIDIA NIM** (H100s via `build.nvidia.com`), **Cloudflare Workers AI & AI Gateway** (10,000 free neurons/day + free semantic caching), **Google Gemini** (2.0 Flash), and **OpenRouter**, with 100% deterministic local fallbacks.
+  - Added **"✨ Polish with AI"** button to the alumni advice / words of wisdom textarea in Step 5.
+  - Built the live diagnostic health inspector [`scripts/doctor-ai.mjs`](file:///c:/Users/Naween/projects/BFSU-web/scripts/doctor-ai.mjs) (`pnpm ai:doctor`).
+* **Quality & Verification Pyramid Gating**:
+  - Established 6-tier automated test suite: `pnpm test:forms` (50 tests), `pnpm test:chaos` (11 stress tests), `pnpm test:ai` (18 AI tests), `pnpm test:links` (61 link security tests), `pnpm test:a11y` (`@intuitui-labs/a11y-gate` WCAG 2.2 AAA & APCA), `pnpm typecheck` (0 errors), and `pnpm build` (53 Next.js routes).
 
 ### 2026-09-28
 * **Production Live Deployment & Error 1000 Resolution**:

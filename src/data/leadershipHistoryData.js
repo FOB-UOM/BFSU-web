@@ -27,35 +27,7 @@ export const unionPillars = [
     }
 ];
 
-export const pastLeadershipSessions = [
-    {
-        session: "2024–2025",
-        president: "Charith Wijesinghe",
-        secretary: "Sachini Gamage",
-        juniorTreasurer: "Kavindu Weerasinghe",
-        keyInitiative: "Inauguration of Inter-University Quantitative Analytics Hackathon & Canteen Subsidy Reform",
-        alumniRole: "Associate Consultant at McKinsey & Co • DL Research Author",
-        profileLink: "/alumni"
-    },
-    {
-        session: "2023–2024",
-        president: "Hasitha Senanayake",
-        secretary: "Kavindi Jayawardena",
-        juniorTreasurer: "Ruvin Perera",
-        keyInitiative: "Establishment of Industry Mentorship Portal & Digital Examination Welfare Program",
-        alumniRole: "Senior Risk Analyst at HSBC Global • DL Research Author",
-        profileLink: "/alumni"
-    },
-    {
-        session: "2022–2023",
-        president: "Dilshan Mendis",
-        secretary: "Nimasha Fernando",
-        juniorTreasurer: "Chathura Dias",
-        keyInitiative: "Foundational Undergraduate Research Fellowship & Faculty Library Modernization",
-        alumniRole: "Enterprise Solutions Lead at WSO2 • DL Research Author",
-        profileLink: "/alumni"
-    }
-];
+export const pastLeadershipSessions = [];
 
 export const facultyCharter = {
     establishedYear: 2017,

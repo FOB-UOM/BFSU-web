@@ -1,3 +1,6 @@
 allowBuilds:
   esbuild: true
+  puppeteer: set this to true or false
   workerd: true
+overrides:
+  '@intuitui-labs/a11y-gate': link:../../../../projects/packages/a11y-gate

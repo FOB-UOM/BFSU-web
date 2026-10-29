@@ -815,43 +815,51 @@ export const AboutUs = ({
                     </div>
 
                     <div className="space-y-6">
-                        {pastLeadershipSessions.map((item, idx) => (
-                            <div 
-                                key={idx}
-                                className="p-8 border border-[var(--border)] bg-[var(--bg-surface)] rounded-sm shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-[#C59B27]/60 transition-colors"
-                            >
-                                <div className="max-w-2xl">
-                                    <div className="flex flex-wrap items-center gap-3 mb-2 font-mono text-xs font-bold">
-                                        <span className="px-2.5 py-1 bg-[#C59B27]/10 text-[#C59B27] rounded-sm tracking-wider">
-                                            {item.session}
-                                        </span>
-                                        <div className="inline-flex items-center gap-1.5 text-[var(--text-primary)]">
-                                            <UserAvatar name={item.president} size="xs" peekable={true} role="alumni" />
-                                            <span>Pres. {item.president}</span>
-                                        </div>
-                                        <span className="text-[#C59B27]">•</span>
-                                        <div className="inline-flex items-center gap-1.5 text-[var(--text-primary)]">
-                                            <UserAvatar name={item.secretary} size="xs" peekable={true} role="alumni" />
-                                            <span>Sec. {item.secretary}</span>
-                                        </div>
-                                    </div>
-                                    <p className="text-sm font-medium text-[var(--text-secondary)] leading-relaxed mb-3">
-                                        {item.keyInitiative}
-                                    </p>
-                                    <div className="font-mono text-xs font-semibold text-[var(--text-muted)]">
-                                        {item.alumniRole}
-                                    </div>
-                                </div>
-
-                                <Link 
-                                    href={item.profileLink} 
-                                    className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[var(--text-primary)] hover:text-[#C59B27] inline-flex items-center gap-2 flex-shrink-0"
-                                >
-                                    <span>Alumni Record</span>
-                                    <ArrowUpRight size={13} />
-                                </Link>
+                        {pastLeadershipSessions.length === 0 ? (
+                            <div className="p-8 text-center border border-dashed border-[var(--border)] rounded-sm">
+                                <p className="font-mono text-xs text-[var(--text-muted)] uppercase tracking-wider">
+                                    Archival historical leadership records currently being verified from official faculty gazettes.
+                                </p>
                             </div>
-                        ))}
+                        ) : (
+                            pastLeadershipSessions.map((item, idx) => (
+                                <div 
+                                    key={idx}
+                                    className="p-8 border border-[var(--border)] bg-[var(--bg-surface)] rounded-sm shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-[#C59B27]/60 transition-colors"
+                                >
+                                    <div className="max-w-2xl">
+                                        <div className="flex flex-wrap items-center gap-3 mb-2 font-mono text-xs font-bold">
+                                            <span className="px-2.5 py-1 bg-[#C59B27]/10 text-[#C59B27] rounded-sm tracking-wider">
+                                                {item.session}
+                                            </span>
+                                            <div className="inline-flex items-center gap-1.5 text-[var(--text-primary)]">
+                                                <UserAvatar name={item.president} size="xs" peekable={true} role="alumni" />
+                                                <span>Pres. {item.president}</span>
+                                            </div>
+                                            <span className="text-[#C59B27]">•</span>
+                                            <div className="inline-flex items-center gap-1.5 text-[var(--text-primary)]">
+                                                <UserAvatar name={item.secretary} size="xs" peekable={true} role="alumni" />
+                                                <span>Sec. {item.secretary}</span>
+                                            </div>
+                                        </div>
+                                        <p className="text-sm font-medium text-[var(--text-secondary)] leading-relaxed mb-3">
+                                            {item.keyInitiative}
+                                        </p>
+                                        <div className="font-mono text-xs font-semibold text-[var(--text-muted)]">
+                                            {item.alumniRole}
+                                        </div>
+                                    </div>
+
+                                    <Link 
+                                        href={item.profileLink} 
+                                        className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[var(--text-primary)] hover:text-[#C59B27] inline-flex items-center gap-2 flex-shrink-0"
+                                    >
+                                        <span>Alumni Record</span>
+                                        <ArrowUpRight size={13} />
+                                    </Link>
+                                </div>
+                            ))
+                        )}
                     </div>
                 </section>
 

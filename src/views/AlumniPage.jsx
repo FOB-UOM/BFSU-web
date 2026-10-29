@@ -28,11 +28,12 @@ import {
     Search,
     MessageSquare,
     Mail,
-    Eye
+    Eye,
+    Award
 } from 'lucide-react';
 
 export const AlumniPage = () => {
-    const { user, profile, openAuthModal } = useAuth();
+    const { user, profile, openAuthModal, openAlumniOnboarding } = useAuth();
     const { openPeek } = useProfilePeek();
     const [loginModalOpen, setLoginModalOpen] = useState(false);
     const [inviteModalOpen, setInviteModalOpen] = useState(false);
@@ -145,24 +146,71 @@ export const AlumniPage = () => {
 
                     {/* Header Action Buttons */}
                     <div className="flex flex-wrap items-center gap-3">
-                        <button
-                            onClick={() => setInviteModalOpen(true)}
-                            className="bg-[#C59B27] hover:bg-[#8E6F18] text-black px-4 py-3 font-mono text-xs font-bold uppercase tracking-[0.16em] transition-all inline-flex items-center gap-2 shadow-sm rounded-sm cursor-pointer"
+                        <Link
+                            href="/alumni/register"
+                            className="bg-[#C59B27] hover:bg-[#DDB748] active:bg-[#B38B20] text-black px-4 py-3 font-mono text-xs font-bold uppercase tracking-[0.16em] transition-all inline-flex items-center gap-2 shadow-[0_0_15px_rgba(212,175,55,0.25)] rounded-sm cursor-pointer"
                         >
-                            <UserPlus size={15} />
-                            <span>Invite Batch / Members</span>
-                        </button>
+                            <Award size={15} />
+                            <span>Join Alumni Guild</span>
+                        </Link>
+
+                        {user && (
+                            <button
+                                onClick={() => openAlumniOnboarding?.()}
+                                className="bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border)] px-4 py-3 font-mono text-xs font-bold uppercase tracking-[0.16em] transition-all inline-flex items-center gap-2 shadow-sm rounded-sm cursor-pointer"
+                            >
+                                <Sparkles size={15} className="text-[#C59B27]" />
+                                <span>Quick Credentials</span>
+                            </button>
+                        )}
 
                         <button
-                            id="linkedin-auth"
-                            onClick={() => setLoginModalOpen(true)}
-                            className="bg-[#0077B5] hover:bg-[#005E93] text-white px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.16em] transition-all inline-flex items-center gap-2.5 shadow-sm rounded-sm cursor-pointer"
+                            onClick={() => setInviteModalOpen(true)}
+                            className="bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border)] px-4 py-3 font-mono text-xs font-bold uppercase tracking-[0.16em] transition-all inline-flex items-center gap-2 shadow-sm rounded-sm cursor-pointer"
                         >
-                            <span className="font-black text-sm bg-white text-[#0077B5] px-1 rounded-sm leading-none py-0.5">in</span>
-                            <span>Sign In with LinkedIn</span>
+                            <UserPlus size={15} />
+                            <span>Invite Batch</span>
                         </button>
+
+                        {!user && (
+                            <button
+                                id="linkedin-auth"
+                                onClick={() => setLoginModalOpen(true)}
+                                className="bg-[#0077B5] hover:bg-[#005E93] text-white px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.16em] transition-all inline-flex items-center gap-2.5 shadow-sm rounded-sm cursor-pointer"
+                            >
+                                <span className="font-black text-sm bg-white text-[#0077B5] px-1 rounded-sm leading-none py-0.5">in</span>
+                                <span>Sign In</span>
+                            </button>
+                        )}
                     </div>
                 </div>
+
+                {/* Alumni Onboarding Prompt Banner (for logged-in members with pending credentials) */}
+                {user && (!profile?.graduation_year || !profile?.current_company) && (
+                    <div className="mb-10 p-5 rounded-sm border border-[#C59B27]/40 bg-[#C59B27]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-form-slide-next">
+                        <div className="flex items-start sm:items-center gap-3.5">
+                            <div className="p-2.5 rounded-sm bg-[#C59B27] text-[#0C1017] shrink-0 shadow-sm">
+                                <Award size={20} />
+                            </div>
+                            <div>
+                                <h4 className="text-sm font-sans font-bold text-[var(--text-primary)]">
+                                    Alumni Guild Credential Verification Pending
+                                </h4>
+                                <p className="text-xs text-[var(--text-muted)] font-sans mt-0.5">
+                                    Your batch, department, and mentorship preferences have not been synchronized. Complete the quick 3-step credentialing form to activate your live directory badge.
+                                </p>
+                            </div>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={() => openAlumniOnboarding?.()}
+                            className="px-4 py-2.5 bg-[#C59B27] hover:bg-[#DDB748] text-[#0C1017] font-mono text-xs font-bold uppercase tracking-wider rounded-sm shrink-0 transition-all cursor-pointer shadow-sm flex items-center justify-center gap-1.5"
+                        >
+                            <span>Verify Credentials</span>
+                            <ArrowUpRight size={14} />
+                        </button>
+                    </div>
+                )}
 
                 {/* 3 Core Pillars */}
                 <div id="fellowship" className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 scroll-mt-24">

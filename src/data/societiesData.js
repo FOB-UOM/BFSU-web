@@ -52,32 +52,7 @@ export const departmentalSocieties = [
             eventsPerYear: "6 Major Symposia & Hackathons",
             notionPages: "45+ Knowledge Repositories"
         },
-        executiveBoard: [
-            {
-                name: "Yasitha Sandakelum",
-                role: "President",
-                username: "yasitha-sandakelum",
-                batch: "Batch '21",
-                email: "president.soba@uom.lk",
-                headline: "Data Science & Supply Chain Optimization Enthusiast"
-            },
-            {
-                name: "Kosala Madushanka",
-                role: "Vice President",
-                username: "kosala-madushanka",
-                batch: "Batch '22",
-                email: "vp.soba@uom.lk",
-                headline: "Predictive Analytics & Financial Engineering Researcher"
-            },
-            {
-                name: "Senura Niduk",
-                role: "Secretary",
-                username: "senura-niduk",
-                batch: "Batch '22",
-                email: "secretary.soba@uom.lk",
-                headline: "Operations Research & Enterprise Data Systems"
-            }
-        ],
+        executiveBoard: [],
         initiatives: [
             {
                 title: "DataSphere Inter-University Hackathon",
@@ -132,28 +107,12 @@ export const departmentalSocieties = [
         },
         executiveBoard: [
             {
-                name: "Miyuranga Rajakaruna",
-                role: "President",
-                username: "miyuranga-rajakaruna",
-                batch: "Batch '21",
-                email: "rajakarunarhmym.22@uom.lk",
-                headline: "Quantitative Analyst & Risk Management Fellow"
-            },
-            {
                 name: "Naveen Sandeepa",
                 role: "Vice President & Lead Architect",
                 username: "naveen-sandeepa",
                 batch: "Batch '22",
                 email: "kumarasdns.22@uom.lk",
                 headline: "Financial Analytics & Platform Engineer"
-            },
-            {
-                name: "Mayuri Lakshani",
-                role: "Secretary",
-                username: "mayuri-lakshani",
-                batch: "Batch '22",
-                email: "secretary.fsmss@uom.lk",
-                headline: "Supply Chain Optimization & Econometrics Researcher"
             }
         ],
         initiatives: [
@@ -208,32 +167,7 @@ export const departmentalSocieties = [
             eventsPerYear: "8 Corporate Forums & Visits",
             notionPages: "50+ Strategy Guides"
         },
-        executiveBoard: [
-            {
-                name: "Prageeth Harshana",
-                role: "President",
-                username: "prageeth-harshana",
-                batch: "Batch '21",
-                email: "president.bpmss@uom.lk",
-                headline: "Enterprise Systems Architect & Digital Strategist"
-            },
-            {
-                name: "Warsha Julige",
-                role: "Secretary",
-                username: "warsha-julige",
-                batch: "Batch '22",
-                email: "secretary.bpmss@uom.lk",
-                headline: "Technology Innovation Management & Product Operations"
-            },
-            {
-                name: "Poorna Lakshan",
-                role: "Vice President",
-                username: "poorna-lakshan",
-                batch: "Batch '22",
-                email: "vp.bpmss@uom.lk",
-                headline: "Cloud Architectures & Business Process Systems"
-            }
-        ],
+        executiveBoard: [],
         initiatives: [
             {
                 title: "TechInno Annual Industry Symposium",
