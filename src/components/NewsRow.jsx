@@ -7,7 +7,7 @@ import { formatDate, langOf } from '../utils/format';
 /** Editorial list row for a news item (used on Home and /news). */
 export const NewsRow = ({ item, compact = false }) => {
     const Icon = getIcon(item.icon);
-    const date = item.dateLabel || formatDate(item.isoDate);
+    const date = item.dateLabel || formatDate(item.publishedDate || item.isoDate);
     return (
         <article className="group relative flex gap-5 border-b border-bfsu-line py-7 transition-colors first:pt-0 last:border-b-0 sm:gap-7">
             <span
@@ -20,6 +20,7 @@ export const NewsRow = ({ item, compact = false }) => {
                 <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-wider">
                     <span className="rounded-full border border-bfsu-line-strong px-3 py-0.5 text-bfsu-gold-text">{item.category}</span>
                     {date && <span className="text-bfsu-muted">{date}</span>}
+                    {item.society && <span className="text-bfsu-muted">· {item.society}</span>}
                 </div>
                 <h3 lang={langOf(item.title)} className={`font-semibold leading-snug text-bfsu-ink ${compact ? 'text-lg' : 'text-xl sm:text-2xl'}`}>
                     <Link

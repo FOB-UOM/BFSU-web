@@ -5,9 +5,10 @@ import { Container } from './ui/Container';
 import { Typography } from './ui/Typography';
 import { RichContent } from './ui/RichContent';
 import { langOf } from '../utils/format';
+import { YouTubeEmbed } from './ui/YouTubeEmbed';
 
 /** Shared layout for a single news article or event page. */
-export const ArticleLayout = ({ backTo, backLabel, meta, title, cover, gallery = [], blocks, source }) => {
+export const ArticleLayout = ({ backTo, backLabel, meta, title, cover, coverCredit, gallery = [], blocks, source, sources = [], youtubeIds = [], published }) => {
     const images = gallery.length > 0 ? gallery : cover ? [cover] : [];
     // Don't repeat the source link if the body already links to it
     const sourceInBody = source && blocks.some((b) => b.type === 'link' && b.url === source.url);
@@ -61,6 +62,37 @@ export const ArticleLayout = ({ backTo, backLabel, meta, title, cover, gallery =
                 )}
 
                 <RichContent blocks={blocks} />
+
+                {coverCredit && images.length > 0 && (
+                    <p className="mt-4 text-xs text-bfsu-muted">Image: {coverCredit}</p>
+                )}
+
+                {youtubeIds.length > 0 && (
+                    <section aria-label="Videos" className="mt-12 grid gap-6">
+                        {youtubeIds.map((id, i) => (
+                            <YouTubeEmbed key={id} id={id} title={`${title}${youtubeIds.length > 1 ? ` — video ${i + 1}` : ''}`} poster={i === 0 && cover && cover.endsWith('.jpg') && cover.includes('thumb') ? cover : undefined} />
+                        ))}
+                    </section>
+                )}
+
+                {sources.length > 0 && (
+                    <div className="mt-10 border-t border-bfsu-line pt-6 text-sm text-bfsu-muted">
+                        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-bfsu-gold-text">Sources</p>
+                        <ul className="space-y-2">
+                            {sources.map((src) => (
+                                <li key={src.url}>
+                                    <a href={src.url} target="_blank" rel="noopener noreferrer" className="link-underline inline-flex items-center gap-1.5 font-semibold text-bfsu-ink hover:text-bfsu-gold-text">
+                                        {src.label}
+                                        <ExternalLink size={14} aria-hidden="true" />
+                                        <span className="sr-only"> (opens in a new tab)</span>
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
+
+                {published && <p className="mt-6 text-xs text-bfsu-muted">Published {published}</p>}
 
                 {source && !sourceInBody && (
                     <p className="mt-10 border-t border-bfsu-line pt-6 text-sm text-bfsu-muted">

@@ -16,14 +16,15 @@ export const WelcomeSection = () => (
                 <Reveal delay={100} className="lg:col-span-5">
                     <figure className="overflow-hidden rounded-2xl border border-bfsu-line shadow-lift">
                         <img
-                            src="/images/faculty.webp"
-                            alt="The Faculty of Business building at the University of Moratuwa, seen through palm trees from the campus path."
-                            width="900"
-                            height="900"
+                            src="/images/campus/fob-building.webp"
+                            alt="The Faculty of Business building at the University of Moratuwa among trees."
+                            width="1140"
+                            height="400"
                             loading="lazy"
                             decoding="async"
-                            className="aspect-[4/5] w-full object-cover"
+                            className="aspect-[4/5] w-full object-cover object-[30%_50%]"
                         />
+                        <figcaption className="border-t border-bfsu-line bg-bfsu-surface px-4 py-2 text-xs text-bfsu-muted">Photo: Faculty of Business, University of Moratuwa (uom.lk/business)</figcaption>
                     </figure>
                 </Reveal>
             </div>

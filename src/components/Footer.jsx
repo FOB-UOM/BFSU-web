@@ -15,7 +15,7 @@ export const Footer = () => {
     return (
         <footer className="border-t border-bfsu-line bg-bfsu-subtle/60 pb-10 pt-16 sm:pt-20">
             <Container>
-                <Grid cols={1} md={2} lg={4} gap={12} className="mb-14">
+                <Grid cols={1} md={2} lg={4} gap={12} className="mb-12">
                     <div>
                         <div className="mb-5 flex items-center gap-3">
                             <img src="/images/logo.png" alt="" width="44" height="44" loading="lazy" className="h-11 w-11 object-contain" />
@@ -27,7 +27,7 @@ export const Footer = () => {
                         <p className="text-sm leading-relaxed text-bfsu-muted">{siteConfig.footerBlurb}</p>
                         {anniversary.enabled && (
                             <Link
-                                to="/#anniversary"
+                                to="/10-years"
                                 className="mt-5 inline-flex items-center gap-2 rounded-full border border-bfsu-line-strong px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-bfsu-gold-text transition-colors hover:bg-bfsu-btn hover:text-bfsu-btn-fg"
                             >
                                 {anniversary.pill}
@@ -94,6 +94,7 @@ export const Footer = () => {
                     </div>
                 </Grid>
 
+                <p className="mx-auto mb-8 max-w-3xl text-center text-xs leading-relaxed text-bfsu-muted">{siteConfig.disclaimer}</p>
                 <div className="flex flex-col items-center justify-between gap-4 border-t border-bfsu-line pt-8 text-center md:flex-row md:text-left">
                     <p className="text-sm text-bfsu-muted">
                         &copy; {new Date().getFullYear()} {siteConfig.shortName} · {siteConfig.name}, {siteConfig.university}. All rights reserved.

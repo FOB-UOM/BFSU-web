@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // SITE CONFIG — union name, hero copy, faculty/union descriptions, anniversary
-// announcement, social links and contact-form settings.
+// announcement, social links and contact details.
 // Plain data only: do NOT import anything in this file.
 // Instructions: CONTENT_UPDATE_GUIDE.md
 // ─────────────────────────────────────────────────────────────────────────────
@@ -11,7 +11,7 @@ export const siteConfig = {
     university: 'University of Moratuwa',
     url: 'https://bfsu-uom.lk',
     description:
-        "The Business Faculty Students' Union represents the students of the Faculty of Business, University of Moratuwa — news, events, student resources and the committee.",
+        "The Business Faculty Students' Union represents the students of the Faculty of Business, University of Moratuwa — academics, societies, news, events, careers and student resources.",
 
     hero: {
         titleLine1: 'Business Faculty',
@@ -32,19 +32,21 @@ export const siteConfig = {
             'The Business Faculty Students’ Union represents the students of the Faculty of Business, University of Moratuwa. The union works to support student welfare, encourage leadership, and create opportunities for personal and professional development. It organizes academic programs, networking events, social activities, and community projects that help students build connections and gain real-world experience. The union also acts as a bridge between students and the faculty, ensuring that student voices are heard and their needs are addressed.',
     },
 
-    // ── 10th anniversary announcement ────────────────────────────────────────
-    // Shown as a pill in the Hero, a band on the Home page and a line in the footer.
-    // Set enabled:false to hide everywhere. Do NOT add a date until the union has
-    // officially confirmed it: put it in `date` (free text, e.g. "14 March 2027") and
-    // it will appear automatically.
+    // ── 10th anniversary (2017–2027) ─────────────────────────────────────────
+    // `statutoryDate` is VERIFIED: the Faculty of Business was established by Gazette
+    // Extraordinary No. 2005/12 on 8 February 2017, so its 10th anniversary falls on
+    // 8 February 2027. The date of the OFFICIAL CELEBRATION is not announced yet:
+    // keep `celebrationDate: null` until the Dean's Office / BFSU confirms it
+    // (free text, e.g. "14 March 2027"). Set enabled:false to hide the banner everywhere.
     anniversary: {
         enabled: true,
-        pill: '10th Anniversary · Coming soon',
-        eyebrow: 'A milestone ahead',
+        pill: '10 years · 2017–2027',
+        eyebrow: 'Faculty of Business · 2017–2027',
         heading: '10th Anniversary',
-        status: 'Coming soon',
-        body: 'Dates and details will be announced here and on our official pages as soon as they are confirmed.',
-        date: null,
+        status: 'Celebration details coming soon',
+        body: 'The Faculty of Business was established on 8 February 2017. Dates and details of the anniversary celebrations will be announced here and on our official pages as soon as they are confirmed.',
+        statutoryDate: '2027-02-08',
+        celebrationDate: null,
     },
 
     social: {
@@ -53,24 +55,27 @@ export const siteConfig = {
             label: 'LinkedIn',
             url: 'https://www.linkedin.com/company/business-faculty-students-union-university-of-moratuwa/',
         },
+        facultyFacebook: { label: 'Faculty of Business on Facebook', url: 'https://www.facebook.com/business.mrt' },
     },
 
-    // ── Contact page ─────────────────────────────────────────────────────────
-    // The destination mailbox is NOT stored here: it lives in the CONTACT_TO_EMAIL
-    // environment variable on Vercel so it never appears in the public repository.
-    // `publicEmail` is optional — set it only if the union wants an address printed on the page.
+    // ── Contact ──────────────────────────────────────────────────────────────
+    // No form, no backend, no environment variables. The page shows this address with a
+    // mailto link and a copy button. CONFIRM the address with the union before launch.
     contact: {
-        publicEmail: null,
-        subjects: [
-            { value: 'general', label: 'General enquiry' },
-            { value: 'events', label: 'Events & collaboration' },
-            { value: 'sponsorship', label: 'Sponsorship & partnerships' },
-            { value: 'feedback', label: 'Feedback or suggestion' },
-            { value: 'website', label: 'Website issue' },
-            { value: 'media', label: 'Media & press' },
-        ],
-        limits: { nameMax: 80, emailMax: 120, messageMin: 10, messageMax: 2000 },
+        email: 'bfsu.uom@gmail.com',
+        feedbackFormUrl: 'https://forms.gle/uPNxwgi6P3wp8HAA8',
+        faculty: {
+            name: "Dean's Office, Faculty of Business",
+            email: 'dean-fob@uom.lk',
+            phone: '+94 11 2640260',
+            phoneHref: 'tel:+94112640260',
+            address: 'Bandaranayake Mawatha, Katubedda, Moratuwa 10400, Sri Lanka',
+        },
     },
+
+    // Shown in the footer and on pages that reuse faculty imagery.
+    disclaimer:
+        "This is the website of the Business Faculty Students' Union (BFSU), a student-managed body. It is not the official website of the University of Moratuwa or the Faculty of Business. Official notices are published at uom.lk/business.",
 
     footerBlurb:
         'Empowering the next generation of business leaders through innovation, leadership, and community development at the University of Moratuwa.',

@@ -11,6 +11,12 @@ import { SingleNewsPage } from './pages/SingleNewsPage';
 import { EventsPage } from './pages/EventsPage';
 import { SingleEventPage } from './pages/SingleEventPage';
 import { ContactPage } from './pages/ContactPage';
+import { AcademicsPage } from './pages/AcademicsPage';
+import { DepartmentPage } from './pages/DepartmentPage';
+import { SocietiesPage } from './pages/SocietiesPage';
+import { CareersPage } from './pages/CareersPage';
+import { ResourcesPage } from './pages/ResourcesPage';
+import { TenYearsPage } from './pages/TenYearsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 function App() {
@@ -35,6 +41,12 @@ function App() {
                             <Route path="/news/:slug" element={<SingleNewsPage />} />
                             <Route path="/events" element={<EventsPage />} />
                             <Route path="/events/:slug" element={<SingleEventPage />} />
+                            <Route path="/academics" element={<AcademicsPage />} />
+                            <Route path="/academics/:dept" element={<DepartmentPage />} />
+                            <Route path="/societies" element={<SocietiesPage />} />
+                            <Route path="/careers" element={<CareersPage />} />
+                            <Route path="/resources" element={<ResourcesPage />} />
+                            <Route path="/10-years" element={<TenYearsPage />} />
                             <Route path="/contact" element={<ContactPage />} />
                             <Route path="*" element={<NotFoundPage />} />
                         </Routes>

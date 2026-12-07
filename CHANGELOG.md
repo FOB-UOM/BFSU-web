@@ -1,26 +1,24 @@
 # Changelog
 
-## Unreleased: theme, anniversary and contact upgrade
+## V2: Faculty portal expansion (unreleased)
 
 ### Added
-- Light, Dark and System themes with no flash on load; three-way toggle in the navbar and mobile menu.
-- "10th Anniversary · Coming soon" pill, Home band and footer line, with no invented date; controlled from `siteConfig.anniversary`.
-- `/contact` page and `/api/contact` serverless endpoint (Resend email, Cloudflare Turnstile, honeypot, time trap, rate limit, validation).
-- Centralised data files: `siteConfig`, `linksData`, `committeeData` (with handover steps), structured `newsData` and `eventsData`.
-- `npm run validate`, `npm test`, `npm run check`.
-- 404 page, skip-to-content link, route-change focus handling, per-page titles.
-- Scroll reveal, button arrow shift, card lift and link underline micro-interactions, all disabled under `prefers-reduced-motion`.
-- Security headers and CSP in `vercel.json`; SPA rewrite that no longer swallows `/api`.
-- Social preview image and meta tags.
+- **Academics**: `/academics` (programme facts, specialisation comparison table) and `/academics/ds|im|mot` (focus areas, minors, postgraduate programmes, CFA affiliation, heads, official links, resources, society).
+- **Societies** `/societies`: BFSU, SOBA, FSS, BPMSS, Business Research Unit and seven university partner clubs, with verified links only. Flagships: SOBHA, CBA Forum, Finnovate, FinChron, Abhimantra, Capital Market Video Series.
+- **Career Hub** `/careers`: 24 verified listings + 2 scholarships; BA/BPM/FSM and type filters; automatic expiry in Sri Lanka time; urgency badges; last-verified dates; 16 permanent portals.
+- **Student resources** `/resources`: 31 links filterable by department, intake and type; counsellor and UGS contacts.
+- **10 years** `/10-years` + Home band: verified timeline 1998-2027, four Deans, live day count to 8 Feb 2027.
+- **News & events**: department, society, category and year filters (URL-persisted); event date vs published date shown separately; sources list; image credits; privacy-friendly YouTube embeds; 13 new verified items alongside all existing ones.
+- Home: hero with portal doors, departments ledger, careers teaser, societies, authentic faculty photo.
+- Navbar "More" menu; footer links and independence disclaimer.
+- `npm run validate` extended (dates, URLs, filters, permissions warnings); 11 unit tests; `qa/` Playwright + axe scripts.
 
 ### Changed
-- Content moved from HTML strings to structured blocks rendered safely (no `dangerouslySetInnerHTML`). Existing English, Sinhala and Tamil text preserved character for character.
-- Images converted to WebP (about 2.6 MB of page JPEGs reduced to roughly 0.6 MB); logo optimised.
-- Inner pages no longer use a fixed 1.25 MB background photo.
-- Responsive navigation, spacing and typography; self-hosted Outfit font.
-- Committee shown as structured data instead of a poster image.
+- Contact page: direct email, copy button, social links, faculty and society contacts, feedback form link.
+- About: committee shown as the poster only (no names or profile cards in code); `pendingUpdate` notice for the owner-flagged outdated poster.
+- Artificial faculty image replaced by an authentic photograph.
+- CSP tightened (no Cloudflare; YouTube-nocookie only); `form-action 'none'`.
+- Existing 6 events and 3 news items keep their text unchanged; they only gained `department`, `society` and (events) `category` fields.
 
-### Fixed
-- Dependency vulnerabilities (`npm audit` now 0).
-- `lucide-react` listed as a dev dependency but used at runtime.
-- Broken or non-HTTPS external links, missing `lang` attributes, low-contrast text, missing focus styles, unreliable Tailwind classes built from template strings.
+### Removed
+- Resend/Turnstile contact backend, its API routes, tests, validation code and env example. The site now needs zero secrets.

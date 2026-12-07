@@ -14,13 +14,184 @@
 //  • reviewed  : MUST be true for an item to appear on the site. AI-drafted items start as false
 //                and are flipped to true only by a human editor after checking them.
 //  • showOnHome: false hides it from the Home preview but keeps it on /news.
+//  • department : "Faculty-wide" | "DS" | "IM" | "MOT"; society: "BFSU" | "SOBA" | "FSS" | "BPMSS" | "BRU" | other text (filters on /news).
+//  • publishedDate : when the notice was published (YYYY-MM-DD). eventDate (optional) : the date of the thing it reports. Keep them separate.
+//  • sources : [{ label, url }] links shown under the article.
 // Do NOT import anything in this file. It must stay plain data.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const newsData =
 [
     {
+        "slug": "ugs-exam-timetables-dec-2026",
+        "department": "Faculty-wide",
+        "society": "UGS Division",
+        "title": "Rescheduled examination timetable (1 Dec 2026) and Semester 2, 4, 6 and 8 schedules",
+        "isoDate": "2026-12-01",
+        "publishedDate": "2026-12-01",
+        "category": "Academic",
+        "summary": "Updated examination timetables are published on the Undergraduate Studies portal.",
+        "icon": "calendar",
+        "cover": null,
+        "gallery": [],
+        "blocks": [
+            {
+                "type": "paragraph",
+                "text": "Updated examination timetables for Semesters 2, 4, 6 and 8, together with the rescheduled timetable for 1 December 2026, are published on the Undergraduate Studies (UGS) portal. Always check the portal for the latest version."
+            },
+            {
+                "type": "link",
+                "label": "Undergraduate Studies portal",
+                "url": "https://uom.lk/business/undergraduate-studies"
+            }
+        ],
+        "sources": [
+            {
+                "label": "Undergraduate Studies portal",
+                "url": "https://uom.lk/business/undergraduate-studies"
+            }
+        ],
+        "source": null,
+        "reviewed": true,
+        "showOnHome": true
+    },
+    {
+        "slug": "prof-gayithri-kuruppu-appointed-4th-dean",
+        "department": "Faculty-wide",
+        "society": "Faculty of Business",
+        "title": "Prof. (Mrs.) Gayithri Kuruppu appointed 4th Dean of the Faculty of Business",
+        "isoDate": "2026-09-15",
+        "publishedDate": "2026-09-15",
+        "category": "Governance",
+        "summary": "Prof. G.N. Kuruppu assumed duties as the fourth Dean, succeeding Prof. G.D. Samarasinghe.",
+        "icon": "users",
+        "cover": null,
+        "gallery": [],
+        "blocks": [
+            {
+                "type": "paragraph",
+                "text": "Prof. (Mrs.) G.N. Kuruppu assumed duties as the fourth Dean of the Faculty of Business on 15 September 2026, succeeding Prof. G.D. Samarasinghe."
+            },
+            {
+                "type": "link",
+                "label": "University of Moratuwa announcement",
+                "url": "https://uom.lk/university_news/prof-mrs-gayithri-kuruppu-appointed-new-dean-faculty-business"
+            }
+        ],
+        "sources": [
+            {
+                "label": "University of Moratuwa announcement",
+                "url": "https://uom.lk/university_news/prof-mrs-gayithri-kuruppu-appointed-new-dean-faculty-business"
+            }
+        ],
+        "source": null,
+        "reviewed": true,
+        "showOnHome": true,
+        "eventDate": "2026-09-15"
+    },
+    {
+        "slug": "first-fsm-cohort-batch-20-graduates",
+        "department": "IM",
+        "society": "Department of Industrial Management",
+        "title": "First cohort of Financial Services Management (Batch 20) graduates",
+        "isoDate": "2026-02-16",
+        "publishedDate": "2026-02-16",
+        "category": "Milestone",
+        "summary": "The Department of Industrial Management celebrated the graduation of its first FSM batch.",
+        "icon": "trophy",
+        "cover": null,
+        "gallery": [],
+        "blocks": [
+            {
+                "type": "paragraph",
+                "text": "The Department of Industrial Management celebrated the graduation of Batch 20, the first cohort of BBSc (Hons) in Financial Services Management."
+            },
+            {
+                "type": "link",
+                "label": "Department of Industrial Management",
+                "url": "https://uom.lk/im"
+            }
+        ],
+        "sources": [
+            {
+                "label": "Department of Industrial Management",
+                "url": "https://uom.lk/im"
+            }
+        ],
+        "source": null,
+        "reviewed": true,
+        "showOnHome": true
+    },
+    {
+        "slug": "uom-research-week-2026-icbr",
+        "department": "Faculty-wide",
+        "society": "BRU",
+        "title": "University of Moratuwa Research Week 2026 features the Faculty’s ICBR",
+        "isoDate": "2026-11-01",
+        "publishedDate": "2026-11-01",
+        "category": "Research",
+        "summary": "Research Week 2026 included the Faculty of Business’s International Conference on Business Research.",
+        "icon": "book",
+        "cover": null,
+        "gallery": [],
+        "blocks": [
+            {
+                "type": "paragraph",
+                "text": "The University of Moratuwa’s 48th Inaugural Lecture Series & Research Week 2026 featured the Faculty of Business’s International Conference on Business Research (ICBR). Exact dates of the 9th ICBR are still to be confirmed."
+            },
+            {
+                "type": "link",
+                "label": "Daily FT report",
+                "url": "https://www.ft.lk/business/University-of-Moratuwa-hosts-48th-Inaugural-lecture-series-Research-Week-2026/34-801116"
+            }
+        ],
+        "sources": [
+            {
+                "label": "Daily FT report",
+                "url": "https://www.ft.lk/business/University-of-Moratuwa-hosts-48th-Inaugural-lecture-series-Research-Week-2026/34-801116"
+            }
+        ],
+        "source": null,
+        "reviewed": true,
+        "showOnHome": true
+    },
+    {
+        "slug": "slfjbe-2019-champions",
+        "department": "Faculty-wide",
+        "society": "Faculty of Business",
+        "title": "Faculty wins the first Sri Lanka Forum of Junior Business Economists",
+        "isoDate": "2019-09-02",
+        "publishedDate": "2019-09-02",
+        "category": "Achievement",
+        "summary": "The Faculty of Business emerged champions at the very first SLFJBE.",
+        "icon": "trophy",
+        "cover": null,
+        "gallery": [],
+        "blocks": [
+            {
+                "type": "paragraph",
+                "text": "The Faculty of Business of the University of Moratuwa emerged champions at the very first Sri Lanka Forum of Junior Business Economists."
+            },
+            {
+                "type": "link",
+                "label": "University of Moratuwa announcement",
+                "url": "https://uom.lk/university_news/faculty-business-university-moratuwa-emerged-champions-very-first-sri-lanka-forum"
+            }
+        ],
+        "sources": [
+            {
+                "label": "University of Moratuwa announcement",
+                "url": "https://uom.lk/university_news/faculty-business-university-moratuwa-emerged-champions-very-first-sri-lanka-forum"
+            }
+        ],
+        "source": null,
+        "reviewed": true,
+        "showOnHome": true
+    },
+    {
         slug: "colours-award-winners-2025",
+        department: "Faculty-wide",
+        society: "BFSU",
         title: "Congratulations to the Colours Award winners - 2025!",
         isoDate: null,
         category: "Achievement",
@@ -42,6 +213,8 @@ export const newsData =
     },
     {
         slug: "urgent-safety-alert",
+        department: "Faculty-wide",
+        society: "BFSU",
         title: "URGENT SAFETY ALERT: ATTEMPTED ROBBERIES",
         isoDate: "2026-03-12",
         dateLabel: "Incident date: 12 March 2026",
@@ -78,6 +251,8 @@ export const newsData =
     },
     {
         slug: "student-feedback-form",
+        department: "Faculty-wide",
+        society: "BFSU",
         title: "Faculty of Business – Student Feedback Form",
         isoDate: null,
         category: "Feedback",

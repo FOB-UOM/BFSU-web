@@ -8,7 +8,7 @@ import { dateParts, formatDateRange, langOf } from '../utils/format';
 export const EventRow = ({ event }) => {
     const Icon = getIcon(event.icon);
     const parts = dateParts(event.isoDate);
-    const dateText = formatDateRange(event.isoDate, event.isoEndDate);
+    const dateText = event.dateLabel || formatDateRange(event.isoDate, event.isoEndDate);
     const upcoming = event.status === 'upcoming';
 
     return (
@@ -36,6 +36,7 @@ export const EventRow = ({ event }) => {
                         {upcoming ? 'Upcoming' : 'Completed'}
                     </span>
                     {dateText && <span className="text-bfsu-muted">{dateText}</span>}
+                    {event.society && <span className="text-bfsu-muted">· {event.society}</span>}
                 </div>
                 <h3 lang={langOf(event.title)} className="text-xl font-semibold leading-snug text-bfsu-ink sm:text-2xl">
                     <Link to={`/events/${event.slug}`} className="after:absolute after:inset-0 after:content-['']">

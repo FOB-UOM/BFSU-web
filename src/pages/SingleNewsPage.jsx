@@ -14,7 +14,8 @@ export const SingleNewsPage = () => {
 
     if (!item) return <NotFoundPage what="news article" backTo="/news" backLabel="Return to News" />;
 
-    const date = item.dateLabel || formatDate(item.isoDate);
+    const date = item.dateLabel || formatDate(item.publishedDate || item.isoDate);
+    const eventDate = item.eventDate && item.eventDate !== item.publishedDate ? formatDate(item.eventDate) : '';
     return (
         <ArticleLayout
             backTo="/news"
@@ -24,6 +25,7 @@ export const SingleNewsPage = () => {
             gallery={item.gallery}
             blocks={item.blocks}
             source={item.source}
+            sources={item.sources}
             meta={
                 <>
                     <span className="rounded-full border border-bfsu-line-strong px-3 py-1 text-xs font-semibold uppercase tracking-wider text-bfsu-gold-text">
@@ -32,9 +34,11 @@ export const SingleNewsPage = () => {
                     {date && (
                         <span className="flex items-center gap-2 text-sm font-medium text-bfsu-muted">
                             <Calendar size={14} aria-hidden="true" className="text-bfsu-gold-text" />
-                            {date}
+                            {item.dateLabel ? date : `Published ${date}`}
                         </span>
                     )}
+                    {eventDate && <span className="text-sm font-medium text-bfsu-muted">Event date: {eventDate}</span>}
+                    {item.society && <span className="text-sm text-bfsu-muted">· {item.society}</span>}
                 </>
             }
         />

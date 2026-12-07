@@ -5,13 +5,21 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const navLinks = [
-    { name: 'Home', to: '/', end: true },
-    { name: 'About', to: '/about' },
+    { name: 'Academics', to: '/academics' },
+    { name: 'Societies', to: '/societies' },
     { name: 'News', to: '/news' },
     { name: 'Events', to: '/events' },
+    { name: 'Careers', to: '/careers' },
 ];
 
-export const contactLink = { name: 'Contact Us', to: '/contact' };
+// Shown under "More" on desktop and in the mobile menu.
+export const moreLinks = [
+    { name: 'Student resources', to: '/resources' },
+    { name: '10 years · 2017–2027', to: '/10-years' },
+    { name: 'About the Union', to: '/about' },
+];
+
+export const contactLink = { name: 'Contact', to: '/contact' };
 
 export const curriculumUrl =
     'https://uom.lk/sites/default/files/business/files/FOB%20Full%20Curriculum%20Intake%202025%20for%20Website%2027-11-2025_0.pdf';
@@ -62,7 +70,7 @@ export const quickLinks = [
 ];
 
 export const footerResources = [
-    { name: 'Student Portal – Time Tables', url: 'https://lms.uom.lk' },
+    { name: 'Student Portal – Time Tables', url: "https://lms.uom.lk" },
     { name: 'Library – Business Faculty', url: 'https://uom.lk/lib' },
     { name: 'Curriculum Details', url: curriculumUrl },
     { name: 'Complaints & Feedback Form', url: 'https://forms.gle/uPNxwgi6P3wp8HAA8' },
@@ -70,8 +78,13 @@ export const footerResources = [
 
 export const footerQuickLinks = [
     { name: 'Home', to: '/' },
-    { name: 'About the Union', to: '/about' },
-    { name: 'News & Announcements', to: '/news' },
+    { name: 'Academics', to: '/academics' },
+    { name: 'Societies', to: '/societies' },
+    { name: 'News', to: '/news' },
     { name: 'Events', to: '/events' },
-    { name: 'Contact Us', to: '/contact' },
+    { name: 'Career Hub', to: '/careers' },
+    { name: 'Student resources', to: '/resources' },
+    { name: '10 years · 2017–2027', to: '/10-years' },
+    { name: 'About the Union', to: '/about' },
+    { name: 'Contact', to: '/contact' },
 ];

@@ -1,42 +1,58 @@
 # Content Update Guide
 
-All editable content lives in `src/data/`. Everything is plain JavaScript data; no component edits needed.
+All content is plain files in `src/data/`. After any edit run **`npm run validate`** (it explains problems in plain language), then `npm run dev`.
 
-| What | File |
+| To change | Edit |
 |---|---|
-| Union name, hero text, anniversary banner, social links, contact subjects | `src/data/siteConfig.js` |
-| News & announcements | `src/data/newsData.js` |
-| Events | `src/data/eventsData.js` |
-| Committee (current + past batches) | `src/data/committeeData.js` |
-| Student-portal tiles, nav and footer links | `src/data/linksData.js` |
-| Allowed icon names | `src/utils/iconKeys.js` |
+| Email, social links, anniversary text/date, disclaimer | `siteConfig.js` |
+| News / events | `newsData.js`, `eventsData.js` |
+| Dean, timeline, degree facts | `facultyData.js` |
+| Department details (heads, minors, PG programmes, links) | `departmentsData.js` |
+| Societies, logos, social links, partner clubs | `societiesData.js` |
+| Handbooks, curricula, tools, counsellors | `resourcesData.js` |
+| Jobs, internships, scholarships, employer portals | `careerOpportunities.json` |
+| Committee poster | `committeeData.js` |
+| Nav / footer / quick links | `linksData.js` |
 
-Rules written at the top of each file are enforced by `npm run validate`. Run it before every commit.
+## 1. News and events
+Copy an existing entry to the top, give it a unique lowercase `slug` (never change a slug later: it is the URL), fill the fields, set `reviewed: false` until an editor checks it, then `true`. Only `reviewed: true` items appear.
+- `isoDate` = the **event** date (events) or the display date (news). `publishedDate` = when it was announced. Keep them separate; use `null` when unknown, **never guess**. If only the season is known, use `dateLabel: "Late 2026 · exact date to be confirmed"` and `year: 2026`.
+- Filters are automatic: `department` ("Faculty-wide", "DS", "IM", "MOT"), `society`, `category`, and the year. Reuse existing category words so the filter stays short.
+- Photos: save as WebP (about 1200 px wide, under 150 KB) in `public/images/events/`. Set `cover`, `coverCredit` and `coverStatus` ("owned" or "pending"). Several photos: list them in `gallery`.
+- Videos: `youtubeIds: ["abc123XYZ_0"]` (the 11 characters after `v=`). Only public videos of the union, faculty or societies.
+- Always add `sources: [{ label, url }]` for anything taken from a post or article.
+- Sinhala/Tamil/English can be mixed freely in `blocks`; fonts adapt automatically.
 
-## Add a news item or event
-1. Copy an existing item, paste it at the **top** of the list (newest first).
-2. Set a unique lowercase `slug` (it becomes the URL; never change it later).
-3. `isoDate: "YYYY-MM-DD"` or `null`. **Never guess a date.**
-4. Put images in `public/images/news/` (or `events/`) as WebP, about 1200 px wide or less, then reference them as `/images/news/name.webp`.
-5. `source: { platform: "facebook", url: "https://…" }` is mandatory for anything taken from social media.
-6. Keep `reviewed: false` until an editor has checked it. **Only `reviewed: true` items appear on the site.**
-7. `npm run validate`, then `npm run dev` to preview.
+## 2. Using Facebook / LinkedIn posts
+Both platforms block automated reading, so work by hand: copy the post text, URL and date -> paste with `content/ai-draft-prompt.md` into Claude -> an editor compares the draft with the post -> set `reviewed: true` -> commit on a branch -> check the Vercel preview -> merge.
 
-Languages: keep English, Sinhala and Tamil exactly as supplied; set `lang` on blocks that are not English so fonts and line-height apply.
+## 3. Anniversary
+`siteConfig.anniversary`. The verified date (8 Feb 2027) already drives the countdown. When the celebration date is official, set `celebrationDate: "14 March 2027"` (free text). `enabled: false` hides the band, pill and footer chip.
 
-## Anniversary banner
-`siteConfig.anniversary`. Fill `date` only after the union officially confirms it; set `enabled: false` to remove the banner everywhere.
+## 4. Career Hub (weekly, 10 minutes)
+Each listing has a `closingDate` (`YYYY-MM-DD`, Sri Lanka calendar day) and `verifiedDate`. **You do not need to remove expired jobs**: they hide themselves the day after closing. To add one, copy a listing in `fixedDeadlineOpportunities`:
+```json
+{ "id": "company-role-2026-12", "title": "Intern – Data Analytics", "employer": "Company PLC",
+  "type": "Internship", "tracks": ["BA"], "location": "Colombo", "workMode": "On-site",
+  "eligibility": "One line copied from the advert", "closingDate": "2026-12-30",
+  "applicationUrl": "https://…", "sourcePortal": "Company careers", "verifiedDate": "2026-12-10" }
+```
+- `type` must be `Internship`, `Management Trainee` or `Graduate / Entry-Level`; `tracks` any of `BA`, `BPM`, `FSM`.
+- Open the advert, check it is live and the closing date, **then** write `verifiedDate`. Never list an advert you could not open.
+- No fixed deadline? Put it in `rollingOpportunities` with `closingDate: null`. It hides itself 14 days after `verifiedDate`, so re-check weekly and update the date.
+- Scholarships go in `scholarshipsAndFellowships`; permanent employer portals in `permanentCareerResources` (always visible).
+- Remove very old entries every month to keep the file tidy.
 
-## Committee handover
-Follow the numbered steps at the top of `committeeData.js` (copy `current` into `past`, then replace `current`). Only add names, roles and photos the union has confirmed.
+## 5. Resources
+Add an entry to `resources` with `group`, `departments` (`["all"]` or `["ds"]`…) and `intakes` (`["all"]`, `["2025+"]`…). When the faculty publishes a new curriculum or handbook, **add** a new entry and keep the old one for older intakes.
 
-## Using Facebook and LinkedIn as sources
-Official pages: Facebook `https://www.facebook.com/BfacMora`, LinkedIn `…/company/business-faculty-students-union-university-of-moratuwa/`. Both block automated reading (robots rules / login walls), and scraping would breach their terms. So the workflow is human-in-the-loop:
+## 6. Committee poster
+1. Export the new poster as JPEG (about 900x1024, under 300 KB) to `public/images/committee/poster.jpg` (or a new name).
+2. In `committeeData.js` update `label`, `alt` (one sentence, no names) and set `pendingUpdate: false`.
+3. `show: false` hides the section. The site stores **no names or profile cards**.
 
-1. **Collect**: an admin opens the official post and copies the post text, the post URL and the date shown on it. Download the images they are allowed to reuse.
-2. **Draft with AI**: open a Claude chat, attach `content/ai-draft-prompt.md` and paste the post text + URL. Ask for one `newsData`/`eventsData` entry.
-3. **Check**: the AI must not add facts that are not in the pasted text; use `null` for unknown dates; keep the source link; `reviewed: false`.
-4. **Approve**: an editor compares the draft with the original post, fixes wording, checks names and dates, then sets `reviewed: true`.
-5. **Publish**: commit on a branch, open a pull request, let Vercel's preview deploy be checked, merge.
+## 7. Societies and logos
+Drop an official logo into `public/images/logos/` (WebP, about 480 px wide) and set `logo` in `societiesData.js`; until then a lettered mark is shown. Add a social URL only after opening it yourself; `null` hides it. Items with `needsConfirmation: true` are hidden.
 
-Never invent committee information, announcements or achievements. If a detail is missing, leave it out.
+## 8. Facts that need an official source
+Dean, Heads, dates and degree figures come from uom.lk (list in `research/` of the handoff bundle). If two university pages disagree (e.g. Director of Undergraduate Studies), leave the name out until the UGS Office confirms.

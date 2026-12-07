@@ -3,9 +3,13 @@ import { Container } from '../components/ui/Container';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Reveal } from '../components/ui/Reveal';
 import { EventRow } from '../components/EventRow';
-import { getEvents } from '../utils/content';
+import { FilterBar } from '../components/ui/FilterBar';
+import { getEvents, DEPARTMENTS, optionsFor, yearOf, yearOptions } from '../utils/content';
+import { useFilters } from '../utils/useFilters';
 import { siteConfig } from '../data/siteConfig';
 import { usePageMeta } from '../utils/usePageMeta';
+
+const KEYS = ['dept', 'society', 'category', 'year'];
 
 const FILTERS = [
     { id: 'all', label: 'All' },
@@ -17,23 +21,32 @@ export const EventsPage = () => {
     usePageMeta({ title: 'Events', description: 'Upcoming and past events organised by the Business Faculty Students’ Union.' });
     const all = useMemo(() => getEvents(), []);
     const [filter, setFilter] = useState('all');
+    const { values, set, reset, active } = useFilters(KEYS);
 
-    const counts = useMemo(
-        () => ({
-            all: all.length,
-            upcoming: all.filter((e) => e.status === 'upcoming').length,
-            completed: all.filter((e) => e.status !== 'upcoming').length,
-        }),
-        [all]
+    const base = useMemo(
+        () => all.filter((e) => (values.dept === 'all' || e.department === values.dept) && (values.society === 'all' || e.society === values.society) && (values.category === 'all' || e.category === values.category) && (values.year === 'all' || yearOf(e) === values.year)),
+        [all, values]
     );
+    const fields = [
+        { key: 'dept', label: 'Department', allLabel: 'All departments', options: DEPARTMENTS.filter((d) => all.some((i) => i.department === d.id)) },
+        { key: 'society', label: 'Society', allLabel: 'All societies', options: optionsFor(all, 'society').map((s) => ({ id: s, label: s })) },
+        { key: 'category', label: 'Category', allLabel: 'All categories', options: optionsFor(all, 'category').map((s) => ({ id: s, label: s })) },
+        { key: 'year', label: 'Year', allLabel: 'All years', options: yearOptions(all).map((y) => ({ id: y, label: y })) },
+    ];
+    const counts = {
+        all: base.length,
+        upcoming: base.filter((e) => e.status === 'upcoming').length,
+        completed: base.filter((e) => e.status !== 'upcoming').length,
+    };
 
-    const visible = all.filter((e) => (filter === 'all' ? true : filter === 'upcoming' ? e.status === 'upcoming' : e.status !== 'upcoming'));
+    const visible = base.filter((e) => (filter === 'all' ? true : filter === 'upcoming' ? e.status === 'upcoming' : e.status !== 'upcoming'));
 
     // Group by year (undated events go last under "Earlier")
     const groups = useMemo(() => {
         const map = new Map();
         visible.forEach((e) => {
-            const key = e.status === 'upcoming' ? 'Upcoming' : e.isoDate ? e.isoDate.slice(0, 4) : 'Date to be confirmed';
+            const y = yearOf(e);
+            const key = e.status === 'upcoming' ? 'Upcoming' : y || 'Date to be confirmed';
             if (!map.has(key)) map.set(key, []);
             map.get(key).push(e);
         });
@@ -49,7 +62,8 @@ export const EventsPage = () => {
             />
             <section className="pb-20 sm:pb-28">
                 <Container>
-                    <div role="group" aria-label="Filter events" className="mb-10 flex flex-wrap gap-2">
+                    <FilterBar fields={fields} values={values} onChange={set} onReset={reset} active={active} resultText={`${visible.length} event${visible.length === 1 ? '' : 's'} shown.`} />
+                    <div role="group" aria-label="Event status" className="mb-10 flex flex-wrap gap-2">
                         {FILTERS.map((f) => (
                             <button
                                 key={f.id}
@@ -62,12 +76,12 @@ export const EventsPage = () => {
                                         : 'border-bfsu-line text-bfsu-muted hover:border-bfsu-line-strong hover:text-bfsu-ink'
                                 }`}
                             >
-                                {f.label} <span className="ml-1 opacity-70">{counts[f.id]}</span>
+                                {f.label} <span className="ml-1 font-normal">{counts[f.id]}</span>
                             </button>
                         ))}
                     </div>
 
-                    {visible.length === 0 && (
+                    {visible.length === 0 && !active && (
                         <div className="rounded-2xl border border-dashed border-bfsu-line-strong px-6 py-10 text-center text-bfsu-muted">
                             <p className="font-medium text-bfsu-ink">No upcoming events have been announced yet.</p>
                             <p className="mt-2 text-sm">
@@ -83,6 +97,8 @@ export const EventsPage = () => {
                             </p>
                         </div>
                     )}
+
+                    {visible.length === 0 && active && <p className="rounded-2xl border border-dashed border-bfsu-line-strong px-6 py-10 text-center text-bfsu-muted">No events match these filters. Clear a filter to see more.</p>}
 
                     {groups.map(([label, events]) => (
                         <div key={label} className="mb-12 last:mb-0">

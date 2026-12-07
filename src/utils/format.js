@@ -52,3 +52,6 @@ export const initials = (name = '') => {
     if (!parts.length) return '·';
     return ((parts[0][0] || '') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
 };
+
+/** "ABC Corp" -> "AC": used for lettered monograms. */
+export const acronym = (text = '') => text.replace(/[^A-Za-z0-9 ]/g, ' ').trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 3).toUpperCase();

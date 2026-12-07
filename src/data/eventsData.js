@@ -13,13 +13,495 @@
 //  • source     : { platform: "facebook" | "linkedin" | "other", url: "https://…" } or null.
 //  • reviewed   : MUST be true to appear on the site (see CONTENT_UPDATE_GUIDE.md).
 //  • showOnHome : false hides it from the Home preview.
+//  • department : "Faculty-wide" | "DS" | "IM" | "MOT"      (filter on /events)
+//  • society    : "BFSU" | "SOBA" | "FSS" | "BPMSS" | "BRU" | other text
+//  • category   : short label, reused across items so the filter stays tidy.
+//  • isoDate is the EVENT date. publishedDate is when it was announced/recorded. Never mix them.
+//  • dateLabel  : text shown instead of a date when the exact day is unknown (e.g. "Late 2026"). year: used for the Year filter when isoDate is null.
+//  • coverCredit / coverStatus : credit line, and "owned" | "pending" (permission still to be confirmed).
+//  • youtubeIds : array of public YouTube video IDs, shown as privacy-friendly click-to-load embeds.
+//  • sources    : [{ label, url }] extra links shown under the article.
 // Do NOT import anything in this file. It must stay plain data.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const eventsData =
 [
     {
+        "slug": "cba-forum-2026",
+        "department": "DS",
+        "society": "SOBA",
+        "category": "National Forum",
+        "title": "Colombo Business Analytics Forum (CBA Forum) 2026",
+        "isoDate": "2026-10-27",
+        "publishedDate": "2026-10-28",
+        "status": "completed",
+        "location": "The Pavilion at the Edge, Waters Edge",
+        "summary": "Third annual national business analytics forum organised by the Society of Business Analytics (Department of Decision Sciences).",
+        "icon": "sparkles",
+        "cover": null,
+        "gallery": [],
+        "blocks": [
+            {
+                "type": "paragraph",
+                "text": "The third annual Colombo Business Analytics Forum was organised by the Society of Business Analytics (SOBA) of the Department of Decision Sciences. The 2026 theme was “From AI to ROI: Unlocking Value Beyond Intelligence”, bridging enterprise AI adoption and measurable business return."
+            },
+            {
+                "type": "paragraph",
+                "text": "Venue: The Pavilion at the Edge, Waters Edge. Photographs and speaker details will be added once the organisers share them."
+            },
+            {
+                "type": "link",
+                "label": "Read the pre-event report in Daily News",
+                "url": "https://dailynews.lk/2026/10/13/business/1044297/cba-forum-2026-ai-to-roi-unlocking-value-beyond-intelligence/"
+            },
+            {
+                "type": "link",
+                "label": "CBA Forum on Facebook",
+                "url": "https://www.facebook.com/CBAForumlk"
+            },
+            {
+                "type": "link",
+                "label": "CBA Forum on LinkedIn",
+                "url": "https://www.linkedin.com/company/cbaforum"
+            }
+        ],
+        "sources": [
+            {
+                "label": "Daily News",
+                "url": "https://dailynews.lk/2026/10/13/business/1044297/cba-forum-2026-ai-to-roi-unlocking-value-beyond-intelligence/"
+            },
+            {
+                "label": "CBA Forum on Facebook",
+                "url": "https://www.facebook.com/CBAForumlk"
+            },
+            {
+                "label": "CBA Forum on LinkedIn",
+                "url": "https://www.linkedin.com/company/cbaforum"
+            }
+        ],
+        "source": null,
+        "reviewed": true,
+        "showOnHome": true
+    },
+    {
+        "slug": "finnovate-summit-and-finchron-2026",
+        "department": "IM",
+        "society": "FSS",
+        "category": "National Forum",
+        "title": "Finnovate Summit 2026 & FinChron 2026",
+        "isoDate": "2026-10-15",
+        "publishedDate": "2026-10-15",
+        "status": "completed",
+        "location": "Rubert Peiries Auditorium (Main Auditorium), University of Moratuwa",
+        "summary": "National FinTech and finance summit hosted by the Finance Students’ Society, with industry panels and the FinChron research storytelling competition.",
+        "icon": "trophy",
+        "cover": "/images/events/finnovate-summit-2026.webp",
+        "coverCredit": "Finnovate Summit 2026 / Finance Students’ Society, UoM",
+        "coverStatus": "pending",
+        "gallery": [],
+        "blocks": [
+            {
+                "type": "paragraph",
+                "text": "Finnovate Summit 2026 was hosted by the Finance Students’ Society (FSS) of the Department of Industrial Management for around 400 delegates. The programme included industry panels in English and Sinhala, a guest address by CFA Society Sri Lanka, and the FinChron 2026 Research Storytelling Competition."
+            },
+            {
+                "type": "link",
+                "label": "Finnovate Summit website",
+                "url": "https://finnovatesummit.lk/"
+            },
+            {
+                "type": "link",
+                "label": "About the summit",
+                "url": "https://finnovatesummit.lk/about.php"
+            },
+            {
+                "type": "link",
+                "label": "Venue details",
+                "url": "https://finnovatesummit.lk/venue.php"
+            }
+        ],
+        "sources": [
+            {
+                "label": "finnovatesummit.lk",
+                "url": "https://finnovatesummit.lk/"
+            }
+        ],
+        "source": null,
+        "reviewed": true,
+        "showOnHome": true
+    },
+    {
+        "slug": "sobha-26",
+        "department": "DS",
+        "society": "SOBA",
+        "category": "Cultural",
+        "title": "SOBHA '26",
+        "isoDate": "2026-09-16",
+        "publishedDate": "2026-09-30",
+        "status": "completed",
+        "location": "University of Moratuwa",
+        "summary": "Annual cultural and live music evening presented by the Society of Business Analytics. The full recording is on YouTube.",
+        "icon": "sparkles",
+        "cover": "/images/events/sobha-26-thumb.jpg",
+        "coverCredit": "SOBA, YouTube @SocietyofBusinessAnalytics",
+        "coverStatus": "pending",
+        "gallery": [],
+        "youtubeIds": [
+            "NnEjv0584XM"
+        ],
+        "blocks": [
+            {
+                "type": "paragraph",
+                "text": "SOBHA is the annual cultural and live performance evening of the Society of Business Analytics (SOBA). The full recording of the 2026 edition is published on SOBA’s YouTube channel."
+            },
+            {
+                "type": "link",
+                "label": "SOBA on YouTube",
+                "url": "https://www.youtube.com/@SocietyofBusinessAnalytics"
+            }
+        ],
+        "sources": [
+            {
+                "label": "Recording on YouTube",
+                "url": "https://www.youtube.com/watch?v=NnEjv0584XM"
+            }
+        ],
+        "source": null,
+        "reviewed": true,
+        "showOnHome": true
+    },
+    {
+        "slug": "abhimantra-2026",
+        "department": "MOT",
+        "society": "BPMSS",
+        "category": "Flagship Event",
+        "title": "Abhimantra 2026",
+        "isoDate": null,
+        "publishedDate": "2026-11-01",
+        "dateLabel": "Late 2026 · exact date to be confirmed",
+        "year": 2026,
+        "status": "completed",
+        "location": "University of Moratuwa",
+        "summary": "Flagship annual event of the BPM Students’ Society, coordinated by Batch 23.",
+        "icon": "sparkles",
+        "cover": "/images/events/abhimantra-2026-thumb.jpg",
+        "coverCredit": "Title card by Poorna Lakshan and Koopika Puwaneshwaran (BPMSS Batch 23)",
+        "coverStatus": "pending",
+        "gallery": [],
+        "youtubeIds": [
+            "48QsKd2YLO4"
+        ],
+        "blocks": [
+            {
+                "type": "paragraph",
+                "text": "Abhimantra is the flagship annual event of the BPM Students’ Society (BPMSS). The 2026 edition was coordinated by Batch 23. The official title card was produced by Poorna Lakshan and Koopika Puwaneshwaran."
+            },
+            {
+                "type": "paragraph",
+                "text": "The exact date and recap photographs will be added once BPMSS confirms them."
+            }
+        ],
+        "sources": [
+            {
+                "label": "Title card on YouTube",
+                "url": "https://www.youtube.com/watch?v=48QsKd2YLO4"
+            }
+        ],
+        "source": null,
+        "reviewed": true,
+        "showOnHome": true
+    },
+    {
+        "slug": "capital-market-video-series-2026",
+        "department": "IM",
+        "society": "FSS",
+        "category": "Educational Series",
+        "title": "Capital Market Video Series 2026",
+        "isoDate": null,
+        "publishedDate": "2026-10-01",
+        "dateLabel": "2026 · online series",
+        "year": 2026,
+        "status": "completed",
+        "location": "YouTube (@FinnovateSummit26)",
+        "summary": "Student-produced educational series from the Finance Students’ Society, building capital-market literacy ahead of Finnovate Summit 2026.",
+        "icon": "book",
+        "cover": null,
+        "gallery": [],
+        "youtubeIds": [
+            "TW1G_JI1FM0",
+            "wqNpQmkn-oA",
+            "eh83xhsaPrA"
+        ],
+        "blocks": [
+            {
+                "type": "paragraph",
+                "text": "A digital educational series produced by the Finance Students’ Society (FSS) to build capital-market literacy ahead of Finnovate Summit 2026. Episodes 05, 07 and 08 are embedded below; more are on the channel."
+            },
+            {
+                "type": "link",
+                "label": "Finnovate on YouTube",
+                "url": "https://www.youtube.com/@FinnovateSummit26"
+            }
+        ],
+        "sources": [
+            {
+                "label": "Episode 05",
+                "url": "https://www.youtube.com/watch?v=TW1G_JI1FM0"
+            },
+            {
+                "label": "Episode 07",
+                "url": "https://www.youtube.com/watch?v=wqNpQmkn-oA"
+            },
+            {
+                "label": "Episode 08",
+                "url": "https://www.youtube.com/watch?v=eh83xhsaPrA"
+            }
+        ],
+        "source": null,
+        "reviewed": true,
+        "showOnHome": true
+    },
+    {
+        "slug": "icbr-2025",
+        "department": "Faculty-wide",
+        "society": "BRU",
+        "category": "Research",
+        "title": "8th International Conference on Business Research (ICBR 2025)",
+        "isoDate": "2025-12-08",
+        "publishedDate": "2026-05-15",
+        "status": "completed",
+        "location": "University of Moratuwa",
+        "summary": "The Business Research Unit’s annual international conference. The inauguration ceremony is on YouTube.",
+        "icon": "book",
+        "cover": "/images/events/icbr-2025-thumb.jpg",
+        "coverCredit": "Business Research Unit, YouTube @BRU-UOM",
+        "coverStatus": "pending",
+        "gallery": [],
+        "youtubeIds": [
+            "aP6dIs57UE0"
+        ],
+        "blocks": [
+            {
+                "type": "paragraph",
+                "text": "The 8th International Conference on Business Research (ICBR) was organised by the Business Research Unit of the Faculty of Business. The inauguration ceremony recording is below."
+            },
+            {
+                "type": "link",
+                "label": "ICBR website",
+                "url": "https://icbr.uom.lk/"
+            },
+            {
+                "type": "link",
+                "label": "Digital Library record",
+                "url": "https://dl.lib.uom.lk/items/e7f0505b-8829-41df-ab10-64d10511706e/full"
+            }
+        ],
+        "sources": [
+            {
+                "label": "UoM Digital Library",
+                "url": "https://dl.lib.uom.lk/items/e7f0505b-8829-41df-ab10-64d10511706e/full"
+            }
+        ],
+        "source": null,
+        "reviewed": true,
+        "showOnHome": false
+    },
+    {
+        "slug": "are-you-ready-2025",
+        "department": "Faculty-wide",
+        "society": "Rotaract UoM & CGU",
+        "category": "Careers",
+        "title": "Are You Ready? 2025: UoM Career Fair",
+        "isoDate": "2025-03-05",
+        "publishedDate": null,
+        "status": "completed",
+        "location": "University of Moratuwa",
+        "summary": "The official University of Moratuwa career fair, organised with the Career Guidance Unit and the Rotaract Club of UoM.",
+        "icon": "users",
+        "cover": null,
+        "gallery": [],
+        "blocks": [
+            {
+                "type": "paragraph",
+                "text": "Are You Ready? is the University of Moratuwa’s official career fair, run by the Career Guidance Unit with the Rotaract Club of UoM."
+            },
+            {
+                "type": "link",
+                "label": "Career Guidance Unit",
+                "url": "https://uom.lk/cgu"
+            }
+        ],
+        "sources": [
+            {
+                "label": "UoM CGU",
+                "url": "https://uom.lk/cgu/slideshow/career-guidance-unit"
+            }
+        ],
+        "source": null,
+        "reviewed": true,
+        "showOnHome": false
+    },
+    {
+        "slug": "cba-forum-2024",
+        "department": "DS",
+        "society": "SOBA",
+        "category": "National Forum",
+        "title": "Inaugural Colombo Business Analytics Forum (CBAF 2024)",
+        "isoDate": "2024-08-19",
+        "publishedDate": null,
+        "status": "completed",
+        "location": "Colombo",
+        "summary": "The first edition of the national analytics forum organised by SOBA.",
+        "icon": "sparkles",
+        "cover": null,
+        "gallery": [],
+        "blocks": [
+            {
+                "type": "paragraph",
+                "text": "The inaugural Colombo Business Analytics Forum was organised by the Society of Business Analytics (SOBA) of the Department of Decision Sciences."
+            },
+            {
+                "type": "link",
+                "label": "Daily News coverage",
+                "url": "https://dailynews.lk/2024/08/19/business/610637/wia-systems-takes-center-stage-as-titlepartner-at-colombo-business-analytics-forum-supporting-future-leaders-in-business-analytics/"
+            }
+        ],
+        "sources": [],
+        "source": null,
+        "reviewed": true,
+        "showOnHome": false
+    },
+    {
+        "slug": "cfa-affiliation-2024",
+        "department": "IM",
+        "society": "Department of IM",
+        "category": "Achievement",
+        "title": "Faculty welcomed into the CFA Institute University Affiliation Program",
+        "isoDate": "2024-02-16",
+        "publishedDate": null,
+        "status": "completed",
+        "location": "University of Moratuwa",
+        "summary": "The Financial Services Management programme joined the CFA Institute University Affiliation Program.",
+        "icon": "trophy",
+        "cover": null,
+        "gallery": [],
+        "blocks": [
+            {
+                "type": "paragraph",
+                "text": "The University of Moratuwa’s Financial Services Management programme was welcomed into the CFA Institute University Affiliation Program, which brings CFA student scholarships and Research Challenge support."
+            },
+            {
+                "type": "link",
+                "label": "CFA Society Sri Lanka announcement",
+                "url": "https://cfasocietysrilanka.org/the-university-of-moratuwa-welcomed-into-the-cfa-institute-university-affiliation-program/"
+            }
+        ],
+        "sources": [],
+        "source": null,
+        "reviewed": true,
+        "showOnHome": false
+    },
+    {
+        "slug": "fob-code-slam-2021",
+        "department": "Faculty-wide",
+        "society": "Faculty of Business",
+        "category": "Hackathon",
+        "title": "FoB Code Slam: first Faculty hackathon",
+        "isoDate": "2021-04-09",
+        "publishedDate": null,
+        "status": "completed",
+        "location": "Faculty of Business",
+        "summary": "The first hackathon held by the Faculty of Business.",
+        "icon": "sparkles",
+        "cover": null,
+        "gallery": [],
+        "blocks": [
+            {
+                "type": "paragraph",
+                "text": "FoB Code Slam was the first hackathon held at the Faculty of Business."
+            },
+            {
+                "type": "link",
+                "label": "Faculty news & events archive",
+                "url": "https://uom.lk/business/news-events"
+            }
+        ],
+        "sources": [],
+        "source": null,
+        "reviewed": true,
+        "showOnHome": false
+    },
+    {
+        "slug": "adcon-2021-champions",
+        "department": "Faculty-wide",
+        "society": "Faculty of Business",
+        "category": "Achievement",
+        "title": "ADCON 2021 inter-university champions (Intake 2020)",
+        "isoDate": null,
+        "publishedDate": null,
+        "dateLabel": "2021",
+        "year": 2021,
+        "status": "completed",
+        "location": "Online / inter-university",
+        "summary": "Faculty of Business students from Intake 2020 won the ADCON 2021 inter-university competition.",
+        "icon": "trophy",
+        "cover": "/images/events/adcon-2021-champions.webp",
+        "coverCredit": "Faculty of Business, University of Moratuwa (uom.lk/business)",
+        "coverStatus": "pending",
+        "gallery": [],
+        "blocks": [
+            {
+                "type": "paragraph",
+                "text": "Students of Faculty of Business Intake 2020 were crowned champions at ADCON 2021."
+            },
+            {
+                "type": "link",
+                "label": "Source",
+                "url": "https://itum.mrt.ac.lk/node/857"
+            }
+        ],
+        "sources": [],
+        "source": null,
+        "reviewed": true,
+        "showOnHome": false
+    },
+    {
+        "slug": "sahas-roo-2017",
+        "department": "Faculty-wide",
+        "society": "Batch 17",
+        "category": "Cultural",
+        "title": "Sahas Roo: inaugural Batch 17 talent show",
+        "isoDate": "2017-12-18",
+        "publishedDate": null,
+        "status": "completed",
+        "location": "University of Moratuwa",
+        "summary": "A talent show by the first batch of the Faculty of Business.",
+        "icon": "users",
+        "cover": "/images/events/sahas-roo-2017.webp",
+        "coverCredit": "Faculty of Business, University of Moratuwa (uom.lk/business)",
+        "coverStatus": "pending",
+        "gallery": [],
+        "blocks": [
+            {
+                "type": "paragraph",
+                "text": "Sahas Roo was the talent show of Batch 17, the first intake of the Faculty of Business."
+            },
+            {
+                "type": "link",
+                "label": "Faculty news & events archive",
+                "url": "https://uom.lk/business/news-events"
+            }
+        ],
+        "sources": [],
+        "source": null,
+        "reviewed": true,
+        "showOnHome": false
+    },
+    {
         slug: "hanthana-trip-batch-24",
+        department: "Faculty-wide",
+        society: "BFSU",
+        category: "Social",
         title: "Hanthana trip batch 24. මොරටු සුළඟ හන්තානට🌳🍂",
         isoDate: "2026-01-24",
         status: "completed",
@@ -51,6 +533,9 @@ export const eventsData =
     },
     {
         slug: "sarasavi-panhida-2025",
+        department: "Faculty-wide",
+        society: "BFSU",
+        category: "Community Service",
         title: "සරසවි පන්හිඳ 2025",
         isoDate: "2025-04-08",
         isoEndDate: "2025-04-11",
@@ -120,6 +605,9 @@ export const eventsData =
     },
     {
         slug: "bfsu-cricket-match-2025",
+        department: "Faculty-wide",
+        society: "BFSU",
+        category: "Sports",
         title: "BFSU Cricket Match 2025",
         isoDate: null,
         status: "completed",
@@ -140,6 +628,9 @@ export const eventsData =
     },
     {
         slug: "kodu-heena",
+        department: "Faculty-wide",
+        society: "BFSU",
+        category: "Cultural",
         title: "Kodu Heena",
         isoDate: null,
         status: "completed",
@@ -160,6 +651,9 @@ export const eventsData =
     },
     {
         slug: "wasath-hiru-mangalyaya-2025",
+        department: "Faculty-wide",
+        society: "BFSU",
+        category: "Cultural",
         title: "වසත් හිරු මංගල්‍යය 2025",
         isoDate: "2025-05-01",
         status: "completed",
@@ -191,6 +685,9 @@ export const eventsData =
     },
     {
         slug: "iced-coffee-dansala-2025",
+        department: "Faculty-wide",
+        society: "BFSU",
+        category: "Community",
         title: "Iced Coffee දන්සල'2025",
         isoDate: "2025-07-31",
         status: "completed",
