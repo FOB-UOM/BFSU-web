@@ -1,61 +1,106 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useMemo, useState } from 'react';
 import { Container } from '../components/ui/Container';
-import { Grid } from '../components/ui/Grid';
-import { Card, CardContent } from '../components/ui/Card';
-import { Typography } from '../components/ui/Typography';
-import { eventsData } from '../data/eventsData';
-import { Calendar, MapPin } from 'lucide-react';
+import { PageHeader } from '../components/ui/PageHeader';
+import { Reveal } from '../components/ui/Reveal';
+import { EventRow } from '../components/EventRow';
+import { getEvents } from '../utils/content';
+import { siteConfig } from '../data/siteConfig';
+import { usePageMeta } from '../utils/usePageMeta';
+
+const FILTERS = [
+    { id: 'all', label: 'All' },
+    { id: 'upcoming', label: 'Upcoming' },
+    { id: 'completed', label: 'Completed' },
+];
 
 export const EventsPage = () => {
+    usePageMeta({ title: 'Events', description: 'Upcoming and past events organised by the Business Faculty Students’ Union.' });
+    const all = useMemo(() => getEvents(), []);
+    const [filter, setFilter] = useState('all');
+
+    const counts = useMemo(
+        () => ({
+            all: all.length,
+            upcoming: all.filter((e) => e.status === 'upcoming').length,
+            completed: all.filter((e) => e.status !== 'upcoming').length,
+        }),
+        [all]
+    );
+
+    const visible = all.filter((e) => (filter === 'all' ? true : filter === 'upcoming' ? e.status === 'upcoming' : e.status !== 'upcoming'));
+
+    // Group by year (undated events go last under "Earlier")
+    const groups = useMemo(() => {
+        const map = new Map();
+        visible.forEach((e) => {
+            const key = e.status === 'upcoming' ? 'Upcoming' : e.isoDate ? e.isoDate.slice(0, 4) : 'Date to be confirmed';
+            if (!map.has(key)) map.set(key, []);
+            map.get(key).push(e);
+        });
+        return [...map.entries()];
+    }, [visible]);
+
     return (
-        <main className="flex-grow pt-32 pb-24 relative overflow-hidden bg-[url('/images/faculty_official_real.jpg')] bg-cover bg-fixed">
-            <div className="absolute inset-0 z-0 bg-gradient-to-b from-[#0A0A0A] via-[#0A0A0A]/95 to-[#0A0A0A]" />
-            <Container className="relative z-10">
-                <div className="text-center mb-16">
-                    <Typography variant="h1" className="text-white mb-6">Events</Typography>
-                    <Typography variant="p" className="text-gray-400 font-light text-lg">Stay updated with the latest happenings and past activities.</Typography>
-                </div>
+        <>
+            <PageHeader
+                eyebrow="Community"
+                title="Events"
+                lead="Stay updated with the latest happenings and past activities."
+            />
+            <section className="pb-20 sm:pb-28">
+                <Container>
+                    <div role="group" aria-label="Filter events" className="mb-10 flex flex-wrap gap-2">
+                        {FILTERS.map((f) => (
+                            <button
+                                key={f.id}
+                                type="button"
+                                aria-pressed={filter === f.id}
+                                onClick={() => setFilter(f.id)}
+                                className={`rounded-full border px-5 py-2 text-xs font-semibold uppercase tracking-wider transition-colors duration-200 ${
+                                    filter === f.id
+                                        ? 'border-transparent bg-bfsu-btn text-bfsu-btn-fg'
+                                        : 'border-bfsu-line text-bfsu-muted hover:border-bfsu-line-strong hover:text-bfsu-ink'
+                                }`}
+                            >
+                                {f.label} <span className="ml-1 opacity-70">{counts[f.id]}</span>
+                            </button>
+                        ))}
+                    </div>
 
-                <Grid cols={1} md={2} gap={8}>
-                    {eventsData.map((event) => {
-                        const IconComponent = event.icon || Calendar;
-                        return (
-                            <Card key={event.id} hover={true} className="h-full bg-bfsu-glass backdrop-blur-xl border-bfsu-glass-border">
-                                <CardContent className="flex flex-col p-10 h-full relative overflow-hidden group">
-                                    <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-16 -mt-16 transition-transform duration-500 group-hover:scale-125 z-0" />
+                    {visible.length === 0 && (
+                        <div className="rounded-2xl border border-dashed border-bfsu-line-strong px-6 py-10 text-center text-bfsu-muted">
+                            <p className="font-medium text-bfsu-ink">No upcoming events have been announced yet.</p>
+                            <p className="mt-2 text-sm">
+                                Follow the union on{' '}
+                                <a href={siteConfig.social.facebook.url} target="_blank" rel="noopener noreferrer" className="link-underline font-semibold text-bfsu-gold-text hover:text-bfsu-ink">
+                                    Facebook<span className="sr-only"> (opens in a new tab)</span>
+                                </a>{' '}
+                                or{' '}
+                                <a href={siteConfig.social.linkedin.url} target="_blank" rel="noopener noreferrer" className="link-underline font-semibold text-bfsu-gold-text hover:text-bfsu-ink">
+                                    LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+                                </a>{' '}
+                                for announcements.
+                            </p>
+                        </div>
+                    )}
 
-                                    <div className="w-14 h-14 bg-bfsu-gold text-bfsu-primary rounded-xl flex items-center justify-center mb-6 shadow-[0_5px_15px_rgba(212,175,55,0.4)] relative z-10">
-                                        <IconComponent size={28} />
-                                    </div>
-                                    <div className="flex items-center gap-3 mb-3 relative z-10">
-                                        <span className="bg-bfsu-gold/20 text-bfsu-gold text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">{event.label}</span>
-                                    </div>
-                                    <Typography variant="h3" className="mb-4 text-white relative z-10">
-                                        {event.title}
-                                    </Typography>
-                                    <Typography variant="p" className="text-gray-300 mb-6 flex-grow leading-relaxed relative z-10">
-                                        {event.brief}
-                                    </Typography>
-                                    <div className="mt-auto space-y-4 pt-5 border-t border-white/5 relative z-10">
-                                        <div className="flex items-center gap-3 text-gray-400">
-                                            <Calendar size={18} className="text-bfsu-gold" />
-                                            <span className="text-sm tracking-wide">{event.date}</span>
-                                        </div>
-                                        <div className="flex items-center gap-3 text-gray-400 mb-6">
-                                            <MapPin size={18} className="text-bfsu-gold" />
-                                            <span className="text-sm tracking-wide">{event.location}</span>
-                                        </div>
-                                        <Link to={`/events/${event.slug}`} className="inline-block text-sm font-bold uppercase tracking-wider text-bfsu-gold hover:text-white transition-colors">
-                                            View Event Details &rarr;
-                                        </Link>
-                                    </div>
-                                </CardContent>
-                            </Card>
-                        );
-                    })}
-                </Grid>
-            </Container>
-        </main>
+                    {groups.map(([label, events]) => (
+                        <div key={label} className="mb-12 last:mb-0">
+                            <Reveal as="h2" className="mb-6 flex items-center gap-4 text-sm font-semibold uppercase tracking-[0.22em] text-bfsu-gold-text">
+                                {label}
+                                <span aria-hidden="true" className="h-px flex-1 bg-bfsu-line" />
+                            </Reveal>
+                            <div className="max-w-5xl">
+                                {events.map((event, i) => (
+                                    <Reveal key={event.slug} delay={Math.min(i, 4) * 60}>
+                                        <EventRow event={event} />
+                                    </Reveal>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                </Container>
+            </section>
+        </>
     );
 };

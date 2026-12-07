@@ -1,0 +1,21 @@
+// Pure list of allowed icon keys for data files (no React / Lucide imports here,
+// so scripts/validate-content.mjs can read it in plain Node).
+export const ICON_KEYS = [
+    'calendar',
+    'clock',
+    'library',
+    'book',
+    'alert',
+    'link',
+    'trophy',
+    'file',
+    'users',
+    'heart',
+    'coffee',
+    'mapPin',
+    'megaphone',
+    'sparkles',
+    'graduationCap',
+    'music',
+    'handshake',
+];

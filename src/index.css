@@ -1,33 +1,155 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Self-hosted Outfit (Latin). Sinhala/Tamil use the device's system fonts. */
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/outfit-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/outfit-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/outfit-latin-700-normal.woff2') format('woff2'); }
+
+/* ──────────────────────────────────────────────────────────────────────────
+   THEME TOKENS
+   Colours are space-separated RGB triplets so Tailwind can add alpha (bg-bfsu-bg/80).
+   `.dark` is applied to <html> by ThemeContext (and by public/theme-init.js before paint).
+   `.scope-dark` forces the dark tokens inside always-dark regions (hero photo, anniversary band).
+   Contrast (WCAG): ink 17:1 · muted 7.7:1 · gold-text 5.6:1 on the light page; gold 9.4:1 on the dark page.
+   ────────────────────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: light;
+  --bg: 250 249 246; /* #FAF9F6 warm alabaster */
+  --bg-subtle: 243 239 232; /* #F3EFE8 */
+  --surface-solid: 255 255 255;
+  --surface: rgba(255, 255, 255, 0.78);
+  --line: rgba(45, 27, 16, 0.12);
+  --line-strong: rgba(138, 90, 0, 0.5);
+  --ink: 26 20 18; /* #1A1412 */
+  --muted: 87 78 73; /* #574E49 */
+  --gold-text: 138 90 0; /* #8A5A00 burnished gold — readable on ivory */
+  --btn: 45 27 16; /* maroon fill */
+  --btn-fg: 250 249 246;
+  --btn-hover: 74 46 27;
+  --shadow-soft: 0 1px 2px rgba(45, 27, 16, 0.06), 0 8px 24px -12px rgba(45, 27, 16, 0.18);
+  --shadow-lift: 0 2px 4px rgba(45, 27, 16, 0.06), 0 18px 36px -16px rgba(45, 27, 16, 0.28);
+  --glow-a: rgba(138, 90, 0, 0.07);
+  --glow-b: rgba(45, 27, 16, 0.05);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark,
+.scope-dark {
+  --bg: 10 10 10; /* #0A0A0A obsidian */
+  --bg-subtle: 18 17 16;
+  --surface-solid: 20 20 20;
+  --surface: rgba(255, 255, 255, 0.05);
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(212, 175, 55, 0.6);
+  --ink: 245 245 244;
+  --muted: 168 162 158;
+  --gold-text: 212 175 55; /* #D4AF37 */
+  --btn: 212 175 55;
+  --btn-fg: 45 27 16;
+  --btn-hover: 255 215 0;
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.4), 0 18px 36px -16px rgba(0, 0, 0, 0.7);
+  --glow-a: rgba(212, 175, 55, 0.05);
+  --glow-b: rgba(45, 27, 16, 0.15);
+}
+.dark { color-scheme: dark; }
+
 @layer base {
-  body {
-    @apply font-sans antialiased bg-bfsu-dark text-white overflow-x-hidden;
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
+  body {
+    @apply font-sans antialiased bg-bfsu-bg text-bfsu-ink overflow-x-hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Soft ambient light behind the whole page (same as the original dark look) */
   body::before {
     content: '';
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(circle at 10% 20%, rgba(45, 27, 16, 0.15) 0%, transparent 40%),
-      radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 40%);
+    inset: 0;
     z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 10% 20%, var(--glow-b) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, var(--glow-a) 0%, transparent 40%);
+  }
+
+  /* Sinhala & Tamil need more line height so diacritics never clip */
+  [lang='si'], [lang='ta'] { line-height: 1.85; }
+  h1[lang='si'], h2[lang='si'], h3[lang='si'], h4[lang='si'],
+  h1[lang='ta'], h2[lang='ta'], h3[lang='ta'], h4[lang='ta'] { line-height: 1.5; }
+  [lang='si'] { font-family: 'Noto Sans Sinhala', Outfit, system-ui, sans-serif; }
+  [lang='ta'] { font-family: 'Noto Sans Tamil', Outfit, system-ui, sans-serif; }
+
+  /* One visible, consistent keyboard focus style across both themes */
+  :focus-visible {
+    outline: 2px solid rgb(var(--gold-text));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  :focus:not(:focus-visible) { outline: none; }
+  #main:focus { outline: none; }
+
+  ::selection { background: rgba(212, 175, 55, 0.35); color: inherit; }
+
+  [id] { scroll-margin-top: 7rem; }
+}
+
+@layer components {
+  /* Frosted surfaces (navbar, drawer, overlays) */
+  .glass-effect {
+    background: var(--surface);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid var(--line);
+  }
+  .glass-card {
+    background: var(--surface);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--line);
+  }
+
+  /* Hairline-underlined link with a growing underline */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s var(--ease);
+  }
+  .link-underline:hover { background-size: 100% 1px; }
+
+  /* Page header glow used on inner pages instead of the old 1.25 MB fixed photo */
+  .page-glow {
+    background:
+      radial-gradient(60% 50% at 85% 0%, var(--glow-a), transparent 70%),
+      radial-gradient(50% 45% at 5% 10%, var(--glow-b), transparent 70%);
   }
 }
 
-@layer utilities {
-  .glass-effect {
-    @apply bg-bfsu-glass backdrop-blur-md border border-bfsu-glass-border;
-  }
+/* ── Scroll reveal (see components/ui/Reveal.jsx) ─────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
 
-  .glass-card {
-    @apply bg-bfsu-glass backdrop-blur-sm border border-bfsu-glass-border;
+/* ── Respect reduced-motion preferences everywhere ────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
+  .reveal { opacity: 1; transform: none; }
 }

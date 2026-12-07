@@ -1,34 +1,25 @@
 import React from 'react';
 import { Container } from '../components/ui/Container';
-import { Grid } from '../components/ui/Grid';
-import { Typography } from '../components/ui/Typography';
-import { siteData } from '../data';
-import { Users, GraduationCap } from 'lucide-react';
+import { Typography, Eyebrow } from '../components/ui/Typography';
+import { Button } from '../components/ui/Button';
+import { Reveal } from '../components/ui/Reveal';
+import { siteConfig } from '../data/siteConfig';
 
-export const AboutSection = () => {
-    return (
-        <section id="about" className="py-24 bg-transparent relative">
-            <Container>
-                <div className="max-w-4xl mx-auto">
-                    {/* The Union Block */}
-                    <div className="bg-bfsu-glass p-10 rounded-3xl border border-bfsu-glass-border hover:bg-white/[0.08] hover:border-bfsu-gold transition-all relative overflow-hidden group text-center flex flex-col items-center">
-                        <div className="absolute top-0 right-0 w-32 h-32 bg-bfsu-gold/10 rounded-full -mr-16 -mt-16 transition-transform group-hover:scale-110" />
-                        <div className="w-14 h-14 bg-bfsu-primary border border-bfsu-glass-border text-bfsu-gold rounded-xl flex items-center justify-center mb-8 shadow-[0_5px_15px_rgba(212,175,55,0.2)]">
-                            <Users size={28} />
-                        </div>
-                        <Typography variant="h3" className="mb-4 text-bfsu-gold">
-                            {siteData.about.union.title}
-                        </Typography>
-                        <Typography variant="p" className="text-gray-300">
-                            {siteData.about.union.description}
-                        </Typography>
-                        <br />
-                        <a href="/about" className="inline-block mt-4 text-sm font-bold uppercase tracking-wider text-bfsu-gold hover:text-white transition-colors">
-                            Meet the Team &rarr;
-                        </a>
+export const AboutSection = () => (
+    <section id="about" className="relative border-y border-bfsu-line bg-bfsu-subtle/50 py-16 sm:py-24">
+        <Container>
+            <Reveal className="grid gap-8 lg:grid-cols-12 lg:gap-16">
+                <div className="lg:col-span-4">
+                    <Eyebrow>Who we are</Eyebrow>
+                    <Typography variant="h2">{siteConfig.union.title}</Typography>
+                </div>
+                <div className="lg:col-span-8">
+                    <Typography variant="lead" className="text-bfsu-muted">{siteConfig.union.description}</Typography>
+                    <div className="mt-8">
+                        <Button to="/about" variant="secondary" arrow>Meet the team</Button>
                     </div>
                 </div>
-            </Container>
-        </section>
-    );
-};
+            </Reveal>
+        </Container>
+    </section>
+);

@@ -1,73 +1,114 @@
 import React from 'react';
 import { Container } from '../components/ui/Container';
-import { Typography } from '../components/ui/Typography';
 import { Grid } from '../components/ui/Grid';
-import { Card, CardContent } from '../components/ui/Card';
+import { Typography, Eyebrow } from '../components/ui/Typography';
+import { PageHeader } from '../components/ui/PageHeader';
+import { Monogram } from '../components/ui/Monogram';
+import { Reveal } from '../components/ui/Reveal';
+import { siteConfig } from '../data/siteConfig';
+import { committeeData } from '../data/committeeData';
+import { usePageMeta } from '../utils/usePageMeta';
+
+const Officials = ({ officials }) => (
+    <Grid cols={1} sm={2} lg={3} gap={5}>
+        {officials.map((o, i) => (
+            <Reveal key={o.role + o.name} delay={i * 60}>
+                <div className="group flex h-full items-center gap-5 rounded-2xl border border-bfsu-line bg-bfsu-surface p-5 shadow-soft transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-bfsu-line-strong">
+                    <Monogram name={o.name} photo={o.photo} />
+                    <div className="min-w-0">
+                        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bfsu-gold-text">{o.role}</p>
+                        <p className="mt-1 text-lg font-medium leading-snug text-bfsu-ink">{o.name}</p>
+                    </div>
+                </div>
+            </Reveal>
+        ))}
+    </Grid>
+);
+
+const Executives = ({ executives }) => (
+    <Grid cols={1} sm={2} md={3} lg={4} gap={4}>
+        {executives.map((m, i) => (
+            <Reveal key={m.name} delay={i * 50}>
+                <div className="flex items-center gap-4 rounded-xl border border-bfsu-line bg-bfsu-surface px-4 py-3 transition-colors duration-300 hover:border-bfsu-line-strong">
+                    <Monogram name={m.name} photo={m.photo} size="sm" />
+                    <p className="font-medium text-bfsu-ink">{m.name}</p>
+                </div>
+            </Reveal>
+        ))}
+    </Grid>
+);
 
 export const AboutUs = () => {
-    const officials = [
-        { role: 'President', name: 'Yasitha Sandakalum' },
-        { role: 'Secretary', name: 'Miyuranga Rajakaruna' },
-        { role: 'Vice President', name: 'Naveen Sandeepa' },
-        { role: 'Editor', name: 'Prageeth Harshana' },
-        { role: 'Junior Treasurer', name: 'Lakshan Kosala' },
-
-    ];
-
-    const executiveMembers = [
-        'Poorna Lakshan', 'Warsha Joolige', 'Mayuri Lakshani', 'Senura Niduk', 'Lakshitha Ranaweera', 'Siyani Kumarasinghe'
-    ];
+    usePageMeta({
+        title: 'About Us',
+        description: 'About the Business Faculty Students’ Union, University of Moratuwa — and the committee for the 2026 academic year.',
+    });
+    const { current, past } = committeeData;
 
     return (
-        <main className="flex-grow pt-32 pb-24 relative overflow-hidden bg-[url('/images/faculty_official_real.jpg')] bg-cover bg-fixed">
-            <div className="absolute inset-0 z-0 bg-gradient-to-b from-[#0A0A0A] via-[#0A0A0A]/95 to-[#0A0A0A]" />
-            <Container className="relative z-10">
-                <div className="text-center mb-16">
+        <>
+            <PageHeader eyebrow="About" title="About Us" />
 
-                </div>
+            <section className="pb-16 sm:pb-24">
+                <Container>
+                    <Reveal className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
+                        <div className="lg:col-span-7">
+                            <Typography variant="lead" className="text-bfsu-muted">{siteConfig.union.description}</Typography>
+                        </div>
+                        <figure className="overflow-hidden rounded-2xl border border-bfsu-line shadow-lift lg:col-span-5">
+                            <img
+                                src="/images/faculty.webp"
+                                alt="The Faculty of Business building at the University of Moratuwa, seen through palm trees from the campus path."
+                                width="900"
+                                height="900"
+                                loading="lazy"
+                                decoding="async"
+                                className="aspect-[5/4] w-full object-cover"
+                            />
+                        </figure>
+                    </Reveal>
+                </Container>
+            </section>
 
-                <div className="max-w-4xl mx-auto mb-24">
-                    <Card hover={false} className="h-full bg-bfsu-glass backdrop-blur-xl">
-                        <CardContent className="flex flex-col justify-center items-center text-center p-10 mt-6">
-                            <Typography variant="h2" className="text-bfsu-gold mb-4 text-center">About Us</Typography>
-                            <Typography variant="p" className="text-gray-300 text-center">
-                                {`The Business Faculty Students' Union represents the students of the Faculty of Business, University of Moratuwa. The union works to support student welfare, encourage leadership, and create opportunities for personal and professional development. It organizes academic programs, networking events, social activities, and community projects that help students build connections and gain real-world experience. The union also acts as a bridge between students and the faculty, ensuring that student voices are heard and their needs are addressed.`}
-                            </Typography>
-                        </CardContent>
-                    </Card>
-                </div>
+            <section className="border-t border-bfsu-line bg-bfsu-subtle/50 py-16 sm:py-24">
+                <Container>
+                    <Reveal className="mb-10 sm:mb-12">
+                        <Eyebrow>{current.label}</Eyebrow>
+                        <Typography variant="h2">
+                            Board of <span className="text-bfsu-gold-text">Officials</span>
+                        </Typography>
+                        <Typography variant="p" className="mt-4 max-w-2xl">
+                            The leadership team dedicated to the {current.label.replace(' academic year', '')} academic year.
+                        </Typography>
+                    </Reveal>
+                    <Officials officials={current.officials} />
 
-                <div className="text-center mb-12">
-                    <Typography variant="h2" className="text-white mb-4">Board of <span className="text-bfsu-gold">Officials</span></Typography>
-                    <Typography variant="p" className="text-gray-400 font-light text-lg">The leadership team dedicated to the 2026 academic year.</Typography>
-                </div>
+                    <Reveal className="mb-8 mt-16 sm:mt-20">
+                        <Typography variant="h3" tone="accent">Executive Members</Typography>
+                    </Reveal>
+                    <Executives executives={current.executives} />
+                </Container>
+            </section>
 
-                <Grid cols={2} md={3} lg={4} gap={6} className="mb-16">
-                    {officials.map((official, idx) => (
-                        <Card key={idx} hover={true} className="text-center bg-bfsu-glass backdrop-blur-lg">
-                            <CardContent className="p-8 pt-8 flex flex-col justify-center items-center">
-                                <Typography variant="h4" className="text-bfsu-gold mb-2">{official.role}</Typography>
-                                <Typography variant="p" className="text-white text-[1.1rem]">{official.name}</Typography>
-                            </CardContent>
-                        </Card>
-                    ))}
-                </Grid>
-
-                <div className="text-center mb-10 mt-20">
-                    <Typography variant="h3" className="text-bfsu-gold">Executive Members</Typography>
-                </div>
-
-                <Grid cols={2} md={4} gap={6}>
-                    {executiveMembers.map((member, idx) => (
-                        <Card key={idx} hover={true} className="text-center bg-bfsu-glass backdrop-blur-lg">
-                            <CardContent className="p-6 pt-6">
-                                <Typography variant="p" className="text-white font-medium">{member}</Typography>
-                            </CardContent>
-                        </Card>
-                    ))}
-                </Grid>
-
-            </Container>
-        </main>
+            {past.length > 0 && (
+                <section className="py-16 sm:py-24">
+                    <Container>
+                        <Reveal className="mb-10">
+                            <Eyebrow>Archive</Eyebrow>
+                            <Typography variant="h2">Past committees</Typography>
+                        </Reveal>
+                        <div className="space-y-14">
+                            {past.map((term) => (
+                                <div key={term.label}>
+                                    <Typography variant="h4" tone="accent" className="mb-6">{term.label}</Typography>
+                                    <Officials officials={term.officials} />
+                                    <div className="mt-6"><Executives executives={term.executives} /></div>
+                                </div>
+                            ))}
+                        </div>
+                    </Container>
+                </section>
+            )}
+        </>
     );
 };

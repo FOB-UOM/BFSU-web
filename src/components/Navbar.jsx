@@ -1,87 +1,132 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { Container } from './ui/Container';
+import { ThemeToggle } from './ThemeToggle';
+import { Button } from './ui/Button';
+import { navLinks, contactLink } from '../data/linksData';
+import { siteConfig } from '../data/siteConfig';
 
 export const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const { pathname } = useLocation();
+    const wrapRef = useRef(null);
+    const buttonRef = useRef(null);
 
+    // Shrink the pill slightly once the page has scrolled
     useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 50);
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
+        const onScroll = () => setScrolled(window.scrollY > 40);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
-    const navLinks = [
-        { name: 'Home', href: '/' },
-        { name: 'About', href: '/about' },
-        { name: 'News', href: '/news' },
-        { name: 'Events', href: '/events' },
-    ];
+    // Close the drawer on route change
+    useEffect(() => setIsOpen(false), [pathname]);
+
+    // Escape closes (and returns focus to the button); clicking/tapping outside closes
+    useEffect(() => {
+        if (!isOpen) return undefined;
+        const onKey = (e) => {
+            if (e.key === 'Escape') {
+                setIsOpen(false);
+                buttonRef.current?.focus();
+            }
+        };
+        const onPointer = (e) => {
+            if (wrapRef.current && !wrapRef.current.contains(e.target)) setIsOpen(false);
+        };
+        document.addEventListener('keydown', onKey);
+        document.addEventListener('pointerdown', onPointer);
+        return () => {
+            document.removeEventListener('keydown', onKey);
+            document.removeEventListener('pointerdown', onPointer);
+        };
+    }, [isOpen]);
+
+    const desktopLink = ({ isActive }) =>
+        `relative py-1 text-sm font-semibold uppercase tracking-wider transition-colors duration-200 ${
+            isActive ? 'text-bfsu-ink' : 'text-bfsu-muted hover:text-bfsu-gold-text'
+        }`;
 
     return (
-        <div className="fixed top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-[1100px] z-50">
-            <nav className={`bg-bfsu-glass backdrop-blur-xl border border-bfsu-glass-border rounded-full transition-all duration-300 ${scrolled ? 'py-2 px-6' : 'py-3 px-8'}`}>
-                <div className="flex justify-between items-center relative">
-                    <a href="/" className="flex items-center gap-3">
-                        <img src="/images/logo.png" alt="University of Moratuwa" className="w-10 h-10 object-contain drop-shadow-[0_0_5px_rgba(212,175,55,0.5)]" />
-                        <div className="hidden sm:flex flex-col">
-                            <span className="font-bold text-lg text-white leading-tight uppercase tracking-wider">BFSU UoM</span>
-                        </div>
-                    </a>
+        <div ref={wrapRef} className="fixed left-1/2 top-4 z-50 w-[92%] max-w-[1100px] -translate-x-1/2 sm:top-6">
+            <nav
+                aria-label="Main"
+                className={`glass-effect rounded-full shadow-soft transition-[padding] duration-300 ${
+                    scrolled ? 'px-4 py-1.5 sm:px-6' : 'px-4 py-2.5 sm:px-8 sm:py-3'
+                }`}
+            >
+                <div className="relative flex items-center justify-between gap-3">
+                    <Link to="/" className="flex items-center gap-3 rounded-full" aria-label={`${siteConfig.shortName} — home`}>
+                        <img
+                            src="/images/logo.png"
+                            alt=""
+                            width="40"
+                            height="40"
+                            className="h-10 w-10 object-contain drop-shadow-[0_0_5px_rgba(212,175,55,0.45)]"
+                        />
+                        <span className="hidden text-lg font-bold uppercase leading-tight tracking-wider text-bfsu-ink sm:block">
+                            {siteConfig.shortName}
+                        </span>
+                    </Link>
 
-                    <div className="hidden md:flex gap-8 items-center">
+                    <div className="hidden items-center gap-8 md:flex">
                         {navLinks.map((link) => (
-                            <a
-                                key={link.name}
-                                href={link.href}
-                                className="text-sm uppercase tracking-wider text-gray-400 font-semibold hover:text-bfsu-gold transition-colors"
-                            >
-                                {link.name}
-                            </a>
+                            <NavLink key={link.to} to={link.to} end={link.end} className={desktopLink}>
+                                {({ isActive }) => (
+                                    <>
+                                        {link.name}
+                                        <span
+                                            aria-hidden="true"
+                                            className={`absolute -bottom-0.5 left-0 h-px w-full origin-left bg-bfsu-gold-text transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                                                isActive ? 'scale-x-100' : 'scale-x-0'
+                                            }`}
+                                        />
+                                    </>
+                                )}
+                            </NavLink>
                         ))}
                     </div>
 
-                    <div className="hidden md:block">
-                        <a
-                            href="#contact"
-                            className="bg-bfsu-gold text-bfsu-primary px-6 py-2.5 rounded-full font-bold shadow-[0_5px_15px_rgba(212,175,55,0.2)] hover:-translate-y-[2px] transition-all hover:shadow-[0_10px_20px_rgba(212,175,55,0.4)] block text-sm uppercase tracking-wider"
+                    <div className="flex items-center gap-2 sm:gap-3">
+                        <ThemeToggle />
+                        <div className="hidden md:block">
+                            <Button to={contactLink.to} size="sm">{contactLink.name}</Button>
+                        </div>
+                        <button
+                            ref={buttonRef}
+                            type="button"
+                            className="flex h-10 w-10 items-center justify-center rounded-full text-bfsu-ink transition-colors hover:bg-bfsu-subtle md:hidden"
+                            onClick={() => setIsOpen((v) => !v)}
+                            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+                            aria-expanded={isOpen}
+                            aria-controls="mobile-menu"
                         >
-                            Contact Us
-                        </a>
+                            {isOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+                        </button>
                     </div>
-
-                    <button
-                        className="md:hidden text-white p-2 hover:bg-white/10 rounded-full transition-colors"
-                        onClick={() => setIsOpen(!isOpen)}
-                    >
-                        {isOpen ? <X size={24} /> : <Menu size={24} />}
-                    </button>
                 </div>
             </nav>
 
             {isOpen && (
-                <div className="md:hidden mt-4 bg-bfsu-glass backdrop-blur-xl border border-bfsu-glass-border rounded-3xl shadow-2xl overflow-hidden animate-in slide-in-from-top-2 duration-200">
-                    <div className="py-4 px-6 flex flex-col gap-4">
+                <div id="mobile-menu" className="glass-effect mt-3 animate-drawer overflow-hidden rounded-3xl shadow-lift md:hidden">
+                    <div className="flex flex-col gap-1 px-4 py-4">
                         {navLinks.map((link) => (
-                            <a
-                                key={link.name}
-                                href={link.href}
-                                className="text-lg uppercase tracking-wider font-semibold text-white hover:text-bfsu-gold block py-2"
-                                onClick={() => setIsOpen(false)}
+                            <NavLink
+                                key={link.to}
+                                to={link.to}
+                                end={link.end}
+                                className={({ isActive }) =>
+                                    `rounded-2xl px-4 py-3 text-base font-semibold uppercase tracking-wider transition-colors ${
+                                        isActive ? 'bg-bfsu-subtle text-bfsu-gold-text' : 'text-bfsu-ink hover:bg-bfsu-subtle'
+                                    }`
+                                }
                             >
                                 {link.name}
-                            </a>
+                            </NavLink>
                         ))}
-                        <a
-                            href="#contact"
-                            className="bg-bfsu-gold text-bfsu-primary px-6 py-3 rounded-full font-bold shadow-[0_5px_15px_rgba(212,175,55,0.2)] block text-center uppercase tracking-wider mt-2"
-                            onClick={() => setIsOpen(false)}
-                        >
-                            Contact Us
-                        </a>
+                        <Button to={contactLink.to} className="mt-2 w-full">{contactLink.name}</Button>
                     </div>
                 </div>
             )}

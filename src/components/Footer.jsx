@@ -1,87 +1,121 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Container } from './ui/Container';
 import { Grid } from './ui/Grid';
-import { Typography } from './ui/Typography';
-import { siteData } from '../data';
-import { Globe, Briefcase, ArrowRight } from 'lucide-react';
+import { FacebookIcon, LinkedInIcon } from './ui/SocialIcons';
+import { siteConfig } from '../data/siteConfig';
+import { footerResources, footerQuickLinks } from '../data/linksData';
+
+const linkClass = 'group inline-flex items-center gap-2 text-sm text-bfsu-muted transition-colors hover:text-bfsu-ink';
+const headingClass = 'mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-bfsu-ink';
 
 export const Footer = () => {
+    const { social, anniversary } = siteConfig;
     return (
-        <footer className="pt-20 pb-10 bg-[rgba(212,175,55,0.02)] border-t border-bfsu-glass-border">
+        <footer className="border-t border-bfsu-line bg-bfsu-subtle/60 pb-10 pt-16 sm:pt-20">
             <Container>
-                <Grid cols={1} md={2} lg={4} gap={12} className="mb-16">
-                    <div className="lg:col-span-1">
-                        <div className="flex items-center gap-3 mb-6">
-                            <div className="w-12 h-12 bg-bfsu-primary border border-bfsu-glass-border rounded-full flex items-center justify-center">
-                                <span className="text-bfsu-gold font-bold text-2xl drop-shadow-[0_0_5px_rgba(212,175,55,0.5)]">BF</span>
-                            </div>
+                <Grid cols={1} md={2} lg={4} gap={12} className="mb-14">
+                    <div>
+                        <div className="mb-5 flex items-center gap-3">
+                            <img src="/images/logo.png" alt="" width="44" height="44" loading="lazy" className="h-11 w-11 object-contain" />
                             <div className="flex flex-col">
-                                <Typography variant="h6" className="text-white !font-bold leading-tight">Business Faculty</Typography>
-                                <span className="text-sm text-bfsu-gold font-medium">Students' Union</span>
+                                <span className="font-bold leading-tight text-bfsu-ink">Business Faculty</span>
+                                <span className="text-sm font-medium text-bfsu-gold-text">Students' Union</span>
                             </div>
                         </div>
-                        <Typography variant="small" className="text-gray-400 mb-6 !leading-relaxed">
-                            Empowering the next generation of business leaders through innovation, leadership, and community development at the University of Moratuwa.
-                        </Typography>
+                        <p className="text-sm leading-relaxed text-bfsu-muted">{siteConfig.footerBlurb}</p>
+                        {anniversary.enabled && (
+                            <Link
+                                to="/#anniversary"
+                                className="mt-5 inline-flex items-center gap-2 rounded-full border border-bfsu-line-strong px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-bfsu-gold-text transition-colors hover:bg-bfsu-btn hover:text-bfsu-btn-fg"
+                            >
+                                {anniversary.pill}
+                            </Link>
+                        )}
                     </div>
 
-                    <div>
-                        <Typography variant="h5" className="text-white mb-6">Resources</Typography>
-                        <ul className="space-y-4">
-                            {siteData.links.resources.map((link, idx) => (
-                                <li key={idx}>
-                                    <a href={link.url} className="text-gray-400 hover:text-bfsu-gold transition-colors flex items-center gap-2 text-sm group">
-                                        <ArrowRight size={14} className="text-bfsu-gold transform group-hover:translate-x-1 transition-transform" />
+                    <nav aria-label="Resources">
+                        <h2 className={headingClass}>Resources</h2>
+                        <ul className="space-y-3.5">
+                            {footerResources.map((link) => (
+                                <li key={link.url + link.name}>
+                                    <a href={link.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                                        <ArrowRight size={14} aria-hidden="true" className="text-bfsu-gold-text transition-transform group-hover:translate-x-1" />
                                         {link.name}
+                                        <span className="sr-only"> (opens in a new tab)</span>
                                     </a>
                                 </li>
                             ))}
                         </ul>
-                    </div>
+                    </nav>
 
-                    <div>
-                        <Typography variant="h5" className="text-white mb-6">Quick Links</Typography>
-                        <ul className="space-y-4">
-                            {['Home', 'About Faculty', 'Our Events', 'Contact Us'].map((link, idx) => (
-                                <li key={idx}>
-                                    <a href={`#${link.toLowerCase().replace(' ', '-')}`} className="text-gray-400 hover:text-white transition-colors text-sm">
-                                        {link}
-                                    </a>
+                    <nav aria-label="Site">
+                        <h2 className={headingClass}>Quick Links</h2>
+                        <ul className="space-y-3.5">
+                            {footerQuickLinks.map((link) => (
+                                <li key={link.to}>
+                                    <Link to={link.to} className={linkClass}>
+                                        <ArrowRight size={14} aria-hidden="true" className="text-bfsu-gold-text transition-transform group-hover:translate-x-1" />
+                                        {link.name}
+                                    </Link>
                                 </li>
                             ))}
                         </ul>
-                    </div>
+                    </nav>
 
                     <div>
-                        <Typography variant="h5" className="text-white mb-6">Connect With Us</Typography>
-                        <div className="p-4 bg-white/5 rounded-xl border border-white/10 mb-6">
-                            <Typography variant="small" className="text-gray-300 mb-4 block">Follow our updates on Facebook</Typography>
-                            <div className="space-y-3">
-                                {siteData.links.social.map((social, idx) => (
-                                    <a key={idx} href={social.url} className="flex items-center gap-3 group">
-                                        <div className="bg-bfsu-gold/20 p-2 rounded-lg group-hover:bg-bfsu-gold transition-colors">
-                                            <Globe size={18} className="text-bfsu-gold group-hover:text-bfsu-primary transition-colors" />
-                                        </div>
-                                        <span className="text-sm text-gray-300 group-hover:text-white transition-colors">
-                                            {social.name}
+                        <h2 className={headingClass}>Connect With Us</h2>
+                        <p className="mb-5 text-sm leading-relaxed text-bfsu-muted">
+                            Follow our official pages for news, photos and announcements.
+                        </p>
+                        <ul className="space-y-3">
+                            {[
+                                { ...social.facebook, Icon: FacebookIcon },
+                                { ...social.linkedin, Icon: LinkedInIcon },
+                            ].map(({ label, url, Icon }) => (
+                                <li key={label}>
+                                    <a
+                                        href={url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="group flex items-center gap-3 rounded-xl border border-bfsu-line bg-bfsu-surface p-3 transition-[border-color,transform] duration-300 hover:-translate-y-px hover:border-bfsu-line-strong"
+                                    >
+                                        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-bfsu-gold/20 text-bfsu-gold-text transition-colors group-hover:bg-bfsu-gold group-hover:text-bfsu-primary">
+                                            <Icon size={18} />
                                         </span>
+                                        <span className="text-sm font-medium text-bfsu-ink">{label}</span>
+                                        <ArrowUpRight size={14} aria-hidden="true" className="ml-auto text-bfsu-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                                        <span className="sr-only">(opens in a new tab)</span>
                                     </a>
-                                ))}
-                            </div>
-                        </div>
+                                </li>
+                            ))}
+                        </ul>
                     </div>
                 </Grid>
 
-                <div className="border-t border-bfsu-glass-border pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center">
-                    <Typography variant="small" className="text-gray-400 opacity-60">
-                        &copy; {new Date().getFullYear()} BFSU University of Moratuwa. All rights reserved.
-                    </Typography>
-                    <div className="flex gap-4">
-                        <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-bfsu-gold text-white hover:text-bfsu-primary transition-all">
-                            <Globe size={20} />
+                <div className="flex flex-col items-center justify-between gap-4 border-t border-bfsu-line pt-8 text-center md:flex-row md:text-left">
+                    <p className="text-sm text-bfsu-muted">
+                        &copy; {new Date().getFullYear()} {siteConfig.shortName} · {siteConfig.name}, {siteConfig.university}. All rights reserved.
+                    </p>
+                    <div className="flex gap-3">
+                        <a
+                            href={social.facebook.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="BFSU on Facebook (opens in a new tab)"
+                            className="flex h-10 w-10 items-center justify-center rounded-full border border-bfsu-line text-bfsu-ink transition-colors hover:bg-bfsu-gold hover:text-bfsu-primary"
+                        >
+                            <FacebookIcon />
                         </a>
-                        <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-bfsu-gold text-white hover:text-bfsu-primary transition-all">
-                            <Briefcase size={20} />
+                        <a
+                            href={social.linkedin.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="BFSU on LinkedIn (opens in a new tab)"
+                            className="flex h-10 w-10 items-center justify-center rounded-full border border-bfsu-line text-bfsu-ink transition-colors hover:bg-bfsu-gold hover:text-bfsu-primary"
+                        >
+                            <LinkedInIcon />
                         </a>
                     </div>
                 </div>

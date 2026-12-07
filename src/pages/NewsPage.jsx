@@ -1,52 +1,69 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { Container } from '../components/ui/Container';
-import { Grid } from '../components/ui/Grid';
-import { Card, CardContent } from '../components/ui/Card';
-import { Typography } from '../components/ui/Typography';
-import { newsData } from '../data/newsData';
+import { PageHeader } from '../components/ui/PageHeader';
+import { Reveal } from '../components/ui/Reveal';
+import { NewsRow } from '../components/NewsRow';
+import { getNews } from '../utils/content';
+import { formatDate, langOf } from '../utils/format';
+import { usePageMeta } from '../utils/usePageMeta';
+
+const Featured = ({ item }) => (
+    <article className="group relative grid overflow-hidden rounded-2xl border border-bfsu-line bg-bfsu-surface shadow-soft transition-[border-color,box-shadow] duration-300 hover:border-bfsu-line-strong hover:shadow-lift md:grid-cols-2">
+        <div className="overflow-hidden">
+            <img
+                src={item.cover}
+                alt=""
+                width="1024"
+                height="1024"
+                decoding="async"
+                className="aspect-[4/3] h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+            />
+        </div>
+        <div className="flex flex-col justify-center p-6 sm:p-10">
+            <div className="mb-3 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider">
+                <span className="rounded-full border border-bfsu-line-strong px-3 py-0.5 text-bfsu-gold-text">{item.category}</span>
+                {(item.dateLabel || item.isoDate) && <span className="text-bfsu-muted">{item.dateLabel || formatDate(item.isoDate)}</span>}
+            </div>
+            <h2 lang={langOf(item.title)} className="text-2xl font-bold leading-tight text-bfsu-ink sm:text-3xl">
+                <Link to={`/news/${item.slug}`} className="after:absolute after:inset-0 after:content-['']">{item.title}</Link>
+            </h2>
+            <p className="mt-4 text-bfsu-muted">{item.summary}</p>
+            <span aria-hidden="true" className="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-bfsu-gold-text">
+                Read full notice <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1.5" />
+            </span>
+        </div>
+    </article>
+);
 
 export const NewsPage = () => {
+    usePageMeta({ title: 'News & Announcements', description: 'Official updates, general notices and important faculty announcements from the Business Faculty Students’ Union.' });
+    const items = getNews();
+    const [first, ...rest] = items;
+    const feature = first && first.cover ? first : null;
+    const list = feature ? rest : items;
+
     return (
-        <main className="flex-grow pt-32 pb-24 relative overflow-hidden bg-[url('/images/faculty_official_real.jpg')] bg-cover bg-fixed">
-            <div className="absolute inset-0 z-0 bg-gradient-to-b from-[#0A0A0A] via-[#0A0A0A]/95 to-[#0A0A0A]" />
-            <Container className="relative z-10">
-                <div className="text-center mb-16">
-                    <Typography variant="h1" className="text-white mb-6">News & <span className="text-bfsu-gold">Announcements</span></Typography>
-                    <Typography variant="p" className="text-gray-400 font-light text-lg">Official updates, general notices, and important faculty announcements.</Typography>
-                </div>
-
-                <Grid cols={1} md={2} gap={8}>
-                    {newsData.map((newsItem) => {
-                        const IconComponent = newsItem.icon;
-                        return (
-                            <Card key={newsItem.id} hover={true} className="h-full bg-bfsu-glass backdrop-blur-xl border-bfsu-glass-border">
-                                <CardContent className="flex flex-col p-10 h-full relative overflow-hidden group">
-                                    <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-16 -mt-16 transition-transform duration-500 group-hover:scale-125" />
-
-                                    <div className="w-14 h-14 bg-bfsu-gold text-bfsu-primary rounded-xl flex items-center justify-center mb-8 shadow-[0_5px_15px_rgba(212,175,55,0.4)] relative z-10">
-                                        <IconComponent size={28} />
-                                    </div>
-                                    <div className="flex items-center gap-3 mb-3 relative z-10">
-                                        <span className="bg-bfsu-gold/20 text-bfsu-gold text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">{newsItem.label}</span>
-                                    </div>
-                                    <Typography variant="h3" className="mb-4 text-white relative z-10">
-                                        {newsItem.title}
-                                    </Typography>
-                                    <Typography variant="p" className="text-gray-300 mb-6 flex-grow leading-relaxed relative z-10">
-                                        {newsItem.brief}
-                                    </Typography>
-                                    <div className="mt-auto border-t border-white/5 pt-5 relative z-10">
-                                        <Link to={`/news/${newsItem.slug}`} className="inline-block text-sm font-bold uppercase tracking-wider text-bfsu-gold hover:text-white transition-colors">
-                                            Read Full Notice &rarr;
-                                        </Link>
-                                    </div>
-                                </CardContent>
-                            </Card>
-                        );
-                    })}
-                </Grid>
-            </Container>
-        </main>
+        <>
+            <PageHeader
+                eyebrow="Latest"
+                title={<>News & <span className="text-bfsu-gold-text">Announcements</span></>}
+                lead="Official updates, general notices, and important faculty announcements."
+            />
+            <section className="pb-20 sm:pb-28">
+                <Container>
+                    {items.length === 0 && <p className="text-bfsu-muted">No announcements have been published yet.</p>}
+                    {feature && <Reveal className="mb-10 sm:mb-14"><Featured item={feature} /></Reveal>}
+                    <div className="max-w-4xl">
+                        {list.map((item, i) => (
+                            <Reveal key={item.slug} delay={Math.min(i, 4) * 60}>
+                                <NewsRow item={item} />
+                            </Reveal>
+                        ))}
+                    </div>
+                </Container>
+            </section>
+        </>
     );
 };

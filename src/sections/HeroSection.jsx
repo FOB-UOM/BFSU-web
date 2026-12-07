@@ -1,46 +1,73 @@
 import React from 'react';
-import { Container } from '../components/ui/Container';
-import { Typography } from '../components/ui/Typography';
-import { siteData } from '../data';
 import { ArrowRight } from 'lucide-react';
+import { Container } from '../components/ui/Container';
+import { Button } from '../components/ui/Button';
+import { siteConfig } from '../data/siteConfig';
 
+/**
+ * The hero is a photo, so it is an always-dark region (`scope-dark`): the same ivory/gold
+ * text and gold button in both themes. The bottom edge dissolves into the active page colour.
+ */
 export const HeroSection = () => {
+    const { hero, anniversary } = siteConfig;
     return (
-        <section id="home" className="relative min-h-[90vh] flex items-center justify-center pt-24 pb-12 overflow-hidden bg-bfsu-dark">
-            {/* Brightened Background Image */}
-            <div className="absolute inset-0 bg-[url('/images/new_hero.jpg')] bg-cover bg-center bg-fixed brightness-[1.15]" />
+        <section id="home" className="relative">
+            <div className="scope-dark relative flex min-h-[88vh] items-center justify-center overflow-hidden bg-bfsu-dark pb-20 pt-32 text-bfsu-ink">
+                <img
+                    src="/images/hero.webp"
+                    alt=""
+                    width="913"
+                    height="460"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover object-center"
+                />
+                <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(10,10,10,0.55),rgba(10,10,10,0.6)_55%,rgba(10,10,10,0.88))]"
+                />
+                <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_45%,rgba(45,27,16,0.45),transparent_75%)]"
+                />
 
-            {/* Lighter Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0A0A0A]/40 to-[#0A0A0A]" />
+                <Container className="relative z-10 flex w-full justify-center">
+                    <div className="max-w-[820px] text-center">
+                        {anniversary.enabled && (
+                            <a
+                                href="#anniversary"
+                                className="group mb-8 inline-flex animate-rise items-center gap-3 rounded-full border border-bfsu-line-strong bg-black/35 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-bfsu-gold-text backdrop-blur-md transition-colors hover:bg-black/55 sm:text-[0.7rem]"
+                            >
+                                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-bfsu-gold" />
+                                {anniversary.pill}
+                                <ArrowRight size={14} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
+                            </a>
+                        )}
 
-            <Container className="relative z-20 w-full flex justify-center">
-                <div className="max-w-[800px] animate-in slide-in-from-bottom-5 duration-700 fade-in zoom-in-95">
-                    <h1 className="text-[clamp(3rem,10vw,5rem)] font-bold leading-[1.1] mb-6 bg-gradient-to-r from-white to-bfsu-gold bg-clip-text text-transparent">
-                        Business Faculty <br />
-                        <span className="text-bfsu-gold">Students' Union</span>
-                    </h1>
-
-                    <p className="text-[1.2rem] text-gray-300 font-light mb-10 max-w-2xl mx-auto">
-                        {siteData.hero.subHeadline}
-                    </p>
-
-                    <div className="flex flex-wrap gap-4 justify-center">
-                        <a
-                            href="/news"
-                            className="bg-bfsu-gold text-bfsu-primary px-10 py-4 rounded-full font-bold shadow-[0_10px_20px_rgba(212,175,55,0.2)] hover:-translate-y-[3px] transition-all hover:shadow-[0_15px_30px_rgba(212,175,55,0.4)] flex items-center gap-2 group tracking-wide uppercase text-sm"
+                        <h1
+                            className="animate-rise text-[clamp(2.6rem,9vw,5rem)] font-bold leading-[1.08] tracking-tight text-bfsu-ink"
+                            style={{ animationDelay: '80ms' }}
                         >
-                            News
-                            <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                        </a>
-                        <a
-                            href="/events"
-                            className="px-10 py-4 rounded-full font-bold text-white border border-white/20 hover:bg-white/10 transition-all backdrop-blur-md uppercase text-sm tracking-wide"
+                            {hero.titleLine1}
+                            <br />
+                            <span className="text-bfsu-gold-text">{hero.titleLine2}</span>
+                        </h1>
+
+                        <p
+                            className="mx-auto mt-7 max-w-2xl animate-rise text-base font-light leading-relaxed text-bfsu-ink/85 sm:text-lg"
+                            style={{ animationDelay: '170ms' }}
                         >
-                            Upcoming Events
-                        </a>
+                            {hero.subHeadline}
+                        </p>
+
+                        <div className="mt-10 flex animate-rise flex-wrap items-center justify-center gap-4" style={{ animationDelay: '260ms' }}>
+                            <Button to="/news" size="lg" arrow>News</Button>
+                            <Button to="/events" size="lg" variant="secondary">Events</Button>
+                        </div>
                     </div>
-                </div>
-            </Container>
+                </Container>
+            </div>
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-bfsu-bg to-transparent" />
         </section>
     );
 };
