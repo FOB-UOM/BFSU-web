@@ -74,10 +74,10 @@ export const faculty = {
     },
     "verifiedDate": "2026-12-07",
     "photo": {
-        "src": "/images/campus/fob-building.webp",
-        "alt": "Faculty of Business building at the University of Moratuwa, surrounded by trees",
-        "credit": "University of Moratuwa, Faculty of Business (uom.lk/business)",
-        "status": "pending"
+        "src": "/images/campus/batch26-welcome.webp",
+        "alt": "Faculty of Business welcome entrance decorated for Batch 26, reading 'Welcome FOB UOM — Transforming Business Through Innovation — Batch 26'.",
+        "credit": "Business Faculty Students' Union (BFSU), University of Moratuwa",
+        "status": "owned"
     },
     "officialUrl": "https://uom.lk/business"
 };

@@ -56,6 +56,77 @@ export const newsData =
         "showOnHome": true
     },
     {
+        "slug": "insurechamp-2026-second-runner-up",
+        "department": "IM",
+        "society": "FSS",
+        "title": "Faculty of Business team wins 2nd Runner-Up at InsureChamp 2026",
+        "isoDate": "2026-11-26",
+        "publishedDate": "2026-11-26",
+        "eventDate": "2026-11-25",
+        "category": "Achievement",
+        "summary": "Undergraduates from the Department of Industrial Management won Second Runner-Up, Best TikTok Video, and Most Elegant Team at the IRCSL Inter-University Insurance Quiz Competition.",
+        "icon": "trophy",
+        "cover": null,
+        "gallery": [],
+        "blocks": [
+            {
+                "type": "paragraph",
+                "text": "A team of eight undergraduates from the Department of Industrial Management (Financial Services Management), Faculty of Business, represented the University of Moratuwa at InsureChamp 2026 — the inter-university insurance quiz competition organised by the Insurance Regulatory Commission of Sri Lanka (IRCSL) at BMICH on 25 November 2026."
+            },
+            {
+                "type": "paragraph",
+                "text": "The team secured the Second Runner-Up Award in the quiz competition alongside the Best TikTok Video Award and recognition as Most Elegant Team."
+            }
+        ],
+        "sources": [
+            {
+                "label": "Faculty of Business on Facebook (InsureChamp 2026)",
+                "url": "https://www.facebook.com/business.mrt/posts/pfbid0EY829wjr9aiM7vjgHZ5gLhSsfji5JhmcFGo5H53bVdMXbFRsK5qtZMEZKAbFH3jNl"
+            },
+            {
+                "label": "BFSU on Facebook (InsureChamp 2026)",
+                "url": "https://www.facebook.com/BfacMora/posts/pfbid0SAvxWEFGYaiQV69kCfNBGSRwrc7sjzALJjgcfqAs8fYxZb3x1XUBgyNHyvX9rLs7l"
+            }
+        ],
+        "source": {
+            "platform": "facebook",
+            "url": "https://www.facebook.com/business.mrt/posts/pfbid0EY829wjr9aiM7vjgHZ5gLhSsfji5JhmcFGo5H53bVdMXbFRsK5qtZMEZKAbFH3jNl"
+        },
+        "reviewed": true,
+        "showOnHome": true
+    },
+    {
+        "slug": "inter-university-championship-2026",
+        "department": "Faculty-wide",
+        "society": "BFSU",
+        "title": "University of Moratuwa wins Men’s Championship and 1st Runner-Up Overall at Inter-University Championship 2026",
+        "isoDate": "2026-11-17",
+        "publishedDate": "2026-11-17",
+        "category": "Sports",
+        "summary": "BFSU congratulated UoM athletes on securing the Men’s Championship and 1st Runner-Up in the overall points table at the Inter-University Championship 2026.",
+        "icon": "trophy",
+        "cover": null,
+        "gallery": [],
+        "blocks": [
+            {
+                "type": "paragraph",
+                "text": "The University of Moratuwa secured 1st Runner-Up in the Overall Points Table and emerged as Men’s Champions at the Inter-University Championship 2026. The Business Faculty Students’ Union joined the Moratuwa Students’ Union in congratulating all athletes and Faculty of Business competitors who represented the university."
+            }
+        ],
+        "sources": [
+            {
+                "label": "BFSU on Facebook",
+                "url": "https://www.facebook.com/BfacMora/posts/pfbid0c7LmWg6ee6SyHQ5vMqNZ1Fcktc9oEKJSZUqCmU9JC6wCk3UF7ZbbK8kL4qM8kaVfl"
+            }
+        ],
+        "source": {
+            "platform": "facebook",
+            "url": "https://www.facebook.com/BfacMora/posts/pfbid0c7LmWg6ee6SyHQ5vMqNZ1Fcktc9oEKJSZUqCmU9JC6wCk3UF7ZbbK8kL4qM8kaVfl"
+        },
+        "reviewed": true,
+        "showOnHome": true
+    },
+    {
         "slug": "prof-gayithri-kuruppu-appointed-4th-dean",
         "department": "Faculty-wide",
         "society": "Faculty of Business",

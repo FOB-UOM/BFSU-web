@@ -27,6 +27,133 @@
 export const eventsData =
 [
     {
+        "slug": "icbr-2026",
+        "department": "Faculty-wide",
+        "society": "BRU",
+        "category": "Conference",
+        "title": "9th International Conference on Business Research (ICBR 2026)",
+        "isoDate": "2026-11-25",
+        "isoEndDate": "2026-11-26",
+        "publishedDate": "2026-12-02",
+        "status": "completed",
+        "location": "Faculty of Business, University of Moratuwa",
+        "summary": "Ninth annual international research conference of the Business Research Unit under the theme “Digital Economy for Development: Bridging Gaps, Empowering Communities”.",
+        "icon": "book",
+        "cover": null,
+        "gallery": [],
+        "blocks": [
+            {
+                "type": "paragraph",
+                "text": "The Business Research Unit (BRU) of the Faculty of Business hosted the 9th International Conference on Business Research (ICBR 2026) on 25–26 November 2026 under the theme “Digital Economy for Development: Bridging Gaps, Empowering Communities”."
+            },
+            {
+                "type": "paragraph",
+                "text": "Dr. Manodha Gamage attended as Chief Guest, with keynote addresses by Prof. Phillip Tretten and Mr. Thorleif Hals. The conference was chaired by Dr. Prasanna Illankoon and co-chaired by Dean Prof. Gayithri N. Kuruppu."
+            },
+            {
+                "type": "link",
+                "label": "ICBR official conference website",
+                "url": "https://icbr.uom.lk/"
+            }
+        ],
+        "sources": [
+            {
+                "label": "Faculty of Business on Facebook (ICBR 2026)",
+                "url": "https://www.facebook.com/business.mrt/posts/pfbid036Lp2tpZgF3GEEW7e6f8HK2KFyfgyLyqid6abZMBFFvkryaiPAypyiqqHZuGt9dol"
+            },
+            {
+                "label": "ICBR official website",
+                "url": "https://icbr.uom.lk/"
+            }
+        ],
+        "source": {
+            "platform": "facebook",
+            "url": "https://www.facebook.com/business.mrt/posts/pfbid036Lp2tpZgF3GEEW7e6f8HK2KFyfgyLyqid6abZMBFFvkryaiPAypyiqqHZuGt9dol"
+        },
+        "reviewed": true,
+        "showOnHome": true
+    },
+    {
+        "slug": "batch-26-inauguration-2026",
+        "department": "Faculty-wide",
+        "society": "BFSU",
+        "category": "Inauguration",
+        "title": "Batch 26 Inauguration & Welcome Activities",
+        "isoDate": "2026-11-06",
+        "publishedDate": "2026-11-07",
+        "status": "completed",
+        "location": "Auditorium 2, Faculty of Business, University of Moratuwa",
+        "summary": "The Faculty of Business and BFSU welcomed 150 newly enrolled undergraduates of Intake 2026 at the official inauguration ceremony and Batch 26 welcome activities.",
+        "icon": "users",
+        "cover": "/images/campus/batch26-welcome.webp",
+        "coverCredit": "Business Faculty Students' Union (BFSU), University of Moratuwa",
+        "coverStatus": "owned",
+        "gallery": [],
+        "blocks": [
+            {
+                "type": "paragraph",
+                "text": "The Inauguration Ceremony of the Intake of 2026 was held on 6 November 2026 at 9:00 a.m. at Faculty of Business Auditorium 2, welcoming 150 newly enrolled undergraduate students to the Bachelor of Business Science (Honours) programme."
+            },
+            {
+                "type": "paragraph",
+                "text": "Mr. Jehan Jeyaretnam (Senior Director & Country Head – Sri Lanka, Acuity Analytics) graced the ceremony as Chief Guest, alongside Vice-Chancellor Senior Prof. K. T. M. Udayanga Hemapala, Acting Deputy Vice-Chancellor Mr. B. H. Sudantha, Registrar Mr. D. L. Dishan Jayantha, Dean Prof. Gayithri N. Kuruppu, and Faculty Deans."
+            },
+            {
+                "type": "paragraph",
+                "text": "The Business Faculty Students’ Union (BFSU) and senior batches greeted the incoming cohort with campus welcome decorations and a bilingual welcome message: “26 සහෝදරත්වය සාදරයෙන් පිළිගනිමු” / “26ஆம் அணியினரை அன்புடன் வரவேற்கிறோம்!”."
+            }
+        ],
+        "sources": [
+            {
+                "label": "Faculty of Business on Facebook (Inauguration Ceremony)",
+                "url": "https://www.facebook.com/business.mrt/posts/pfbid02KLPU57uSCg9dhBHrKg2JfwvJm9fHVSgNGt5e2HVc4MyBMmrPFt6HNoZ4KfBepSfgl"
+            },
+            {
+                "label": "BFSU on Facebook (Batch 26 Welcome)",
+                "url": "https://www.facebook.com/BfacMora/posts/pfbid02YMaNAZtysuAm7iNJEEkcGRGGLGqref4LMVpNHBizxMtva5ABdrdEyor3Teze2abHl"
+            }
+        ],
+        "source": {
+            "platform": "facebook",
+            "url": "https://www.facebook.com/business.mrt/posts/pfbid02KLPU57uSCg9dhBHrKg2JfwvJm9fHVSgNGt5e2HVc4MyBMmrPFt6HNoZ4KfBepSfgl"
+        },
+        "reviewed": true,
+        "showOnHome": true
+    },
+    {
+        "slug": "nedp-phase-3-2026",
+        "department": "IM",
+        "society": "Faculty of Business",
+        "category": "Industry Programme",
+        "title": "NEDP Phase 3 Certificate Awarding Ceremony",
+        "isoDate": "2026-10-10",
+        "publishedDate": "2026-10-21",
+        "status": "completed",
+        "location": "Auditorium 02, Faculty of Business, University of Moratuwa",
+        "summary": "62 participants completed Phase 3 of the National Entrepreneurship Development Programme hosted by the Department of Industrial Management with Union Bank and the National Innovation Agency.",
+        "icon": "graduationCap",
+        "cover": null,
+        "gallery": [],
+        "blocks": [
+            {
+                "type": "paragraph",
+                "text": "Phase 3 of the collaborative entrepreneurship programme organised by the Department of Industrial Management, Faculty of Business, Union Bank, and the National Innovation Agency Sri Lanka concluded on 10 October 2026 at Auditorium 02, Faculty of Business, awarding certificates to 62 participants."
+            }
+        ],
+        "sources": [
+            {
+                "label": "Faculty of Business on Facebook (NEDP Phase 3)",
+                "url": "https://www.facebook.com/business.mrt/posts/pfbid03RTKTbYDyx4jYfTD6bE3stSoeQVdeUab2n4zBw7FZbfbsfAwVoSjp9ZCe8KeSNmCl"
+            }
+        ],
+        "source": {
+            "platform": "facebook",
+            "url": "https://www.facebook.com/business.mrt/posts/pfbid03RTKTbYDyx4jYfTD6bE3stSoeQVdeUab2n4zBw7FZbfbsfAwVoSjp9ZCe8KeSNmCl"
+        },
+        "reviewed": true,
+        "showOnHome": false
+    },
+    {
         "slug": "cba-forum-2026",
         "department": "DS",
         "society": "SOBA",

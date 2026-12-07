@@ -51,18 +51,18 @@ export const societies = [
         "website": "https://cbaforum.lk/",
         "contactEmail": "info@cbaforum.lk",
         "socials": {
+            "linkedin": "https://www.linkedin.com/company/society-of-business-of-business-analytics",
             "youtube": "https://www.youtube.com/@SocietyofBusinessAnalytics",
-            "cbaForumFacebook": "https://www.facebook.com/CBAForumlk",
-            "cbaForumLinkedin": "https://www.linkedin.com/company/cbaforum",
             "facebook": null,
-            "linkedin": null,
-            "instagram": null
+            "instagram": null,
+            "cbaForumFacebook": "https://www.facebook.com/CBAForumlk",
+            "cbaForumLinkedin": "https://www.linkedin.com/company/cbaforum"
         },
         "flagshipInitiatives": [
             "Colombo Business Analytics Forum (CBA Forum — Annual National Analytics Forum, est. 2024)",
             "SOBHA (Annual Cultural & Live Performance Evening)"
         ],
-        "logo": null
+        "logo": "/images/logos/soba.webp"
     },
     {
         "id": "fss",
