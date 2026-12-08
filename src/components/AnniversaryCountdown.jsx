@@ -23,16 +23,16 @@ export const useCelebrationCountdown = (targetIso = siteConfig.anniversary.celeb
 
 /**
  * Renders a numeric string with stable tabular width where only the
- * individual changing digit animates smoothly upward into place.
+ * individual changing digit animates smoothly with refined 3D horology motion.
  */
 const AnimatedDigits = ({ value, className = '' }) => (
-    <span className={`inline-flex tabular-nums ${className}`} aria-hidden="true">
+    <span className={`inline-flex tabular-nums [perspective:260px] ${className}`} aria-hidden="true">
         {value.split('').map((char, idx) => (
             <span
                 key={`${idx}`}
                 className="relative inline-block w-[0.66em] overflow-hidden text-center align-top"
             >
-                <span key={char} className="countdown-digit inline-block">
+                <span key={char} className="countdown-digit inline-block will-change-transform">
                     {char}
                 </span>
             </span>

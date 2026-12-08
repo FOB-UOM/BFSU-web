@@ -13,6 +13,16 @@ export const siteConfig = {
     description:
         "The Business Faculty Students' Union represents the students of the Faculty of Business, University of Moratuwa — academics, societies, news, events, careers and student resources.",
 
+    share: {
+        title: 'Faculty of Business | University of Moratuwa',
+        description:
+            'Explore academics, student societies, events and career opportunities. Celebrating 10 years of excellence, 2017–2027. Powered by BFSU UOM.',
+        imageUrl: 'https://bfsu-uom.lk/images/og-cover-v2.jpg',
+        imageWidth: 1200,
+        imageHeight: 630,
+        imageType: 'image/jpeg',
+    },
+
     hero: {
         titleLine1: 'Business Faculty',
         titleLine2: "Students' Union",
@@ -37,7 +47,7 @@ export const siteConfig = {
     // established by Gazette Extraordinary No. 2005/12 on 8 February 2017, so its
     // 10-year statutory milestone falls on 8 February 2027.
     // The celebration countdown below uses a centralized hypothetical demonstration
-    // date (10 April 2027, 10:00 AM Asia/Colombo). Update `celebrationDate`,
+    // date (10 September 2027, 10:00 AM Asia/Colombo). Update `celebrationDate`,
     // `celebrationDateIso`, and `celebrationIsHypothetical` here once the Dean's
     // Office / BFSU confirms the official celebration date.
     anniversary: {
@@ -49,8 +59,8 @@ export const siteConfig = {
         body: 'The Faculty of Business was established on 8 February 2017. Dates and details of the anniversary celebrations will be announced here and on our official pages as soon as they are confirmed.',
         establishedDate: '2017-02-08',
         statutoryDate: '2027-02-08',
-        celebrationDate: '10 April 2027, 10:00 AM (Sri Lanka Time)',
-        celebrationDateIso: '2027-04-10T10:00:00+05:30',
+        celebrationDate: '10 September 2027, 10:00 AM (Sri Lanka Time)',
+        celebrationDateIso: '2027-09-10T10:00:00+05:30',
         celebrationTimeZone: 'Asia/Colombo',
         celebrationIsHypothetical: true,
         celebrationNotice:

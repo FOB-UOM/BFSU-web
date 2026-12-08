@@ -143,7 +143,7 @@ test('siteConfig centralizes the hypothetical celebration date separately from s
     const { anniversary } = siteConfig;
     assert.equal(anniversary.establishedDate, '2017-02-08');
     assert.equal(anniversary.statutoryDate, '2027-02-08');
-    assert.equal(anniversary.celebrationDateIso, '2027-04-10T10:00:00+05:30');
+    assert.equal(anniversary.celebrationDateIso, '2027-09-10T10:00:00+05:30');
     assert.equal(anniversary.celebrationTimeZone, 'Asia/Colombo');
     assert.equal(anniversary.celebrationIsHypothetical, true);
     assert.equal(
@@ -153,10 +153,10 @@ test('siteConfig centralizes the hypothetical celebration date separately from s
 });
 
 test('getCountdownParts computes exact days, hours, minutes, seconds in Asia/Colombo', () => {
-    const target = siteConfig.anniversary.celebrationDateIso; // 2027-04-10T10:00:00+05:30 (04:30:00Z)
+    const target = siteConfig.anniversary.celebrationDateIso; // 2027-09-10T10:00:00+05:30 (04:30:00Z)
 
     // Exactly 1 day, 2 hours, 3 minutes, 4 seconds before target
-    const before = new Date('2027-04-09T07:56:56+05:30');
+    const before = new Date('2027-09-09T07:56:56+05:30');
     assert.deepEqual(getCountdownParts(target, before), {
         days: 1,
         hours: 2,
@@ -167,11 +167,11 @@ test('getCountdownParts computes exact days, hours, minutes, seconds in Asia/Col
     });
 
     // Same instant written in UTC yields identical countdown
-    const beforeUtc = new Date('2027-04-09T02:26:56Z');
+    const beforeUtc = new Date('2027-09-09T02:26:56Z');
     assert.deepEqual(getCountdownParts(target, beforeUtc), getCountdownParts(target, before));
 
     // At and after target instant clamps cleanly to zero
-    const exact = new Date('2027-04-10T10:00:00+05:30');
+    const exact = new Date('2027-09-10T10:00:00+05:30');
     assert.deepEqual(getCountdownParts(target, exact), {
         days: 0,
         hours: 0,
@@ -181,7 +181,7 @@ test('getCountdownParts computes exact days, hours, minutes, seconds in Asia/Col
         isComplete: true,
     });
 
-    const after = new Date('2027-04-11T10:00:00+05:30');
+    const after = new Date('2027-09-11T10:00:00+05:30');
     assert.equal(getCountdownParts(target, after).isComplete, true);
     assert.equal(pad2(4), '04');
     assert.equal(pad2(12), '12');

@@ -195,8 +195,93 @@
 }
 
 @keyframes countdown-digit-in {
-  0% { opacity: 0; transform: translate3d(0, 38%, 0); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 44%, 0) rotateX(-38deg);
+    filter: brightness(1.18);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg);
+    filter: brightness(1);
+  }
+}
+
+@keyframes anniversary-ambient-sheen {
+  0%, 100% { opacity: 0.22; }
+  50% { opacity: 0.36; }
+}
+
+.anniversary-stage {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --bg-x: 0px;
+  --bg-y: 0px;
+  --orbit-x: 0px;
+  --orbit-y: 0px;
+  --fg-x: 0px;
+  --fg-y: 0px;
+  --cd-x: 0px;
+  --cd-y: 0px;
+  --mx: 50%;
+  --my: 38%;
+  --glow-o: 0;
+  --sheen-angle: 122deg;
+  transform: perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.anniversary-illumination {
+  opacity: var(--glow-o);
+  background: radial-gradient(
+    280px circle at var(--mx) var(--my),
+    rgba(247, 227, 159, 0.2),
+    rgba(212, 175, 55, 0.08) 42%,
+    transparent 74%
+  );
+  transition: opacity 220ms ease-out;
+}
+
+.anniversary-rim {
+  opacity: calc(0.18 + var(--glow-o) * 0.55);
+  padding: 1px;
+  background: linear-gradient(
+    var(--sheen-angle),
+    rgba(247, 227, 159, 0.6) 0%,
+    rgba(212, 175, 55, 0.14) 38%,
+    rgba(247, 227, 159, 0.42) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.anniversary-layer-bg {
+  transform: translate3d(var(--bg-x), var(--bg-y), 0);
+  will-change: transform;
+}
+
+.anniversary-layer-orbit {
+  transform: translate3d(var(--orbit-x), var(--orbit-y), 0);
+  will-change: transform;
+}
+
+.anniversary-layer-fg {
+  transform: translate3d(var(--fg-x), var(--fg-y), 0);
+  will-change: transform;
+}
+
+.anniversary-layer-countdown {
+  transform: translate3d(var(--cd-x), var(--cd-y), 0);
+  will-change: transform;
+}
+
+/* Lightweight ambient metallic shimmer on touch / coarse-pointer devices */
+@media (hover: none) and (pointer: coarse) {
+  .anniversary-rim {
+    animation: anniversary-ambient-sheen 6s ease-in-out infinite;
+  }
 }
 
 .anniversary-ring-outer {
@@ -243,7 +328,8 @@
 }
 
 .countdown-digit {
-  animation: countdown-digit-in 280ms var(--ease) both;
+  animation: countdown-digit-in 340ms var(--ease) both;
+  transform-origin: 50% 65%;
 }
 
 /* ── Respect reduced-motion preferences everywhere ────────────────────── */
@@ -256,6 +342,12 @@
     transition-delay: 0ms !important;
   }
   .reveal { opacity: 1; transform: none; }
+  .anniversary-stage,
+  .anniversary-layer-bg,
+  .anniversary-layer-orbit,
+  .anniversary-layer-fg,
+  .anniversary-layer-countdown { transform: none !important; }
+  .anniversary-illumination { opacity: 0 !important; }
   .anniversary-ring-outer,
   .anniversary-ring-medallion { stroke-dashoffset: 0; }
   .anniversary-numeral,
