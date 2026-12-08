@@ -142,6 +142,110 @@
 }
 .reveal.is-visible { opacity: 1; transform: none; }
 
+/* ── Welcome Intro Choreography (0–1400ms) ────────────────────────────── */
+@keyframes welcome-numeral-in {
+  0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.95); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes welcome-text-in {
+  0% { opacity: 0; transform: translate3d(0, 10px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes welcome-progress-fill {
+  0% { transform: scaleX(0); opacity: 0.4; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+
+.welcome-overlay {
+  transition: opacity 400ms var(--ease), transform 400ms var(--ease);
+}
+.welcome-overlay--exiting {
+  opacity: 0;
+  transform: scale(1.015);
+}
+
+/* 0–350ms: anniversary numeral gently appears */
+.welcome-numeral {
+  animation: welcome-numeral-in 350ms var(--ease) 0ms both;
+}
+
+/* 200–650ms: sequential academic typography */
+.welcome-step-1 { animation: welcome-text-in 300ms var(--ease) 200ms both; }
+.welcome-step-2 { animation: welcome-text-in 300ms var(--ease) 280ms both; }
+.welcome-step-3 { animation: welcome-text-in 320ms var(--ease) 340ms both; }
+.welcome-step-4 { animation: welcome-text-in 300ms var(--ease) 410ms both; }
+.welcome-step-5 { animation: welcome-text-in 260ms var(--ease) 480ms both; }
+
+/* 350–1000ms: thin gold progress line expands */
+.welcome-progress {
+  animation: welcome-progress-fill 650ms var(--ease) 350ms both;
+}
+
+/* ── Anniversary Emblem & Countdown Animations ────────────────────────── */
+@keyframes anniversary-orbit-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes anniversary-orbit-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes countdown-digit-in {
+  0% { opacity: 0; transform: translate3d(0, 38%, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.anniversary-ring-outer {
+  stroke-dasharray: 1144;
+  stroke-dashoffset: 1144;
+  transition: stroke-dashoffset 1.6s var(--ease);
+}
+
+.anniversary-ring-medallion {
+  stroke-dasharray: 742;
+  stroke-dashoffset: 742;
+  transition: stroke-dashoffset 1.4s var(--ease) 180ms;
+}
+
+.anniversary-stage.is-active .anniversary-ring-outer,
+.anniversary-stage.is-active .anniversary-ring-medallion {
+  stroke-dashoffset: 0;
+}
+
+.anniversary-numeral,
+.anniversary-kinetic-top,
+.anniversary-kinetic-bottom {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+.anniversary-kinetic-top { transition-delay: 140ms; }
+.anniversary-numeral { transition-delay: 240ms; }
+.anniversary-kinetic-bottom { transition-delay: 340ms; }
+
+.anniversary-stage.is-active .anniversary-numeral,
+.anniversary-stage.is-active .anniversary-kinetic-top,
+.anniversary-stage.is-active .anniversary-kinetic-bottom {
+  opacity: 1;
+  transform: none;
+}
+
+.anniversary-orbit-a {
+  animation: anniversary-orbit-cw 36s linear infinite;
+}
+
+.anniversary-orbit-b {
+  animation: anniversary-orbit-ccw 48s linear infinite;
+}
+
+.countdown-digit {
+  animation: countdown-digit-in 280ms var(--ease) both;
+}
+
 /* ── Respect reduced-motion preferences everywhere ────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -152,4 +256,9 @@
     transition-delay: 0ms !important;
   }
   .reveal { opacity: 1; transform: none; }
+  .anniversary-ring-outer,
+  .anniversary-ring-medallion { stroke-dashoffset: 0; }
+  .anniversary-numeral,
+  .anniversary-kinetic-top,
+  .anniversary-kinetic-bottom { opacity: 1; transform: none; }
 }

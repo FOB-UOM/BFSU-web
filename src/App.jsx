@@ -4,6 +4,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ScrollToTop } from './components/ScrollToTop';
+import { WelcomeIntro } from './components/WelcomeIntro';
 import { Home } from './pages/Home';
 import { AboutUs } from './pages/AboutUs';
 import { NewsPage } from './pages/NewsPage';
@@ -22,6 +23,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 function App() {
     return (
         <ThemeProvider>
+            <WelcomeIntro />
             <Router>
                 <ScrollToTop />
                 <div className="flex min-h-screen flex-col font-sans text-bfsu-ink">

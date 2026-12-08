@@ -5,6 +5,7 @@ import { PageHeader } from '../components/ui/PageHeader';
 import { Reveal } from '../components/ui/Reveal';
 import { Button } from '../components/ui/Button';
 import { Eyebrow, Typography } from '../components/ui/Typography';
+import { AnniversaryCountdown } from '../components/AnniversaryCountdown';
 import { useAnniversaryDays } from '../sections/AnniversarySection';
 import { siteConfig } from '../data/siteConfig';
 import { faculty, timeline } from '../data/facultyData';
@@ -17,13 +18,25 @@ export const TenYearsPage = () => {
     return (
         <>
             <PageHeader eyebrow="2017 — 2027" title={<>Ten years of the <span className="text-bfsu-gold-text">Faculty of Business</span></>} lead={anniversary.body}>
-                <div className="mt-8 flex flex-wrap items-end gap-x-10 gap-y-4">
-                    {days > 0 ? (
-                        <p><span className="block text-6xl font-extralight tracking-tight text-bfsu-gold-text sm:text-7xl">{days}</span><span className="text-xs font-semibold uppercase tracking-[0.2em] text-bfsu-muted">days to 8 February 2027</span></p>
-                    ) : (
-                        <p className="text-2xl font-semibold text-bfsu-gold-text">Ten years since 8 February 2017</p>
-                    )}
-                    <p className="max-w-xs text-sm text-bfsu-muted">{anniversary.celebrationDate ? `Celebration: ${anniversary.celebrationDate}` : 'Dates of the celebration events are not yet announced.'}</p>
+                <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:items-end">
+                    <div className="lg:col-span-5">
+                        {days > 0 ? (
+                            <p>
+                                <span className="block font-serif text-6xl font-normal tracking-tight text-bfsu-gold-text sm:text-7xl">{days}</span>
+                                <span className="mt-1 block text-xs font-semibold uppercase tracking-[0.2em] text-bfsu-muted">
+                                    days to statutory milestone · 8 February 2027
+                                </span>
+                            </p>
+                        ) : (
+                            <p className="text-2xl font-semibold text-bfsu-gold-text">Ten years since 8 February 2017</p>
+                        )}
+                        <p className="mt-3 max-w-sm text-sm text-bfsu-muted">
+                            Faculty established on 8 February 2017 (Gazette Extraordinary No. 2005/12).
+                        </p>
+                    </div>
+                    <div className="lg:col-span-7">
+                        <AnniversaryCountdown variant="surface" />
+                    </div>
                 </div>
             </PageHeader>
 

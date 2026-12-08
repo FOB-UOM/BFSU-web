@@ -1,45 +1,26 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-
-// Storage key + default MUST match public/theme-init.js
-const STORAGE_KEY = 'bfsu-theme';
-const DEFAULT_THEME = 'system';
-const THEMES = ['system', 'light', 'dark'];
+import {
+    THEME_STORAGE_KEY,
+    DEFAULT_THEME,
+    THEMES,
+    normalizeTheme,
+    readAndMigrateTheme,
+} from '../utils/theme';
 
 const ThemeContext = createContext(null);
 
-const readStored = () => {
-    try {
-        const v = window.localStorage.getItem(STORAGE_KEY);
-        return THEMES.includes(v) ? v : DEFAULT_THEME;
-    } catch {
-        return DEFAULT_THEME; // private mode / blocked storage
-    }
-};
-
-const systemPrefersDark = () =>
-    typeof window !== 'undefined' && window.matchMedia
-        ? window.matchMedia('(prefers-color-scheme: dark)').matches
-        : false;
+const getInitialTheme = () =>
+    typeof window !== 'undefined' ? readAndMigrateTheme(window.localStorage) : DEFAULT_THEME;
 
 export const ThemeProvider = ({ children }) => {
-    const [theme, setThemeState] = useState(readStored);
-    const [systemDark, setSystemDark] = useState(systemPrefersDark);
+    const [theme, setThemeState] = useState(getInitialTheme);
 
-    const resolved = theme === 'system' ? (systemDark ? 'dark' : 'light') : theme;
-
-    // Follow the OS setting live while in "system" mode
-    useEffect(() => {
-        if (!window.matchMedia) return undefined;
-        const mq = window.matchMedia('(prefers-color-scheme: dark)');
-        const onChange = (e) => setSystemDark(e.matches);
-        mq.addEventListener('change', onChange);
-        return () => mq.removeEventListener('change', onChange);
-    }, []);
-
-    // Keep other open tabs in sync
+    // Keep other open tabs in sync (also normalizing any legacy 'system' value to 'light')
     useEffect(() => {
         const onStorage = (e) => {
-            if (e.key === STORAGE_KEY) setThemeState(THEMES.includes(e.newValue) ? e.newValue : DEFAULT_THEME);
+            if (e.key === THEME_STORAGE_KEY) {
+                setThemeState(normalizeTheme(e.newValue));
+            }
         };
         window.addEventListener('storage', onStorage);
         return () => window.removeEventListener('storage', onStorage);
@@ -48,23 +29,27 @@ export const ThemeProvider = ({ children }) => {
     // Apply to <html>
     useEffect(() => {
         const root = document.documentElement;
-        root.classList.toggle('dark', resolved === 'dark');
+        const isDark = theme === 'dark';
+        root.classList.toggle('dark', isDark);
         root.setAttribute('data-theme', theme);
         const meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', resolved === 'dark' ? '#0A0A0A' : '#FAF9F6');
-    }, [theme, resolved]);
+        if (meta) meta.setAttribute('content', isDark ? '#0A0A0A' : '#FAF9F6');
+    }, [theme]);
 
     const setTheme = useCallback((next) => {
-        const value = THEMES.includes(next) ? next : DEFAULT_THEME;
+        const value = normalizeTheme(next);
         setThemeState(value);
         try {
-            window.localStorage.setItem(STORAGE_KEY, value);
+            window.localStorage.setItem(THEME_STORAGE_KEY, value);
         } catch {
             /* storage unavailable: the choice still applies for this visit */
         }
     }, []);
 
-    const value = useMemo(() => ({ theme, resolved, setTheme, themes: THEMES }), [theme, resolved, setTheme]);
+    const value = useMemo(
+        () => ({ theme, resolved: theme, setTheme, themes: THEMES }),
+        [theme, setTheme]
+    );
 
     return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 };

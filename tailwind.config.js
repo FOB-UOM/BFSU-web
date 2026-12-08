@@ -34,6 +34,7 @@ export default {
       },
       fontFamily: {
         sans: ['Outfit', '"Noto Sans Sinhala"', '"Noto Sans Tamil"', 'system-ui', 'sans-serif'],
+        serif: ['"Iowan Old Style"', '"Palatino Linotype"', 'Palatino', '"Book Antiqua"', 'Georgia', '"Times New Roman"', 'serif'],
       },
       boxShadow: {
         soft: 'var(--shadow-soft)',

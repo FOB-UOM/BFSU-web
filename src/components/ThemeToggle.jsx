@@ -1,15 +1,14 @@
 import React from 'react';
-import { Monitor, Sun, Moon } from 'lucide-react';
+import { Sun, Moon } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 
 const OPTIONS = [
-    { value: 'system', label: 'System theme', Icon: Monitor },
     { value: 'light', label: 'Light theme', Icon: Sun },
     { value: 'dark', label: 'Dark theme', Icon: Moon },
 ];
 
 /**
- * Three-way segmented control (System / Light / Dark) with a sliding thumb.
+ * Two-way segmented control (Light / Dark) with a sliding thumb.
  * Exposed to assistive tech as a radio group; arrow keys move between options.
  */
 export const ThemeToggle = ({ className = '' }) => {
