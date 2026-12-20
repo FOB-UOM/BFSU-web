@@ -17,8 +17,8 @@ export const siteConfig = {
         title: 'Business Faculty Students’ Union | University of Moratuwa',
         description:
             'Meet your representatives, find student support and explore news, events and resources from the Business Faculty Students’ Union at the University of Moratuwa.',
-        imageUrl: 'https://bfsu-uom.lk/images/og-cover-v27.jpg',
-        imageAlt: 'Business Faculty Students’ Union, University of Moratuwa. A rain-covered view of the Faculty entrance celebrating 10 years of the Faculty of Business, 2017–2027.',
+        imageUrl: 'https://bfsu-uom.lk/images/og-cover-v28.jpg',
+        imageAlt: 'Business Faculty Students’ Union, University of Moratuwa. Ivory and gold lettering over the Faculty entrance on a rainy evening. 10 Years of the Faculty of Business, 2017–2027.',
         imageWidth: 1200,
         imageHeight: 630,
         imageType: 'image/jpeg',
