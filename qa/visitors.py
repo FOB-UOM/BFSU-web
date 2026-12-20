@@ -41,6 +41,22 @@ with sync_playwright() as p:
     assert page.locator('.roster li').count() == 11
     assert page.locator('.roster img').count() == 11
     page.locator('.roster img').first.evaluate('img=>img.decode()')
+    assert page.locator('#committee-heading').inner_text() == 'Your Representatives'
+    assert page.locator('.roster').evaluate('el=>el.getBoundingClientRect().bottom<=innerHeight')
+    portraits = page.locator('.roster button')
+    portraits.first.focus()
+    page.keyboard.press('Enter')
+    viewer = page.locator('.portrait-viewer[open]')
+    viewer.wait_for()
+    for key, i in [('ArrowLeft', 10), ('ArrowRight', 0), ('ArrowRight', 1)]:
+        page.keyboard.press(key)
+        viewer.locator('img').evaluate('img=>img.decode()')
+        assert viewer.locator('img').get_attribute('src') == portraits.nth(i).locator('img').get_attribute('src')
+        for selector in ['[lang=si]', '.office']:
+            assert viewer.locator(selector).inner_text() == portraits.nth(i).locator(selector).inner_text()
+    page.keyboard.press('Escape')
+    assert portraits.first.evaluate('el=>document.activeElement===el')
+    print('PASS portrait wall, arrow keys, wrapping and focus return')
     page.locator('.zoom:has(img[src="/committee/incoming.jpg"])').click()
     page.locator('dialog[open] img').evaluate("img=>img.decode()")
     page.keyboard.press('Escape')

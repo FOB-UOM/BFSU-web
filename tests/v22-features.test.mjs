@@ -32,40 +32,46 @@ const readJpegDimensions = (buf) => {
 
 // ── 1. Social sharing thumbnail & initial HTML metadata ──────────────────────
 
-test('public/images/og-cover-v2.jpg is a baseline 1200x630 JPEG sized for WhatsApp/OG crawlers', () => {
-    const filePath = path.join(root, 'public/images/og-cover-v2.jpg');
-    assert.equal(fs.existsSync(filePath), true, 'og-cover-v2.jpg must exist');
+test('public/images/og-cover-v27.jpg is a baseline 1200x630 JPEG sized for WhatsApp/OG crawlers', () => {
+    const filePath = path.join(root, 'public/images/og-cover-v27.jpg');
+    assert.equal(fs.existsSync(filePath), true, 'og-cover-v27.jpg must exist');
     const buf = fs.readFileSync(filePath);
     const info = readJpegDimensions(buf);
     assert.equal(info.width, 1200);
     assert.equal(info.height, 630);
     assert.equal(info.progressive, false, 'baseline JPEG maximizes WhatsApp/crawler compatibility');
-    assert.ok(buf.length > 50_000 && buf.length < 300_000, `expected 50KB..300KB, got ${buf.length}`);
+    assert.ok(buf.length > 50_000 && buf.length < 280_000, `expected 50KB..280KB, got ${buf.length}`);
 });
 
 test('index.html defines complete Open Graph, Twitter Card, and canonical metadata without JS', () => {
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     const requiredSnippets = [
-        '<title>Faculty of Business | University of Moratuwa</title>',
+        '<title>Business Faculty Students’ Union | University of Moratuwa</title>',
         '<link rel="canonical" href="https://bfsu-uom.lk/" />',
         '<meta property="og:type" content="website" />',
         '<meta property="og:url" content="https://bfsu-uom.lk/" />',
-        '<meta property="og:title" content="Faculty of Business | University of Moratuwa" />',
-        'Celebrating 10 years of excellence, 2017–2027. Powered by BFSU UOM.',
-        '<meta property="og:image" content="https://bfsu-uom.lk/images/og-cover-v2.jpg" />',
-        '<meta property="og:image:secure_url" content="https://bfsu-uom.lk/images/og-cover-v2.jpg" />',
+        '<meta property="og:title" content="Business Faculty Students’ Union | University of Moratuwa" />',
+        'Meet your representatives, find student support and explore news, events and resources from the Business Faculty Students’ Union at the University of Moratuwa.',
+        '<meta property="og:image" content="https://bfsu-uom.lk/images/og-cover-v27.jpg" />',
+        '<meta property="og:image:secure_url" content="https://bfsu-uom.lk/images/og-cover-v27.jpg" />',
         '<meta property="og:image:type" content="image/jpeg" />',
         '<meta property="og:image:width" content="1200" />',
         '<meta property="og:image:height" content="630" />',
         '<meta property="og:image:alt"',
         '<meta name="twitter:card" content="summary_large_image" />',
-        '<meta name="twitter:title" content="Faculty of Business | University of Moratuwa" />',
-        '<meta name="twitter:image" content="https://bfsu-uom.lk/images/og-cover-v2.jpg" />',
+        '<meta name="twitter:title" content="Business Faculty Students’ Union | University of Moratuwa" />',
+        '<meta name="twitter:image" content="https://bfsu-uom.lk/images/og-cover-v27.jpg" />',
     ];
     for (const snippet of requiredSnippets) {
         assert.ok(html.includes(snippet), `index.html missing expected metadata: ${snippet}`);
     }
-    assert.equal(siteConfig.share.imageUrl, 'https://bfsu-uom.lk/images/og-cover-v2.jpg');
+    assert.equal(siteConfig.share.title, 'Business Faculty Students’ Union | University of Moratuwa');
+    for (const tag of ['og', 'twitter']) {
+        assert.ok(html.includes(`${tag}:description" content="${siteConfig.share.description}"`));
+        assert.ok(html.includes(`${tag}:image:alt" content="${siteConfig.share.imageAlt}"`));
+    }
+    assert.ok(!html.includes('og-cover-v2.jpg'));
+    assert.equal(siteConfig.share.imageUrl, 'https://bfsu-uom.lk/images/og-cover-v27.jpg');
 });
 
 // ── 2. Interactive 3D parallax math & independent depth separation ───────────
