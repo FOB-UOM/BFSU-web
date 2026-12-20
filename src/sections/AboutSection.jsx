@@ -15,6 +15,7 @@ export const AboutSection = () => (
                 <Typography variant="lead">{siteConfig.union.description}</Typography>
                 <div className="mt-8 flex flex-wrap gap-6">
                     <Button to="/about#committee" variant="ghost" arrow>Meet the committee</Button>
+                    <Button to="/about#role" variant="ghost" arrow>What we do</Button>
                     <Button to="/support" variant="ghost" arrow>Student support</Button>
                 </div>
             </Reveal>

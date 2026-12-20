@@ -28,6 +28,7 @@ with sync_playwright() as p:
         links.first.wait_for()
         routes.extend(links.evaluate_all("nodes => nodes.map(n => n.pathname)"))
     routes = list(dict.fromkeys(routes))
+    known_routes = set(routes)
     index.close()
     if os.getenv('BFSU_PATHS'):
         requested = os.environ['BFSU_PATHS'].split()
@@ -46,8 +47,18 @@ with sync_playwright() as p:
                 pg.goto(BASE + r)
                 pg.locator('main h1').first.wait_for()
                 assert pg.evaluate("document.documentElement.classList.contains('dark')") == (theme == 'dark')
+                if r in ('/news', '/events', '/careers', '/resources'):
+                    pg.locator('.choice-trigger[aria-busy]').first.wait_for(state='detached')
                 if r != '/nope':
                     assert 'Error 404' not in pg.locator('main').inner_text(), r
+                internal = pg.locator('a[href^="/"]').evaluate_all("els => els.map(el=>el.pathname)")
+                unknown = {path for path in internal if path not in known_routes and '.' not in path}
+                if unknown:
+                    issues.append(f'Unknown links on {r}: {unknown}')
+                if r == '/':
+                    pg.locator('#events article').last.scroll_into_view_if_needed()
+                    pg.locator('#events img').first.wait_for()
+                    pg.evaluate('window.scrollTo(0, 0)')
                 pg.evaluate("""async () => {
                     await document.fonts.ready;
                     await Promise.all([...document.images].map(i => { i.loading = 'eager'; return i.decode() }))
@@ -101,6 +112,8 @@ with sync_playwright() as p:
             ctx.close()
     b.close()
 
+for issue in set(issues):
+    print(issue)
 for k, v in res.items():
     print('AXE', k, v)
 print(f'done; routes={checks}, issues={len(issues)}, axe_pages_with_violations={len(res)}, axe_enabled={bool(AXE)}')

@@ -1,11 +1,11 @@
 // Transcribed left to right from BFSU's 6 October 2026 incoming artwork.
 // Keep the published Sinhala spellings. Announcement date is not a term boundary.
-// Only set poster after receiving permission to reproduce the artwork.
+// BFSU authorized web publication of the poster and its 11 crops with member consent.
 export const committeeData = {
     show: true,
     current: {
         label: 'Current committee',
-        poster: import.meta.env?.MODE === 'portraits' ? '/committee/incoming.jpg' : null,
+        poster: '/committee/incoming.jpg',
         width: 1000,
         height: 1000,
         alt: 'October 2026 committee announcement in Sinhala',

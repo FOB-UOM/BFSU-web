@@ -35,20 +35,27 @@ export const AnniversaryArtwork = () => {
         const el = stageRef.current;
         if (!el) return undefined;
         if (typeof IntersectionObserver === 'undefined') {
+            el.dataset.playing = 'true';
             setInView(true);
             return undefined;
         }
+        let visible = false;
+        const sync = () => { el.dataset.playing = String(visible && !document.hidden); };
         const io = new IntersectionObserver(
             ([entry]) => {
-                if (entry.isIntersecting) {
-                    setInView(true);
-                    io.disconnect();
-                }
+                visible = entry.isIntersecting;
+                sync();
+                // Draw the crest once. Only pause the continuous orbits on exit.
+                if (entry.intersectionRatio >= .2) setInView(true);
             },
-            { threshold: 0.2 }
+            { threshold: [0, .2] }
         );
         io.observe(el);
-        return () => io.disconnect();
+        document.addEventListener('visibilitychange', sync);
+        return () => {
+            io.disconnect();
+            document.removeEventListener('visibilitychange', sync);
+        };
     }, []);
 
     // Clean up any pending animation frame on unmount

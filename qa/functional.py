@@ -33,20 +33,22 @@ with sync_playwright() as p:
     pg.get_by_role('button',name='Management trainee').click(); mt,_=count()
     ok(fs<allc and mt<fs and 'track=FSM' in pg.url,'careers filters narrow results (%d>%d>%d) and persist in URL'%(allc,fs,mt))
     pg.get_by_role('button',name='Clear filters').click(); pg.wait_for_timeout(300)
-    pg.locator('select[aria-label="Filter by location"]').select_option('Colombo'); locc,_=count()
+    pg.get_by_role('combobox',name='Location').click(); pg.get_by_role('option',name='Colombo',exact=True).click(); locc,_=count()
     ok(locc<allc and 'location=Colombo' in pg.url,'location filter narrows results (%d>%d) and persists in URL'%(allc,locc))
     # --- department page related events & resources
-    pg.goto(B+'/academics/ds'); pg.wait_for_timeout(300)
+    pg.goto(B+'/academics/ds'); pg.locator('main h1').wait_for()
     ok(pg.get_by_role('heading',name='Related events').is_visible(),'department page shows related events')
     ok(pg.get_by_role('heading',name=re.compile('Department resources')).is_visible(),'department page shows resources')
     # --- news/events filters
-    pg.goto(B+'/events'); pg.wait_for_timeout(300); pg.locator('select').nth(0).select_option('DS'); pg.wait_for_timeout(300)
+    pg.goto(B+'/events'); pg.wait_for_timeout(300); pg.get_by_role('combobox',name='Department').click(); pg.get_by_role('option',name=re.compile('Decision Sciences')).click(); pg.wait_for_timeout(300)
     ok('dept=DS' in pg.url and pg.locator('article').count()>=3,'events dept filter -> %d'%pg.locator('article').count())
-    pg.locator('select').nth(3).select_option('2026'); pg.wait_for_timeout(300); ok(pg.locator('article').count()==2,'events DS+2026 = %d'%pg.locator('article').count())
+    pg.get_by_role('combobox',name='Year').click(); pg.get_by_role('option',name='2026').click(); pg.wait_for_timeout(300); ok(pg.locator('article').count()==2,'events DS+2026 = %d'%pg.locator('article').count())
     pg.goto(B+'/events?year=2017'); pg.wait_for_timeout(300); ok(pg.locator('article').count()==1,'events 2017 historical preserved')
-    pg.goto(B+'/news?dept=IM'); pg.wait_for_timeout(300); ok('Financial Services' in pg.locator('main').inner_text(),'news IM filter')
+    pg.goto(B+'/news?dept=IM'); pg.locator('main article').first.wait_for()
+    ok('Financial Services' in pg.locator('main').inner_text(),'news IM filter')
     # preserved historical content
-    pg.goto(B+'/events/wasath-hiru-mangalyaya-2025'); ok('වසත් හිරු' in pg.locator('main').inner_text(),'old event URL resolves')
+    pg.goto(B+'/events/wasath-hiru-mangalyaya-2025'); pg.locator('main h1').wait_for()
+    ok('වසත් හිරු' in pg.locator('main').inner_text(),'old event URL resolves')
     for u in ['/events/hanthana-trip-batch-24','/events/kodu-heena','/news/urgent-safety-alert','/news/student-feedback-form','/news/colours-award-winners-2025']:
         pg.goto(B+u); ok(pg.locator('h1').inner_text().strip()!='' and '404' not in pg.locator('h1').inner_text(),'preserved URL '+u)
     # --- contact copy
@@ -66,9 +68,18 @@ with sync_playwright() as p:
     # --- theme persistence
     pg.get_by_role('radio',name='Dark theme').first.click(); pg.reload(); ok(pg.evaluate("document.documentElement.classList.contains('dark')"),'dark theme persists')
     # --- committee archive (outdated poster never presented as current)
-    pg.goto(B+'/about'); pg.wait_for_timeout(500)
+    pg.goto(B+'/about'); pg.locator('#committee').wait_for()
     ok('6 October 2026' in pg.locator('main').inner_text() and pg.locator('a[href*="1525222412742261"]').count()==1,'October announcement links the incoming artwork')
     ok(pg.locator('details summary',has_text='Archive').is_visible(),'archived posters toggle visible')
+    portraits = pg.locator('#committee .roster img')
+    ok(portraits.count() == 11 and portraits.evaluate_all("""async photos => {
+        await Promise.all(photos.map(p => { p.loading='eager'; return p.decode() }))
+        return new Set(photos.map(p=>p.src)).size === 11 && photos.every(p=>p.naturalWidth===116 && p.naturalHeight===128)
+    }"""), '11 unique original-size portrait crops load')
+    pg.locator('.zoom:has(img[src="/committee/incoming.jpg"])').click()
+    pg.get_by_role('dialog').locator('img').evaluate('p=>p.decode()')
+    ok(pg.get_by_role('dialog').locator('img').get_attribute('src')=='/committee/incoming.jpg','incoming poster enlarges')
+    pg.keyboard.press('Escape')
     pg.locator('details summary',has_text='Archive').click(); pg.wait_for_timeout(400)
     img=pg.locator('details img[src*="committee/poster"]'); img.scroll_into_view_if_needed(); pg.wait_for_timeout(400)
     ok(img.evaluate('i=>i.naturalWidth')>0,'archived committee poster renders inside archive'); ok(pg.locator('#committee .roster [lang=si]').count()==11,'eleven named committee members')

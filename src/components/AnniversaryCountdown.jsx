@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { siteConfig } from '../data/siteConfig';
 import { getCountdownParts, pad2 } from '../utils/time';
 
@@ -6,17 +6,33 @@ import { getCountdownParts, pad2 } from '../utils/time';
  * Shared live countdown hook synchronized across the homepage and /10-years page.
  * Drives off siteConfig.anniversary.celebrationDateIso (Asia/Colombo offset).
  */
-export const useCelebrationCountdown = (targetIso = siteConfig.anniversary.celebrationDateIso) => {
+export const useCelebrationCountdown = (targetIso = siteConfig.anniversary.celebrationDateIso, container) => {
     const [parts, setParts] = useState(() => getCountdownParts(targetIso));
 
     useEffect(() => {
         if (!targetIso) return undefined;
-        setParts(getCountdownParts(targetIso));
-        const id = setInterval(() => {
-            setParts(getCountdownParts(targetIso));
-        }, 1000);
-        return () => clearInterval(id);
-    }, [targetIso]);
+        let timer;
+        let near = !container?.current || typeof IntersectionObserver === 'undefined';
+        const update = () => {
+            clearTimeout(timer);
+            if (!near || document.hidden) return;
+            const next = getCountdownParts(targetIso);
+            setParts(next);
+            if (!next.isComplete) timer = setTimeout(update, 1000 - Date.now() % 1000);
+        };
+        const observer = near ? null : new IntersectionObserver(([entry]) => {
+            near = entry.isIntersecting;
+            update();
+        }, { rootMargin: '240px' });
+        observer?.observe(container.current);
+        document.addEventListener('visibilitychange', update);
+        update();
+        return () => {
+            clearTimeout(timer);
+            observer?.disconnect();
+            document.removeEventListener('visibilitychange', update);
+        };
+    }, [targetIso, container]);
 
     return parts;
 };
@@ -47,8 +63,9 @@ const AnimatedDigits = ({ value, className = '' }) => (
  */
 export const AnniversaryCountdown = ({ variant = 'integrated', className = '' }) => {
     const { anniversary } = siteConfig;
+    const container = useRef(null);
     const { days, hours, minutes, seconds, isComplete } = useCelebrationCountdown(
-        anniversary.celebrationDateIso
+        anniversary.celebrationDateIso, container
     );
 
     const units = [
@@ -61,7 +78,7 @@ export const AnniversaryCountdown = ({ variant = 'integrated', className = '' })
     const isIntegrated = variant === 'integrated';
 
     return (
-        <div className={className} aria-live="off">
+        <div ref={container} className={className} aria-live="off">
             <div
                 className={
                     isIntegrated

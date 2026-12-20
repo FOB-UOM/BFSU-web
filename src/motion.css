@@ -1,0 +1,111 @@
+/* The photograph ends at the footer's ink colour in either theme. */
+.home-end { padding-top:0; background:#090f0d; }
+.gateway {
+  position:relative; isolation:isolate; overflow:hidden;
+  height:clamp(380px,43vw,740px);
+}
+.gateway img {
+  position:absolute; width:100%; height:100%; object-fit:cover; object-position:50% 62%;
+  opacity:.72; z-index:-3;
+}
+.gateway .wet-pane {
+  opacity:.26; z-index:-2;
+  mask-image:linear-gradient(black 20%,transparent 53%,transparent 79%,black);
+}
+.gateway::after {
+  content:''; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(#090f0d66,transparent 45%,#090f0d4d 65%,#090f0d 99%);
+}
+.gateway .frame {
+  font:400 clamp(6rem,14vw,16rem)/1 var(--display); letter-spacing:-.065em;
+  color:#fff8e8; padding-top:clamp(6.6rem,8.3vw,9rem);
+}
+.home-end .footer-title { padding-top:1.75rem; }
+.footer-email { overflow-wrap:anywhere; }
+.footer-links a { width:fit-content; max-width:100%; }
+.back-top svg { transition:translate .23s var(--ease); }
+.back-top:is(:hover,:focus-visible) svg { translate:0 -3px; }
+@media(max-width:650px) {
+  .gateway { height:clamp(340px,85vw,440px); }
+  .gateway .frame { padding-top:5.5rem; }
+  .gateway img { width:124%; max-width:none; left:-10%; height:auto; bottom:3%; mask-image:linear-gradient(transparent,black 37%,black 72%,transparent 97%); }
+  .gateway::after { background:linear-gradient(#090f0d70,transparent 48%,transparent 74%,#090f0d); }
+  .gateway img.wet-pane { mask-image:linear-gradient(transparent 5%,black 30%,transparent 59%); }
+}
+@media(prefers-reduced-motion:no-preference) {
+  @supports(animation-timeline:view()) {
+    .gateway img { animation:approach linear both; animation-timeline:view(); animation-range:entry 0% cover 85%; }
+    .gateway .wet-pane { animation-name:reflections; }
+    @keyframes approach { from { transform:scale(1.08) translateY(-3%); } to { transform:scale(1.01); } }
+    @keyframes reflections { from { transform:scale(1.09) translateY(-3%); opacity:.48; } to { transform:scale(1.01); opacity:.13; } }
+  }
+}
+@media(prefers-reduced-motion:reduce) { .gateway .wet-pane { display:none; } }
+
+.union-role { padding-block:var(--space); }
+.union-role h2 { max-width:17em; }
+.role-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:7vw; margin-top:3rem; }
+.role-grid figure { align-self:start; position:sticky; top:112px; }
+.role-grid figure span { display:block; margin-top:1rem; }
+.role-grid h3 { font:400 clamp(1.6rem,2.4vw,2.4rem)/1.15 var(--display); }
+.role-grid p { color:rgb(var(--muted)); line-height:1.78; margin:.8rem 0 2rem; }
+.role-grid p a,.role-grid figure span { color:rgb(var(--gold-text)); text-decoration:underline; text-underline-offset:4px; }
+.role-grid p a:hover { color:rgb(var(--ink)); }
+.roster [lang=si] { line-height:1.62; }
+@media(max-width:850px) {
+  .role-grid { grid-template-columns:1fr; gap:2.5rem; margin-top:1.75rem; }
+  .role-grid figure { position:static; }
+  .role-grid figure img { width:100%; max-height:55svh; object-fit:cover; }
+}
+.masthead .dropdown { max-height:calc(100dvh - 105px); overflow-y:auto; overscroll-behavior:contain; }
+.mobile-sheet details summary::-webkit-details-marker { display:none; }
+.mobile-sheet details[open] summary svg { rotate:180deg; }
+.mobile-sheet details summary svg { transition:rotate .2s var(--ease); }
+.masthead .dropdown a { display:flex; align-items:center; justify-content:space-between; gap:.6rem; min-height:46px; }
+@media(prefers-reduced-motion:no-preference) {
+  /* Only page titles and section openings have a masked entrance. */
+  main :is(.page-title,.department,.story) h1,
+  .reveal.is-visible :is(h2.type-h2,#anniversary-heading) {
+    animation:read-in .58s var(--ease) backwards;
+  }
+  @keyframes read-in {
+    from { clip-path:inset(-10% -5% 95%); translate:0 .18em; }
+    to { clip-path:inset(-10% -5% -16%); translate:0; }
+  }
+  .action svg,.footer-links a svg,.role-grid figure img { transition:transform .32s var(--ease); }
+  .action:is(:hover,:focus-visible) svg { transform:translateX(3px); }
+  .footer-links a:is(:hover,:focus-visible) svg { transform:translate(1px,-2px); }
+  .role-grid figure a:is(:hover,:focus-visible) img { transform:scale(.985); }
+  main > :first-child:not(.window) { transition:opacity .23s ease-out; }
+  @starting-style { main > :first-child:not(.window) { opacity:.72; } }
+  @supports(animation-timeline:view()) {
+    /* Reuse existing rule positions, including the lower edge of event rows. */
+    :is(.story-row,.event-row,#quick-links li,.imprint,.committee-archive,.department-note,section[aria-labelledby=dept-heading] li) {
+      position:relative; border-color:transparent !important;
+    }
+    :is(.story-row,.event-row,#quick-links li,.imprint,.committee-archive,.department-note,section[aria-labelledby=dept-heading] li)::before {
+      content:''; position:absolute; inset:0 0 auto; height:1px; pointer-events:none;
+      background:linear-gradient(90deg,var(--line) 46%,rgb(var(--gold-text)/.64) 50%,var(--line) 54%) 100% 0/250% 100%;
+      transform-origin:left;
+      animation:draw-rule linear both; animation-timeline:view(); animation-range:entry 0% cover 23%;
+    }
+    .events-feed .event-row::before,#main section[aria-labelledby=dept-heading] li::before { inset:auto 0 0; }
+    @keyframes draw-rule {
+      from { background-position:100% 0; transform:scaleX(.03); }
+      to { background-position:0 0; transform:scaleX(1); }
+    }
+    .role-grid figure img,.feature>div:first-child img,.reveal>img {
+      animation:uncover linear backwards; animation-timeline:view(); animation-range:entry 0% entry 80%;
+    }
+    #anniversary .anniversary-stage { animation:dial-arrival linear backwards; animation-timeline:view(); animation-range:entry 0% entry 75%; }
+    @keyframes dial-arrival { from { scale:.96; } to { scale:1; } }
+  }
+}
+
+/* Ease the change from the last reading section into the gate. */
+@media(prefers-reduced-motion:no-preference) {
+  @supports(animation-timeline:view()) {
+    .home-end .gateway { animation:gate-arrival linear backwards; animation-timeline:view(); animation-range:entry 0% entry 37%; }
+    @keyframes gate-arrival { from { opacity:.45; } }
+  }
+}

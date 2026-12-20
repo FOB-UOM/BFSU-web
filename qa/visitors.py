@@ -39,7 +39,11 @@ with sync_playwright() as p:
     page.locator('#committee').wait_for()
     page.wait_for_function("Math.abs(document.querySelector('#committee').getBoundingClientRect().top-112)<5")
     assert page.locator('.roster li').count() == 11
-    assert not page.locator('.roster img').count()
+    assert page.locator('.roster img').count() == 11
+    page.locator('.roster img').first.evaluate('img=>img.decode()')
+    page.locator('.zoom:has(img[src="/committee/incoming.jpg"])').click()
+    page.locator('dialog[open] img').evaluate("img=>img.decode()")
+    page.keyboard.press('Escape')
     page.locator('.committee-archive summary').click()
     page.locator('.committee-archive .zoom').click()
     page.locator('dialog[open] img').evaluate("img=>img.decode()")

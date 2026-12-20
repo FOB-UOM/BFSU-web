@@ -6,7 +6,7 @@ import { getIcon } from '../utils/iconMap';
 import { dateParts, formatDateRange, langOf } from '../utils/format';
 
 /** Date-led list row for an event (used on Home and /events). Undated events fall back to an icon tile. */
-export const EventRow = ({ event }) => {
+export const EventRow = ({ event, deferCover = false }) => {
     const Icon = getIcon(event.icon);
     const parts = dateParts(event.isoDate);
     const dateText = event.dateLabel || formatDateRange(event.isoDate, event.isoEndDate);
@@ -61,7 +61,7 @@ export const EventRow = ({ event }) => {
 
             {event.cover && (
                 <div className="col-span-2 mt-5 overflow-hidden md:col-span-1 md:mt-0 md:self-start">
-                    <ArchiveImage src={event.cover} alt="" sizes="(min-width: 768px) 176px, 100vw" />
+                    <ArchiveImage src={event.cover} defer={deferCover} alt="" sizes="(min-width: 768px) 176px, 100vw" />
                 </div>
             )}
         </article>

@@ -62,13 +62,13 @@ body:has(.mobile-sheet) { overflow:hidden; }
 .campus, .glass, .window::before {
   position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:-2;
 }
-.campus,.glass { object-fit:cover; filter:saturate(.53) sepia(.19); }
+.campus,.glass { object-fit:cover;  }
 .glass { opacity:0; transition:opacity .8s; }
 .glass.active { opacity:1; }
 .window::before {
   content:''; z-index:-1;
-  background:linear-gradient(180deg,rgba(5,11,10,.69),rgba(7,13,11,.23) 25%,rgba(7,13,12,.31) 61%,rgba(5,10,9,.8)),
-    radial-gradient(ellipse at 50% 51%,rgba(8,15,15,.57),transparent 68%);
+  background:linear-gradient(180deg,rgba(4,9,13,.46),transparent 25%,transparent 66%,rgba(4,9,13,.7)),
+    radial-gradient(ellipse at 50% 51%,rgba(4,10,14,.29),transparent 68%);
 }
 .window-copy { padding-top:.45rem; }
 .window-copy p,.scroll-cue {
@@ -76,7 +76,7 @@ body:has(.mobile-sheet) { overflow:hidden; }
   display:flex; align-items:center; justify-content:center; gap:1.1rem; font-weight:400;
 }
 .window h1 {
-  font:400 clamp(3rem,8.7vw,10.7rem)/.99 var(--display);
+  font:400 clamp(3rem,8.2vw,10.7rem)/.99 var(--display);
   letter-spacing:-.055em; margin:.32em 0 .09em;
   text-shadow:0 4px 27px #10171366;
 }
@@ -119,40 +119,38 @@ body:has(.mobile-sheet) { overflow:hidden; }
   .campus-time { display:none; }
   .scroll-cue { width:max-content; }
   .window-foot { bottom:3.7%; }
-  .window::before { background:linear-gradient(#0b1210b3,#0b12104d 27%,#0b121073 62%,#0b1210db); }
+  .window::before { background:linear-gradient(#0b1210b3,#0b121029 27%,#0b12102e 62%,#0b1210db); }
 }
 
-/* Daylight. Keep the green canopy and the stone at the edges of the pane. */
+/* Diffuse daylight over the type, with clear sightlines down the walkway. */
 :root:not(.dark) .over-window { color:#101e15; font-weight:600; --gold-text:82 48 15; }
-.morning { --sky:linear-gradient(#fffdf1de, #faf7e9b8 59px,transparent 183px); }
-.morning { color:#142319; background:#ede9d9; }
-.morning :is(.glass,.campus) { filter:saturate(.9); }
+.morning { --sky:linear-gradient(#fffdf1e6, #faf7e9c7 56px,transparent 163px); color:#102016; background:#ede9d9; }
 .morning::before {
-  background:var(--sky),radial-gradient(ellipse 58% 43% at 50% 44%, #fbf8edee 3%, #f8f6e8c9 41%, #f3f1db00 91%),
-    linear-gradient(0deg,#f9f6e9f5 0%,#faf6e8cc 8%,transparent 22%);
+  background:var(--sky),radial-gradient(ellipse 55% 41% at 50% 46%, #fcfaeeda 3%, #f6f5e5b8 41%, transparent 93%),
+    linear-gradient(0deg,#141e17c9,transparent 18%);
 }
-.morning h1 { text-shadow:none; }
-.morning h1 em { color:#603d19; }
+.morning h1 { text-shadow:0 1px 14px #fff9e999; }
+.morning h1 em { color:#543518; }
 .morning .discover { color:ivory; background:#202d24; }
 .morning .discover:hover { background:#48371e; }
-.morning .campus-time svg { color:#603d19; }
-.morning .campus-time span,.morning .window-foot svg { border-color:#192b2066; }
+.morning .window-foot { color:#fffbee; text-shadow:0 1px 5px #070b09; }
 .morning .window-foot,.morning .window-copy p { font-weight:600; }
 @media(max-width:1023px) {
   .morning::before {
-    background:var(--sky),radial-gradient(ellipse 83% 34% at 50% 47%, #fdfaedee 6%,#f7f5e5cc 48%,transparent 96%),
-      linear-gradient(0deg,#fff9ed 0%,#fff9edc7 8%,transparent 18%);
+    background:var(--sky),radial-gradient(ellipse 82% 32% at 50% 47%, #fdfaedda 6%,#f7f5e5b8 48%,transparent 96%),
+      linear-gradient(0deg,#101910cc,transparent 16%);
   }
 }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration:.34s; animation-timing-function:ease-out; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration:.55s; animation-timing-function:ease-out; }
 
 .touch-glass {
   position:absolute; inset:0; pointer-events:none; z-index:-2; background:center / cover;
+  transform:scale(1.026);
   mask-image:radial-gradient(90px at var(--touch,center),black,transparent);
   opacity:0; transition:opacity 2.4s;
 }
 .touch-glass.clear { opacity:1; transition-duration:.1s; }
-.evening .touch-glass { filter:saturate(.53) sepia(.19); }
+
 @media(prefers-reduced-motion:no-preference) {
   @supports(animation-timeline:view()) {
     .window picture,.window .glass,.touch-glass { animation:campus-depth linear both; animation-timeline:view(); animation-range:exit 0% exit 100%; }

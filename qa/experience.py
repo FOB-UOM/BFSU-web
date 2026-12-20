@@ -45,7 +45,7 @@ with sync_playwright() as pw:
             page.wait_for_timeout(340)
             assert page.evaluate("renders") == frozen
             page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
-            for target, image_url in [("Dark theme","/images/hero.webp"),("Light theme","/images/campus/morning.webp")]:
+            for target, image_url in [("Dark theme","/images/campus/faculty-dark.avif"),("Light theme","/images/campus/faculty-light.avif")]:
                 page.get_by_role("radio", name=target).click()
                 page.wait_for_function("url => document.querySelector('.campus').currentSrc.endsWith(url)", arg=image_url)
                 page.locator(".glass.active").wait_for()
@@ -55,7 +55,7 @@ with sync_playwright() as pw:
         else:
             assert not page.locator(".glass.active").count()
             assert page.evaluate("renders") == 0
-            assert "rain-" in page.locator(".campus").evaluate("el=>el.currentSrc")
+            assert "-rain" in page.locator(".campus").evaluate("el=>el.currentSrc")
             assert not page.evaluate("performance.getEntriesByType('resource').some(r=>r.name.includes('/assets/rain-'))")
             print("PASS static campus", width, motion)
         print("Local resource bytes by type", page.evaluate("""() => performance.getEntriesByType('resource')

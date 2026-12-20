@@ -17,26 +17,32 @@ in vec2 uv;
 out vec4 color;
 float heightAt(vec2 stepUV){ return texture(field, uv+stepUV).r; }
 void main() {
-    vec2 film = texture(field,uv).rg;
-    vec2 p = (uv-.5)*crop+.5+offset;
+    vec3 film = texture(field,uv).rgb;
+    vec2 p = (uv-.5)*crop+.5;
+    // The paving and nearest piers move more than the distant doors.
+    float distanceToDoor = length((p-vec2(.49,.58))*vec2(1.65,1.));
+    float nearPlane = smoothstep(.07,.62,distanceToDoor);
+    p += offset * (.45+.55*nearPlane);
     // The blue channel is fixed micro-condensation. Cleared paths expose
     // the sharp mip level and keep small beads away until the glass fogs up.
     float mist = 1.-film.g;
-    float grain = texture(field,uv).b * mist;
-    float focus = mist * (1.85 + .28*sin(uv.x*9.+uv.y*6.) + .4*grain);
+    float grain = film.b * mist;
+    float focus = mist * (1.43 - .7*nearPlane + .18*sin(p.x*11.+p.y*7.) + .55*grain);
     vec3 c = textureLod(campus,p,focus).rgb;
     vec3 sky = mix(vec3(.7,.81,1.),vec3(1.,.99,.93),daylight);
-    c = mix(c,sky,mist*(.051+.17*grain));
+    c = mix(c,sky,mist*(mix(.015,.037,daylight)+.18*grain));
     if (film.r > .012) {
         vec2 slope = vec2(heightAt(vec2(-pixel.x,0.))-heightAt(vec2(pixel.x,0.)),
                           heightAt(vec2(0.,-pixel.y))-heightAt(vec2(0.,pixel.y)));
         vec3 n = normalize(vec3(slope*3.1,.88));
         vec3 ray = refract(vec3(0.,0.,-1.),n,1./1.333);
-        vec2 bent = ray.xy * vec2(.36,.68) * (.52+.52*film.r);
+        vec2 bent = ray.xy * vec2(.29,.5) * (.43+.58*film.r+.15*nearPlane);
         vec3 lens = textureLod(campus,clamp(p+bent,0.,1.),.28).rgb;
         float glint = pow(max(0.,dot(n,normalize(vec3(-.3,.68,.68)))),mix(30.,14.,daylight));
         float edge = smoothstep(.05,.55,film.r);
-        vec3 water = lens * (.48+.56*edge);
+        vec3 water = lens * (.55+.53*edge);
+        // Warm reflections from the windows are most visible at dusk.
+        water += vec3(.32,.16,.045)*(1.-daylight)*max(0.,lens.r-lens.b)*edge;
         water += sky * (glint * mix(.94,.64,daylight) + .27*smoothstep(.35,.9,-n.y)*edge);
         c = mix(c,water,smoothstep(.018,.23,film.r));
     }
@@ -74,13 +80,13 @@ function pipeline(gl, img, day) {
         return texture;
     });
     gl.uniform1f(uniform('daylight'), day ? 1 : 0);
-    const offset = uniform('offset');
+    const offset = uniform('offset'), crop = uniform('crop'), pixel = uniform('pixel');
     return {
         resize(w,h,map) {
             gl.viewport(0,0,w,h);
             const ratio = (w/h) / (img.naturalWidth/img.naturalHeight);
-            gl.uniform2f(uniform('crop'),.974*Math.min(1,ratio),.974*Math.min(1,1/ratio));
-            gl.uniform2f(uniform('pixel'),1/map.width,1/map.height);
+            gl.uniform2f(crop,.974*Math.min(1,ratio),.974*Math.min(1,1/ratio));
+            gl.uniform2f(pixel,1/map.width,1/map.height);
             gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,map.width,map.height,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
         },
         draw(map,x,y) {
@@ -144,7 +150,7 @@ export function createWindow(canvas, img, onLoss, day = false) {
             for (const d of drops) { d.x*=w/oldW; d.y*=h/oldH; }
         } else {
             drops = Array.from({length:Math.ceil(w*h/1150)},() =>
-                bead(random()*w,random()*h,1.15+random()**4*4.5));
+                bead(random()*w,random()*h,1.15+random()**4*3.94));
             for (let i=0;i<7;i++) drops.push(bead(random()*w,random()*h,5+random()*4,30+random()*75));
         }
         paint(0);
@@ -159,7 +165,7 @@ export function createWindow(canvas, img, onLoss, day = false) {
         const rain = .84+.38*Math.sin(elapsed*.47)+.28*Math.sin(elapsed*1.7);
         // Keep the track mask transparent, including after long pauses.
         trail.globalCompositeOperation='destination-out';
-        trail.fillStyle='rgba(0,0,0,'+(1-Math.exp(-dt*.46))+')';
+        trail.fillStyle='rgba(0,0,0,'+(1-Math.exp(-dt*.39))+')';
         trail.fillRect(0,0,w,h);
         trail.globalCompositeOperation='source-over';
         const limit = Math.min(1260,Math.ceil(w*h/840));
@@ -201,15 +207,18 @@ export function createWindow(canvas, img, onLoss, day = false) {
                 d.r=Math.min(5,d.r);
             }
         }
-        drops = drops.filter(d=>d.r>=1 && d.y<h+22 && d.x>=-12 && d.x<w+12);
         ctx.globalCompositeOperation='source-over';
         ctx.drawImage(dew,0,0);
         ctx.globalCompositeOperation='lighter';
         ctx.drawImage(fog,0,0);
+        let live = 0;
         for (const d of drops) {
+            if (d.r<1 || d.y>=h+22 || d.x < -12 || d.x>=w+12) continue;
+            drops[live++] = d;
             const ry=d.r*d.aspect*(1+d.v*.002);
             ctx.drawImage(cap,d.x-d.r,d.y-ry,2*d.r,2*ry);
         }
+        drops.length = live;
         renderer.draw(map,x,y);
     }
 
@@ -226,6 +235,10 @@ export function createWindow(canvas, img, onLoss, day = false) {
                     if (sampleTime/samples > 41 && pixels > 570000) {
                         budget = Math.max(520000,Math.floor(pixels*.72));
                         resize();
+                        last=now;
+                        sampleTime=samples=0;
+                        frame=requestAnimationFrame(tick);
+                        return;
                     }
                     sampleTime=samples=0;
                 }

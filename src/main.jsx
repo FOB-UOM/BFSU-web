@@ -4,6 +4,8 @@ import App from './App.jsx';
 import './index.css';
 import './edition.css';
 import './window.css';
+import './motion.css';
+import './choices.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
     <React.StrictMode>
