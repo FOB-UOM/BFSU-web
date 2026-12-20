@@ -1,0 +1,7 @@
+# Vite gives these assets new filenames whenever their contents change.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Keep the stable font URLs revalidatable after a week.
+/fonts/*
+  Cache-Control: public, max-age=604800

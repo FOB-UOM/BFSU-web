@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ArrowUpRight, ChevronDown, Menu, X, CloudRain, Play, Pause } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Check, Menu, X, CloudRain, Play, Pause } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 import { navLinks, moreLinks, contactLink } from '../data/linksData';
 import { siteConfig } from '../data/siteConfig';
@@ -56,7 +56,7 @@ export const Navbar = () => {
     // Escape closes (and returns focus to the button); clicking/tapping outside closes
     useEffect(() => {
         if (!isOpen) return undefined;
-        const content = document.querySelectorAll('#main, footer');
+        const content = document.querySelectorAll('#main, footer, a[href="#main"].sr-only');
         content.forEach(el => { el.inert = true; });
         const onKey = (e) => {
             if (e.key === 'Escape') {
@@ -75,6 +75,23 @@ export const Navbar = () => {
             document.removeEventListener('pointerdown', onPointer);
         };
     }, [isOpen]);
+
+    // Keep normal Tab order for this navigation disclosure. Arrow keys
+    // provide a shortcut through the links without imposing menu semantics.
+    function navigateMore(event) {
+        const { key } = event;
+        if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(key)) return;
+        event.preventDefault();
+        setMoreOpen(true);
+        requestAnimationFrame(() => {
+            const links = Array.from(moreRef.current?.querySelectorAll('a') || []);
+            const i = links.indexOf(document.activeElement);
+            const last = links.length - 1;
+            const next = key === 'Home' ? 0 : key === 'End' ? last
+                : key === 'ArrowDown' ? (i + 1) % links.length : i <= 0 ? last : i - 1;
+            links[next]?.focus();
+        });
+    }
 
     const desktopLink = ({ isActive }) => 'nav-item ' + (isActive ? 'current' : '');
 
@@ -103,7 +120,8 @@ export const Navbar = () => {
                                 )}
                             </NavLink>
                         ))}
-                        <div ref={moreRef} className="relative">
+                        <div ref={moreRef} className="relative" onKeyDown={navigateMore}
+                            onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setMoreOpen(false); }}>
                             <button
                                 type="button"
                                 aria-expanded={moreOpen}
@@ -118,7 +136,7 @@ export const Navbar = () => {
                                     {moreLinks.map((l) => (
                                         <li key={l.to}>
                                             <NavLink to={l.to} className={({ isActive }) => `block rounded-xl px-4 py-3 text-sm font-medium transition-colors ${isActive ? 'bg-bfsu-subtle text-bfsu-gold-text' : 'text-bfsu-ink hover:bg-bfsu-subtle'}`}>
-                                                {l.name}
+                                                {l.name}{pathname === l.to && <Check aria-hidden size={16} />}
                                             </NavLink>
                                         </li>
                                     ))}
@@ -169,7 +187,7 @@ export const Navbar = () => {
                             </NavLink>
                         ))}
                         <details>
-                            <summary className="cursor-pointer rounded-2xl px-4 py-3 font-medium text-bfsu-muted">More</summary>
+                            <summary className="flex cursor-pointer items-center justify-between px-4 py-3 font-medium">More <ChevronDown aria-hidden size={18} /></summary>
                             {moreLinks.map(({ name, to }) => (
                                 <NavLink key={to} to={to} className="block rounded-xl py-3 pl-9 font-semibold text-bfsu-ink hover:bg-bfsu-subtle">{name}</NavLink>
                             ))}

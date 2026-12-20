@@ -34,7 +34,8 @@ export const AcademicsPage = () => {
                                 The Faculty was established on 8 February 2017 by Gazette Extraordinary No. 2005/12. Its current Dean is {faculty.currentDean.name}, who took office on 15 September 2026.
                             </Typography>
                             <div className="mt-7 flex flex-wrap gap-3">
-                                <Button to="/resources?group=curriculum" arrow>Curricula & handbooks</Button>
+                                <Button to="/resources?group=curriculum" arrow>Curricula</Button>
+                                <Button to="/resources?group=handbook" variant="ghost" arrow>Handbooks</Button>
                                 <Button href={faculty.officialUrl} variant="secondary">Official faculty site</Button>
                             </div>
                         </Reveal>

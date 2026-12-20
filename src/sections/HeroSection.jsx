@@ -10,6 +10,9 @@ const localTime = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Colombo', hour: '2-digit', minute: '2-digit',
 });
 
+const portrait = '(orientation: portrait) and (max-width: 759px), (orientation: portrait) and (hover: none), (orientation: portrait) and (prefers-reduced-motion: reduce)';
+const staticPane = '(prefers-reduced-motion: reduce), (hover: none), (max-width: 759px)';
+
 function CampusTime() {
     const [time, setTime] = useState(() => localTime.format(Date.now()));
     useEffect(() => {
@@ -24,7 +27,8 @@ function CampusTime() {
 export const HeroSection = () => {
     const { theme } = useTheme();
     const day = theme === 'light';
-    const still = '/images/campus/' + (day ? 'morning-rain-' : 'rain-');
+    const scene = '/images/campus/faculty-' + theme;
+    const still = scene + '-rain';
     const image = useRef(null);
     const surface = useRef(null);
     const paused = useRainPaused();
@@ -69,7 +73,7 @@ export const HeroSection = () => {
         function touch(e) {
             if (e.pointerType !== 'touch' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             const rect = pane.getBoundingClientRect();
-            pane.style.backgroundImage = day ? 'url(/images/campus/morning.webp)' : 'url(/images/hero.webp)';
+            pane.style.backgroundImage = 'url(' + scene + (matchMedia('(orientation: portrait)').matches ? '-portrait' : '') + '.webp)';
             pane.style.setProperty('--touch', (e.clientX-rect.left)+'px '+(e.clientY-rect.top)+'px');
             pane.classList.add('clear');
             clearTimeout(timer);
@@ -84,15 +88,18 @@ export const HeroSection = () => {
             parent.removeEventListener('pointerdown', touch);
             parent.removeEventListener('pointermove', touch);
         };
-    }, [day, paused, ready]);
+    }, [scene, paused, ready]);
 
     return (
         <section className={day ? 'window morning' : 'window evening'} id="home">
             <picture key={theme}>
-                <source media="(max-width: 759px) and (orientation: portrait)" srcSet={still + 'mobile.webp'} />
-                <source media="(prefers-reduced-motion: reduce), (hover: none), (max-width: 759px)" srcSet={still + 'still.webp'} />
-                <img className="campus" ref={image} src={day ? '/images/campus/morning.webp' : '/images/hero.webp'} width="913" height="460"
-                    alt={day ? 'The University of Moratuwa entrance, digitally relit to suggest a rainy morning.' : 'The illuminated entrance to the University of Moratuwa among trees at night.'} fetchPriority="high" />
+                <source media={portrait} type="image/avif" srcSet={still + '-portrait.avif'} />
+                <source media={portrait} srcSet={still + '-portrait.webp'} />
+                <source media={staticPane} type="image/avif" srcSet={still + '.avif'} />
+                <source media={staticPane} srcSet={still + '.webp'} />
+                <source type="image/avif" srcSet={scene + '.avif'} />
+                <img className="campus" ref={image} src={scene + '.webp'} width="1480" height="833"
+                    alt="AI-adapted view along the rain-wet walkway to the Faculty of Business entrance." fetchPriority="high" />
             </picture>
             <canvas aria-hidden="true" ref={surface} className={ready ? 'glass active' : 'glass'} />
             <div ref={clear} aria-hidden="true" className="touch-glass" />

@@ -297,6 +297,10 @@
   animation: anniversary-orbit-ccw 48s linear infinite;
 }
 
+.anniversary-stage:not([data-playing="true"]) :is(.anniversary-rim, .anniversary-orbit-a, .anniversary-orbit-b) {
+  animation-play-state: paused;
+}
+
 .countdown-digit {
   animation: countdown-digit-in 340ms var(--ease) both;
   transform-origin: 50% 65%;

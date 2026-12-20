@@ -1,3 +1,6 @@
+import { Link } from 'react-router-dom';
+import { getEventBySlug } from '../utils/content';
+import { ArchiveImage } from '../components/ArchiveImage';
 import { Container } from '../components/ui/Container';
 import { Typography } from '../components/ui/Typography';
 import { Reveal } from '../components/ui/Reveal';
@@ -32,6 +35,7 @@ export const AboutUs = () => {
                             <Typography variant="lead">{siteConfig.union.description}</Typography>
                             <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3">
                                 {show && <Button to="/about#committee" arrow>Meet the committee</Button>}
+                                <Button to="/about#role" variant="ghost" arrow>What we do</Button>
                                 <Button to="/contact" variant="ghost" arrow>Contact the Union</Button>
                             </div>
                         </div>
@@ -82,6 +86,32 @@ export const AboutUs = () => {
                     </Container>
                 </section>
             )}
+            <section id="role" className="union-role" aria-labelledby="role-title">
+                <Container>
+                    <Reveal>
+                        <h2 id="role-title" className="type-h2">The Role of the Students’ Union</h2>
+                    </Reveal>
+                    <div className="role-grid">
+                        <figure>
+                            <Link to="/events/batch-26-inauguration-2026">
+                                <ArchiveImage src="/images/campus/batch26-welcome.webp" sizes="(min-width: 900px) 39vw, 90vw" />
+                                <span>Welcoming Batch 26 to the Faculty</span>
+                            </Link>
+                        </figure>
+                        <div>
+                            <h3>Representing students</h3>
+                            <p>Students elect the committee to speak on their behalf. If a concern affects your batch, <Link to="/contact">tell your representatives</Link> what happened and who is affected so they can raise it with the Faculty administration.</p>
+                            <h3>Academic support and welfare</h3>
+                            <p>We share <Link to="/news/ugs-exam-timetables-dec-2026">exam notices</Link> and help students find the right office for a question about studies, accommodation or financial support. The <Link to="/support">student support directory</Link> also lists confidential counselling contacts.</p>
+                            <h3>Culture and sport</h3>
+                            <p>Students celebrated the New Year together at <Link lang="si" to="/events/wasath-hiru-mangalyaya-2025">{getEventBySlug('wasath-hiru-mangalyaya-2025')?.title}</Link>. The Union archive also records an <Link to="/events/bfsu-cricket-match-2025">inter-batch cricket match</Link> in 2025.</p>
+                            <h3>Community outreach and student leadership</h3>
+                            <p>Students take the lead on projects for the Faculty and the wider community. Batch 24 organised an <Link to="/events/iced-coffee-dansala-2025">iced coffee dansala</Link>. Through <Link to="/events/sarasavi-panhida-2025">Sarasavi Panhida</Link>, BFSU ran A/L study sessions in Sinhala, English and Tamil for over 100 school students.</p>
+                            <Button to="/events?society=BFSU" variant="ghost" arrow>Browse Union activities</Button>
+                        </div>
+                    </div>
+                </Container>
+            </section>
         </>
     );
 };

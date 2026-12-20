@@ -40,7 +40,14 @@ export const ThemeProvider = ({ children }) => {
     const setTheme = useCallback((next) => {
         const value = normalizeTheme(next);
         if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            document.startViewTransition(() => flushSync(() => setThemeState(value)));
+            document.startViewTransition(async () => {
+                flushSync(() => setThemeState(value));
+                const photo = document.querySelector('.campus');
+                if (photo) await Promise.race([
+                    photo.decode().catch(() => {}),
+                    new Promise(resolve => setTimeout(resolve, 450)),
+                ]);
+            });
         } else {
             setThemeState(value);
         }

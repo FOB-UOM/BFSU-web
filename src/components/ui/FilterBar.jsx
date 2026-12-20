@@ -1,32 +1,29 @@
-import React from 'react';
-import { ChevronDown, X } from 'lucide-react';
+import { lazy, Suspense, useId } from 'react';
+import { X } from 'lucide-react';
 
-/**
- * Accessible filter row built from native <select>s (best mobile UX, full keyboard + screen-reader support).
- *   fields : [{ key, label, options: [{ id, label }] }]  — an "All" option is added automatically
- *   values : { [key]: id }   onChange(key, id)   onReset()   resultText: live-region message
- */
+const Choice = lazy(() => import('./Choice'));
+
+export function FilterField({ field, value, onChange }) {
+    const id = useId();
+    return (
+        <div className="filter-field">
+            <span id={id}>{field.label}</span>
+            <Suspense fallback={<div className="choice-trigger" aria-busy="true">{field.allLabel}</div>}>
+                <Choice field={field} labelId={id} value={value} onChange={onChange} />
+            </Suspense>
+        </div>
+    );
+}
+
 export const FilterBar = ({ fields, values, onChange, onReset, active, resultText }) => (
     <div role="group" aria-label="Filters" className="mb-10 border-y border-bfsu-line py-5">
-        <div className="flex flex-wrap items-end gap-x-5 gap-y-4">
-            {fields.map((f) => (
-                <label key={f.key} className="flex min-w-[9.5rem] flex-1 flex-col gap-1.5 sm:flex-none">
-                    <span className="text-xs font-semibold text-bfsu-muted">{f.label}</span>
-                    <span className="relative">
-                        <select
-                            value={values[f.key]}
-                            onChange={(e) => onChange(f.key, e.target.value)}
-                            className="h-11 w-full appearance-none rounded-full border border-bfsu-line-strong bg-bfsu-bg pl-4 pr-10 text-sm font-medium text-bfsu-ink transition-colors hover:border-bfsu-gold-text focus-visible:outline-none"
-                        >
-                            <option value="all">{f.allLabel || 'All'}</option>
-                            {f.options.map((o) => (
-                                <option key={o.id} value={o.id}>{o.label}</option>
-                            ))}
-                        </select>
-                        <ChevronDown size={16} aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-bfsu-muted" />
-                    </span>
-                </label>
+        <div className="filter-grid">
+            {fields.map(f => (
+                <FilterField key={f.key} field={f} value={values[f.key]} onChange={v => onChange(f.key, v)} />
             ))}
+        </div>
+        <div className="filter-summary">
+            <p role="status" aria-live="polite" className="text-sm text-bfsu-muted">{resultText}</p>
             {active && (
                 <button
                     type="button"
@@ -37,7 +34,6 @@ export const FilterBar = ({ fields, values, onChange, onReset, active, resultTex
                 </button>
             )}
         </div>
-        <p role="status" aria-live="polite" className="mt-4 text-sm text-bfsu-muted">{resultText}</p>
     </div>
 );
 

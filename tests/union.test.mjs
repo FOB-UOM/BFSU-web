@@ -105,7 +105,11 @@ test('the July quiz remains separate from InsureChamp and links to the host gall
 test('the October roster identifies eleven elected representatives in the original script', () => {
     const { members, announced, poster } = committeeData.current;
     assert.equal(announced, '6 October 2026');
-    assert.equal(poster, null);
+    assert.equal(poster, '/committee/incoming.jpg');
+    assert.ok(existsSync('public' + poster));
+    assert.equal(new Set(members.map(m => m.portrait)).size, 11);
+    for (const { portrait } of members) assert.ok(existsSync('public/committee/' + portrait + '.webp'), portrait);
+    assert.equal(members.find(m => m.portrait === 'treasurer').role, 'Junior Treasurer');
     assert.equal(new Set(members.map(m => m.name)).size, 11);
     assert.equal(members.filter(m => m.role === 'Committee member').length, 4);
     assert.ok(members.every(m => /\p{Script=Sinhala}/u.test(m.name) && m.role));

@@ -1,13 +1,27 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { Container } from './ui/Container';
 import { FacebookIcon, LinkedInIcon } from './ui/SocialIcons';
 import { siteConfig } from '../data/siteConfig';
 import { footerResources, footerQuickLinks } from '../data/linksData';
 
-export const Footer = () => (
-    <footer className="colophon scope-dark">
+import { useRainPaused } from '../utils/rainPreference';
+
+export const Footer = () => {
+    const home = useLocation().pathname === '/';
+    const paused = useRainPaused();
+    return (
+    <footer className={'colophon scope-dark' + (home ? ' home-end' : '')}>
+        {home && (
+            <div className="gateway" aria-hidden="true">
+                <img loading="lazy" decoding="async" src="/images/hero.webp" alt="" />
+                {!paused && !navigator.connection?.saveData && (
+                    <img className="wet-pane" loading="lazy" decoding="async" src="/images/campus/rain-still.webp" alt="" />
+                )}
+                <div className="frame">BFSU</div>
+            </div>
+        )}
         <Container>
             <div className="footer-title">
                 <Link to="/" className="signature">
@@ -39,6 +53,7 @@ export const Footer = () => (
                 </nav>
                 <div>
                     <h2>Connect</h2>
+                    <a className="footer-email" href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>
                     {[[siteConfig.social.facebook,FacebookIcon],[siteConfig.social.linkedin,LinkedInIcon]].map(([s,Icon]) =>
                         <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer">
                             <Icon size={17} />{s.label}<span className="sr-only"> (opens in a new tab)</span>
@@ -52,4 +67,5 @@ export const Footer = () => (
             </div>
         </Container>
     </footer>
-);
+    );
+};

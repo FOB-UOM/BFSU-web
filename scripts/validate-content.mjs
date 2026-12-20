@@ -118,6 +118,9 @@ if (!isDay(careers.lastVerifiedDate)) err('careers.lastVerifiedDate invalid');
 
 // ── committee / config / prohibited assets ──
 if (committeeData.current?.poster && !fileOk(committeeData.current.poster)) err('current committee poster file not found');
+for (const { portrait } of committeeData.current?.members || []) {
+    if (portrait && !fileOk('/committee/' + portrait + '.webp')) err('missing portrait for ' + portrait);
+}
 for (const a of committeeData.archive || []) if (!fileOk(a.poster)) err(`archived committee poster not found: ${a.poster}`);
 if (committeeData.show && !committeeData.current?.poster) warn('committee: current poster not supplied yet (original announcement linked, previous poster in archive)');
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(siteConfig.contact.email)) err('siteConfig.contact.email invalid');

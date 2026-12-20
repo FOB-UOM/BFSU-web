@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, ChevronDown, Clock, MapPin } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Clock, MapPin } from 'lucide-react';
 import { Container } from '../components/ui/Container';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Reveal } from '../components/ui/Reveal';
-import { PillGroup } from '../components/ui/FilterBar';
+import { FilterField, PillGroup } from '../components/ui/FilterBar';
 import { Typography } from '../components/ui/Typography';
 import careerData from '../data/careerOpportunities.json';
 import { careerPathways } from '../data/careerPathwaysData';
@@ -200,23 +200,9 @@ export const CareersPage = () => {
                         <PillGroup label="Track" options={TRACKS} value={values.track} onChange={(v) => set('track', v)} />
                         <div className="flex flex-wrap items-center justify-between gap-4">
                             <PillGroup label="Type" options={TYPES} value={values.type} onChange={(v) => set('type', v)} />
-                            <label className="flex max-w-full flex-wrap items-center gap-2.5">
-                                <span className="text-xs font-semibold text-bfsu-muted">Location</span>
-                                <span className="relative max-w-full">
-                                    <select
-                                        aria-label="Filter by location"
-                                        value={values.location}
-                                        onChange={(e) => set('location', e.target.value)}
-                                        className="h-10 max-w-full appearance-none rounded-full border border-bfsu-line-strong bg-bfsu-bg pl-4 pr-9 text-xs font-semibold text-bfsu-ink transition-colors hover:border-bfsu-gold-text focus-visible:outline-none"
-                                    >
-                                        <option value="all">Any location</option>
-                                        {locations.map((loc) => (
-                                            <option key={loc} value={loc}>{loc}</option>
-                                        ))}
-                                    </select>
-                                    <ChevronDown size={14} aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-bfsu-muted" />
-                                </span>
-                            </label>
+                            <FilterField field={{ label: 'Location', allLabel: 'Any location',
+                                options: locations.map(loc => ({ id: loc, label: loc })) }}
+                                value={values.location} onChange={v => set('location', v)} />
                         </div>
                         {active && (
                             <button type="button" onClick={reset} className="self-start text-xs font-semibold text-bfsu-gold-text hover:text-bfsu-ink">
