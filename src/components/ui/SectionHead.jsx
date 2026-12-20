@@ -10,6 +10,6 @@ export const SectionHead = ({ title, lead, to, linkLabel, id }) => (
             <Typography variant="h2" id={id}>{title}</Typography>
             {lead && <Typography variant="p" className="mt-4">{lead}</Typography>}
         </div>
-        {to && <Button to={to} variant="ghost" arrow>{linkLabel || 'View all'}</Button>}
+        {to && <Button to={to} className="shrink-0 self-start md:self-end" variant="ghost" arrow>{linkLabel || 'View all'}</Button>}
     </Reveal>
 );

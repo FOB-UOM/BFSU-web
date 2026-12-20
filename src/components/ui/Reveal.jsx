@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 /**
- * Scroll-reveal wrapper: fades + rises 14px once, the first time it enters the viewport.
+ * Scroll-reveal wrapper: fades briefly once, the first time it enters the viewport.
  *   delay : ms, use 60–80 per sibling for a gentle stagger
  *   as    : element type (default div)
  * Honours prefers-reduced-motion (renders visible immediately) and falls back to
@@ -25,7 +25,7 @@ export const Reveal = ({ as: Tag = 'div', delay = 0, className = '', children, .
                     io.disconnect();
                 }
             },
-            { threshold: 0, rootMargin: '0px 0px -6% 0px' }
+            { threshold: 0, rootMargin: '0px 0px 36px 0px' }
         );
         io.observe(el);
         return () => io.disconnect();

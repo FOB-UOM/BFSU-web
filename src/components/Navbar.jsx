@@ -1,26 +1,36 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu, X, CloudRain, Play, Pause } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 import { navLinks, moreLinks, contactLink } from '../data/linksData';
 import { siteConfig } from '../data/siteConfig';
 
+import { useRainPaused, toggleRain } from '../utils/rainPreference';
+
 export const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
-    const [scrolled, setScrolled] = useState(false);
+    const paused = useRainPaused();
+    const action = paused ? "Resume rain" : "Pause rain";
     const [moreOpen, setMoreOpen] = useState(false);
     const moreRef = useRef(null);
     const { pathname } = useLocation();
     const wrapRef = useRef(null);
     const buttonRef = useRef(null);
 
-    const transparent = pathname === '/' && !scrolled && !isOpen;
-    useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 40);
+    const transparent = pathname === '/' && !isOpen;
+    useLayoutEffect(() => {
+        if (!transparent) return;
+        const header = wrapRef.current;
+        let last;
+        const onScroll = () => {
+            const frost = Math.max(0, Math.min(1, window.scrollY / 118));
+            if (last !== frost) header.style.setProperty('--frost', String(frost));
+            last = frost;
+        };
         onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
         return () => window.removeEventListener('scroll', onScroll);
-    }, []);
+    }, [transparent]);
 
     // Prevent hidden navigation from keeping the page locked after a rotation.
     useEffect(() => {
@@ -118,6 +128,10 @@ export const Navbar = () => {
                     </div>
 
                     <div className="flex items-center gap-2 sm:gap-3">
+                        <button className="rain-toggle" type="button" aria-label={action} title={action} onClick={toggleRain}>
+                            <CloudRain size={19} aria-hidden="true" />
+                            {paused ? <Play size={10} /> : <Pause size={10} />}
+                        </button>
                         <ThemeToggle />
                         <div className="hidden lg:block">
                             <Link className="contact-link" to={contactLink.to}>{contactLink.name}<ArrowUpRight size={16} /></Link>

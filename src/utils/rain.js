@@ -12,32 +12,38 @@ const fragment = `#version 300 es
 precision highp float;
 uniform sampler2D campus, field;
 uniform vec2 pixel, crop, offset;
+uniform float daylight;
 in vec2 uv;
 out vec4 color;
 float heightAt(vec2 stepUV){ return texture(field, uv+stepUV).r; }
 void main() {
     vec2 film = texture(field,uv).rg;
     vec2 p = (uv-.5)*crop+.5+offset;
-    vec3 haze = textureLod(campus,p,1.72).rgb;
-    vec3 clear = textureLod(campus,p,0.).rgb;
-    vec3 c = mix(haze,clear, .27 + .73*film.g);
-    c += vec3(.042,.052,.055)*(1.-film.g);
-    if (film.r > .01) {
+    // The blue channel is fixed micro-condensation. Cleared paths expose
+    // the sharp mip level and keep small beads away until the glass fogs up.
+    float mist = 1.-film.g;
+    float grain = texture(field,uv).b * mist;
+    float focus = mist * (1.85 + .28*sin(uv.x*9.+uv.y*6.) + .4*grain);
+    vec3 c = textureLod(campus,p,focus).rgb;
+    vec3 sky = mix(vec3(.7,.81,1.),vec3(1.,.99,.93),daylight);
+    c = mix(c,sky,mist*(.051+.17*grain));
+    if (film.r > .012) {
         vec2 slope = vec2(heightAt(vec2(-pixel.x,0.))-heightAt(vec2(pixel.x,0.)),
                           heightAt(vec2(0.,-pixel.y))-heightAt(vec2(0.,pixel.y)));
-        vec3 n = normalize(vec3(slope*3.4,.95));
-        // Reversed miniature of the scene inside each convex lens.
-        vec3 lens = textureLod(campus,p-n.xy*vec2(.145,.27),.4).rgb;
-        float glint = pow(max(0.,dot(n, normalize(vec3(-.25,.67,.66)))),22.);
-        float rim = smoothstep(.04,.4,film.r);
-        vec3 water = lens * (.54+.52*rim) + vec3(1.,.94,.79)*glint*.94;
-        water += .28*smoothstep(.37,.85,-n.y)*rim;
-        c = mix(c,water,smoothstep(.018,.18,film.r));
+        vec3 n = normalize(vec3(slope*3.1,.88));
+        vec3 ray = refract(vec3(0.,0.,-1.),n,1./1.333);
+        vec2 bent = ray.xy * vec2(.36,.68) * (.52+.52*film.r);
+        vec3 lens = textureLod(campus,clamp(p+bent,0.,1.),.28).rgb;
+        float glint = pow(max(0.,dot(n,normalize(vec3(-.3,.68,.68)))),mix(30.,14.,daylight));
+        float edge = smoothstep(.05,.55,film.r);
+        vec3 water = lens * (.48+.56*edge);
+        water += sky * (glint * mix(.94,.64,daylight) + .27*smoothstep(.35,.9,-n.y)*edge);
+        c = mix(c,water,smoothstep(.018,.23,film.r));
     }
     color = vec4(c,1.);
 }`;
 
-function pipeline(gl, img) {
+function pipeline(gl, img, day) {
     const program = gl.createProgram();
     for (const [type,src] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]) {
         const shader = gl.createShader(type);
@@ -67,6 +73,7 @@ function pipeline(gl, img) {
         }
         return texture;
     });
+    gl.uniform1f(uniform('daylight'), day ? 1 : 0);
     const offset = uniform('offset');
     return {
         resize(w,h,map) {
@@ -100,73 +107,107 @@ function brush(rgb, stops) {
     return canvas;
 }
 
-export function createWindow(canvas, img, onLoss) {
+export function createWindow(canvas, img, onLoss, day = false) {
     const gl = canvas.getContext('webgl2',{ antialias:false, depth:false, alpha:false, powerPreference:'low-power' });
     if (!gl) return null;
-    const renderer = pipeline(gl,img);
+    const renderer = pipeline(gl,img,day);
     const map = document.createElement('canvas');
     const fog = document.createElement('canvas');
-    const ctx = map.getContext('2d',{willReadFrequently:true});
+    const dew = document.createElement('canvas');
+    const specks = dew.getContext('2d',{alpha:false,willReadFrequently:true});
+    const ctx = map.getContext('2d',{alpha:false,willReadFrequently:true});
     const trail = fog.getContext('2d',{willReadFrequently:true});
     const cap = brush('255,0,0',[[0,1],[.4,.87],[.75,.56],[.91,.32],[1,0]]);
     const wipe = brush('0,255,0',[[0,1],[.6,.85],[1,0]]);
+    const fine = brush('0,0,255',[[0,.9],[.45,.58],[1,0]]);
+    let budget = navigator.deviceMemory <= 4 ? 780000 : 1350000;
+    let sampleTime = 0, samples = 0, elapsed = 0;
     let drops = [], w, h, frame, last = 0, visible = false, paused = false;
     let x = 0, y = 0, tx = 0, ty = 0, previous = null;
     const random = Math.random;
-    const bead = (x,y,r,v=0) => ({x,y,r,v,drift:random()*6,aspect:1+random()*.32});
+    const bead = (x,y,r,v=0) => ({x,y,r,v,drift:random()*6,aspect:.96+random()*.35, pin:5.3+random()*1.5, next:0});
     function resize() {
         const width = canvas.clientWidth, height = canvas.clientHeight;
         if (!width || !height) return;
-        const scale = Math.min(1.25,Math.sqrt(1400000/(width*height)));
+        const scale = Math.min(devicePixelRatio,1.35,Math.sqrt(budget/(width*height)));
         canvas.width = Math.round(width*scale);
         canvas.height = Math.round(height*scale);
-        w = map.width = fog.width = Math.round(canvas.width*.8);
-        h = map.height = fog.height = Math.round(canvas.height*.8);
-        trail.fillStyle = '#000';
-        trail.fillRect(0,0,w,h);
+        const oldW = w, oldH = h;
+        w = dew.width = map.width = fog.width = Math.round(canvas.width*.8);
+        h = dew.height = map.height = fog.height = Math.round(canvas.height*.8);
         renderer.resize(canvas.width,canvas.height,map);
-        drops = Array.from({length:Math.ceil(w*h/980)},() =>
-            bead(random()*w,random()*h,1.15+random()**4*4.5));
-        for (let i=0;i<8;i++) drops.push(bead(random()*w,random()*h,5+random()*4,30+random()*75));
+        for (let i=0;i<w*h/105;i++) {
+            const size=1.3+random()**2*2.5;
+            specks.drawImage(fine,random()*w,random()*h,size,size);
+        }
+        if (oldW) {
+            for (const d of drops) { d.x*=w/oldW; d.y*=h/oldH; }
+        } else {
+            drops = Array.from({length:Math.ceil(w*h/1150)},() =>
+                bead(random()*w,random()*h,1.15+random()**4*4.5));
+            for (let i=0;i<7;i++) drops.push(bead(random()*w,random()*h,5+random()*4,30+random()*75));
+        }
         paint(0);
     }
 
     function paint(dt) {
-        x += (tx-x)*.075;
-        y += (ty-y)*.075;
-        trail.fillStyle = 'rgba(0,0,0,.016)';
+        elapsed += dt;
+        const response=1-Math.exp(-dt*3);
+        x += (tx-x)*response;
+        y += (ty-y)*response;
+        const wind = 6*Math.sin(elapsed*.62)+3*Math.sin(elapsed*1.27);
+        const rain = .84+.38*Math.sin(elapsed*.47)+.28*Math.sin(elapsed*1.7);
+        // Keep the track mask transparent, including after long pauses.
+        trail.globalCompositeOperation='destination-out';
+        trail.fillStyle='rgba(0,0,0,'+(1-Math.exp(-dt*.46))+')';
         trail.fillRect(0,0,w,h);
-        if (drops.length < w*h/810 && random()<dt*20)
+        trail.globalCompositeOperation='source-over';
+        const limit = Math.min(1260,Math.ceil(w*h/840));
+        if (drops.length < limit && random()<dt*23*rain)
             drops.push(bead(random()*w,random()*h,1.3+random()**3*4));
-        if (random()<dt*1.12) drops.push(bead(random()*w,-6,5+random()*4,40));
+        if (random()<dt*1.2*rain) drops.push(bead(random()*w,-6,5+random()*4,40));
         for (const d of drops) {
             if (d.r < 1) continue;
-            if (d.v || d.r>5.85) {
-                d.v = Math.min(175,d.v + dt*(d.r*15-55));
-                d.y += dt*d.v;
-                d.x += dt*(Math.sin(d.drift+d.y*.045)*9 + random()*8-4);
-                d.r -= dt*(.32+d.v*.006);
-                trail.drawImage(wipe,d.x-d.r,d.y-d.r*2,2*d.r,3*d.r);
-                // Coalesce on contact, conserve cross-sectional area, then shed
-                // small beads as the moving drop drains and sticks to the pane.
-                for (const q of drops) {
-                    if (q===d || !q.r || Math.abs(q.y-d.y)>15) continue;
-                    if ((d.x-q.x)**2+(d.y-q.y)**2 < ((d.r+q.r)*.82)**2) {
-                        d.x += (q.x-d.x)*q.r/(d.r+q.r);
-                        d.r = Math.min(10,Math.hypot(d.r,q.r));
-                        q.r = 0;
-                    }
+            if (!d.v && d.r<d.pin) {
+                // Tiny beads evaporate. Larger pinned drops collect spray
+                // until gravity overcomes their individual contact threshold.
+                d.r += dt*(d.r<2.8 ? -.065 : .115*rain);
+                continue;
+            }
+            d.v = Math.min(230,Math.max(4,d.v+dt*(d.r*23-88-.32*d.v)));
+            const advance = dt*d.v;
+            d.y += advance;
+            d.x += dt*(wind+Math.sin(d.drift+d.y*.053)*10+random()*6-3);
+            d.r -= dt*.25+advance*.007;
+            for (const q of drops) {
+                if (q===d || q.r<1 || Math.abs(q.y-d.y)>22) continue;
+                if ((d.x-q.x)**2+(d.y-q.y)**2 < ((d.r+q.r)*.83)**2) {
+                    const area=d.r*d.r+q.r*q.r;
+                    d.x += (q.x-d.x)*q.r*q.r/area;
+                    d.r = Math.min(11,Math.sqrt(area));
+                    d.v = Math.min(230,d.v+q.r*3);
+                    q.r=0;
                 }
-                if (drops.length<1450 && random()<dt*6) drops.push(bead(d.x,d.y-d.r*2,1+random()*1.45));
-                if (d.r<4.6 || (d.v>65 && random()<dt*.29)) { d.v=0; d.r=Math.min(5,d.r); }
-            } else d.r -= dt*.072;
+            }
+            const breadth=d.r*(.92+.15*Math.sin(d.y*.16+d.drift));
+            trail.drawImage(wipe,d.x-breadth,d.y-advance-2*d.r,2*breadth,3*d.r+advance);
+            d.next-=advance;
+            if (d.next<=0 && drops.length<limit+150) {
+                drops.push(bead(d.x+random()*2-1,d.y-d.r*2,1+random()*1.4));
+                d.next=4+random()*18;
+            }
+            if (d.r<4.5 || (d.r<6 && d.v>65 && random()<dt*.36)) {
+                d.v=0;
+                d.r=Math.min(5,d.r);
+            }
         }
-        drops = drops.filter(d=>d.r>=1 && d.y<h+20);
+        drops = drops.filter(d=>d.r>=1 && d.y<h+22 && d.x>=-12 && d.x<w+12);
         ctx.globalCompositeOperation='source-over';
-        ctx.drawImage(fog,0,0);
+        ctx.drawImage(dew,0,0);
         ctx.globalCompositeOperation='lighter';
+        ctx.drawImage(fog,0,0);
         for (const d of drops) {
-            const ry = d.r*d.aspect*(1+d.v*.002);
+            const ry=d.r*d.aspect*(1+d.v*.002);
             ctx.drawImage(cap,d.x-d.r,d.y-ry,2*d.r,2*ry);
         }
         renderer.draw(map,x,y);
@@ -174,18 +215,34 @@ export function createWindow(canvas, img, onLoss) {
 
     function tick(now) {
         if (now-last>=32 && w) {
-            paint(Math.min(.06,(now-last)/1000));
+            const delta = last ? now-last : 0;
+            // A mix of 33 and 50 ms frames can still feel sluggish. Average
+            // over a half-second or longer and ignore one-off tab stalls.
+            if (delta > 0 && delta < 250) {
+                sampleTime += delta;
+                samples++;
+                if (samples >= 18) {
+                    const pixels = canvas.width*canvas.height;
+                    if (sampleTime/samples > 41 && pixels > 570000) {
+                        budget = Math.max(520000,Math.floor(pixels*.72));
+                        resize();
+                    }
+                    sampleTime=samples=0;
+                }
+            }
+            paint(Math.min(.065,delta/1000));
             last=now;
         }
         frame=requestAnimationFrame(tick);
     }
     function schedule() {
         cancelAnimationFrame(frame);
+        last=sampleTime=samples=0;
         if (visible && !paused && !document.hidden) frame=requestAnimationFrame(tick);
     }
     const parent=canvas.parentElement;
     function pointer(e) {
-        if (paused || !w || e.pointerType==='touch') return;
+        if (paused || !w || !visible) return;
         const rect=canvas.getBoundingClientRect();
         const px=(e.clientX-rect.left)*w/rect.width;
         const py=(e.clientY-rect.top)*h/rect.height;
@@ -209,7 +266,9 @@ export function createWindow(canvas, img, onLoss) {
     bounds.observe(canvas);
     observer.observe(canvas);
     document.addEventListener('visibilitychange',schedule);
-    parent.addEventListener('pointermove',pointer);
+    parent.addEventListener('pointermove',pointer,{ passive:true });
+    parent.addEventListener('pointerdown',pointer,{ passive:true });
+    parent.addEventListener('pointercancel',leave);
     parent.addEventListener('pointerleave',leave);
     canvas.addEventListener('webglcontextlost',onLoss);
     return {
@@ -220,6 +279,8 @@ export function createWindow(canvas, img, onLoss) {
             cancelAnimationFrame(frame);
             document.removeEventListener('visibilitychange',schedule);
             parent.removeEventListener('pointermove',pointer);
+            parent.removeEventListener('pointerdown',pointer);
+            parent.removeEventListener('pointercancel',leave);
             parent.removeEventListener('pointerleave',leave);
             canvas.removeEventListener('webglcontextlost',onLoss);
             renderer.dispose();
