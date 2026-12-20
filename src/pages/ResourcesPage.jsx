@@ -4,7 +4,7 @@ import { Container } from '../components/ui/Container';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Reveal } from '../components/ui/Reveal';
 import { FilterBar } from '../components/ui/FilterBar';
-import { Eyebrow, Typography } from '../components/ui/Typography';
+import { Typography } from '../components/ui/Typography';
 import { resources, groupLabels, intakeOptions, departmentOptions, supportContacts } from '../data/resourcesData';
 import { useFilters } from '../utils/useFilters';
 import { usePageMeta } from '../utils/usePageMeta';
@@ -28,13 +28,13 @@ export const ResourcesPage = () => {
 
     return (
         <>
-            <PageHeader eyebrow="Student resources" title={<>Everything in <span className="text-bfsu-gold-text">one place</span></>} lead="Links to the official handbooks, curricula, timetables and tools you need, sorted by department and the year you joined. Documents open on the University of Moratuwa website." />
+            <PageHeader title="Student resources" lead="Links to the official handbooks, curricula, timetables and tools you need, sorted by department and the year you joined. Documents open on the University of Moratuwa website." />
             <section className="pb-20 sm:pb-28">
                 <Container>
                     <FilterBar fields={fields} values={values} onChange={set} onReset={reset} active={active} resultText={`${visible.length} resource${visible.length === 1 ? '' : 's'} shown. Resources that apply to everyone are always included.`} />
                     {grouped.map(([g, list]) => (
                         <Reveal key={g} className="mb-12 grid gap-4 md:grid-cols-12 md:gap-10">
-                            <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-bfsu-gold-text md:col-span-3">{groupLabels[g]}</h2>
+                            <h2 className="directory-heading text-bfsu-gold-text md:col-span-3">{groupLabels[g]}</h2>
                             <ul className="border-t border-bfsu-line md:col-span-9">
                                 {list.map((r) => (
                                     <li key={r.url} className="border-b border-bfsu-line">
@@ -50,7 +50,7 @@ export const ResourcesPage = () => {
                     {visible.length === 0 && <p className="text-bfsu-muted">Nothing matches these filters. Clear a filter to see more.</p>}
 
                     <div className="mt-16 border-t border-bfsu-line pt-12">
-                        <Reveal className="mb-8 max-w-2xl"><Eyebrow>Who to ask</Eyebrow><Typography variant="h2">Student counsellors & UGS support</Typography></Reveal>
+                        <Reveal className="mb-8 max-w-2xl"><Typography variant="h2">Student counsellors & UGS support</Typography></Reveal>
                         <div className="grid gap-12 md:grid-cols-2">
                             <ul>{supportContacts.counsellors.map((c) => <li key={c.email} className="border-t border-bfsu-line py-4"><p className="font-semibold text-bfsu-ink">{c.name}</p><p className="text-sm text-bfsu-muted">{c.unit}</p><a className="link-underline inline-flex items-center gap-1.5 text-sm font-semibold text-bfsu-gold-text" href={`mailto:${c.email}`}><Mail size={13} aria-hidden="true" />{c.email}</a>{c.phone && <p className="text-sm text-bfsu-muted">{c.phone}</p>}</li>)}</ul>
                             <ul>{supportContacts.ugs.map((c) => <li key={c.email} className="border-t border-bfsu-line py-4"><p className="font-semibold text-bfsu-ink">{c.name}</p><p className="text-sm text-bfsu-muted">{c.scope}</p><a className="link-underline inline-flex items-center gap-1.5 text-sm font-semibold text-bfsu-gold-text" href={`mailto:${c.email}`}><Mail size={13} aria-hidden="true" />{c.email}</a></li>)}<li className="border-t border-bfsu-line pt-4 text-xs text-bfsu-muted">{supportContacts.note}</li></ul>

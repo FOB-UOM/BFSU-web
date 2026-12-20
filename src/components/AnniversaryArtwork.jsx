@@ -181,35 +181,12 @@ export const AnniversaryArtwork = () => {
             onTouchMove={onTouchMove}
             onTouchEnd={resetToRest}
             onTouchCancel={resetToRest}
-            className={`anniversary-stage relative overflow-hidden rounded-3xl border border-bfsu-gold/25 bg-[#1E110A]/75 px-5 pb-6 pt-6 shadow-lift backdrop-blur-sm sm:px-7 sm:pb-7 sm:pt-7 ${
+            className={`anniversary-stage relative overflow-hidden px-3 pb-6 pt-6 sm:px-7 sm:pb-7 sm:pt-7 ${
                 inView ? 'is-active' : ''
             }`}
         >
             {/* Cursor-following metallic illumination layer */}
             <div aria-hidden="true" className="anniversary-illumination pointer-events-none absolute inset-0" />
-
-            {/* Dynamic specular gold rim highlight reacting to pointer angle */}
-            <div aria-hidden="true" className="anniversary-rim pointer-events-none absolute inset-0 rounded-3xl" />
-
-            {/* Subtle corner architectural hairlines (deep background layer) */}
-            <div aria-hidden="true" className="anniversary-layer-bg pointer-events-none absolute inset-0">
-                <span className="absolute left-4 top-4 h-3 w-3 border-l border-t border-bfsu-gold/45" />
-                <span className="absolute right-4 top-4 h-3 w-3 border-r border-t border-bfsu-gold/45" />
-                <span className="absolute bottom-4 left-4 h-3 w-3 border-b border-l border-bfsu-gold/45" />
-                <span className="absolute bottom-4 right-4 h-3 w-3 border-b border-r border-bfsu-gold/45" />
-            </div>
-
-            {/* Soft warm ambient radial aura behind the emblem */}
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_55%_at_50%_38%,rgba(212,175,55,0.14),transparent_72%)]"
-            />
-
-            {/* Top architectural caption */}
-            <div className="relative flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.28em] text-bfsu-gold/75">
-                <span>Est. 2017</span>
-                <span>University of Moratuwa</span>
-            </div>
 
             {/* Central SVG Horological / Academic Crest with independent parallax layers */}
             <div className="relative mx-auto my-2 aspect-square w-full max-w-[300px] sm:max-w-[330px]">
@@ -321,18 +298,15 @@ export const AnniversaryArtwork = () => {
 
                 {/* Foreground depth layer: sculpted metallic-gold "10" numeral & kinetic typography */}
                 <div className="anniversary-layer-fg pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="anniversary-kinetic-top text-[10px] font-semibold uppercase tracking-[0.34em] text-[#E6C768]/85">
-                        Decade of Excellence
+                    <span className="anniversary-kinetic-top text-sm font-medium text-[#E6C768]/85">
+                        Faculty of Business
                     </span>
-                    <span className="anniversary-numeral mt-0.5 font-serif text-[clamp(4.6rem,11vw,6.25rem)] font-normal leading-[0.88] tracking-[-0.04em] bg-gradient-to-b from-[#FFF1C1] via-[#DFBA4B] to-[#9E7216] bg-clip-text text-transparent drop-shadow-[0_6px_18px_rgba(212,175,55,0.18)]">
+                    <span className="anniversary-numeral mt-4 font-serif text-[clamp(4.6rem,11vw,6.25rem)] font-normal leading-[0.88] tracking-[-0.04em] bg-gradient-to-b from-[#FFF1C1] via-[#DFBA4B] to-[#9E7216] bg-clip-text text-transparent drop-shadow-[0_6px_18px_rgba(212,175,55,0.18)]">
                         10
                     </span>
-                    <span
-                        aria-hidden="true"
-                        className="mt-2 h-px w-12 bg-gradient-to-r from-transparent via-[#E6C768]/80 to-transparent"
-                    />
-                    <span className="anniversary-kinetic-bottom mt-2 text-[11px] font-medium tracking-[0.36em] text-[#F5E2A6]/90">
-                        2017 · 2027
+
+                    <span className="anniversary-kinetic-bottom mt-2 text-[11px] font-medium text-[#F5E2A6]/90">
+                        2017–2027
                     </span>
                 </div>
             </div>

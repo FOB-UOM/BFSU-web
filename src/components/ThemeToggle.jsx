@@ -22,7 +22,8 @@ export const ThemeToggle = ({ className = '' }) => {
         const next = OPTIONS[(index + dir + OPTIONS.length) % OPTIONS.length];
         setTheme(next.value);
         // move focus to the newly selected radio
-        requestAnimationFrame(() => e.currentTarget.querySelector('[aria-checked="true"]')?.focus());
+        const target = e.currentTarget;
+        requestAnimationFrame(() => target.querySelector('[aria-checked="true"]')?.focus());
     };
 
     return (
@@ -30,7 +31,7 @@ export const ThemeToggle = ({ className = '' }) => {
             role="radiogroup"
             aria-label="Colour theme"
             onKeyDown={onKeyDown}
-            className={`relative inline-flex items-center rounded-full border border-bfsu-line bg-bfsu-subtle/60 p-0.5 ${className}`}
+            className={`theme-picker relative inline-flex items-center p-0.5 ${className}`}
         >
             {/* sliding thumb */}
             <span
@@ -54,7 +55,7 @@ export const ThemeToggle = ({ className = '' }) => {
                             active ? 'text-bfsu-gold-text' : 'text-bfsu-muted hover:text-bfsu-ink'
                         }`}
                     >
-                        <Icon size={14} strokeWidth={2} aria-hidden="true" />
+                        <Icon size={16} strokeWidth={2} aria-hidden="true" />
                     </button>
                 );
             })}

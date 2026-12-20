@@ -27,7 +27,7 @@ test('only reviewed items are published', () => {
 test('event date and published date are separate fields', () => {
     const cba = eventsData.find((e) => e.slug === 'cba-forum-2026');
     assert.equal(cba.isoDate, '2026-10-27');
-    assert.equal(cba.publishedDate, '2026-10-28');
+    assert.equal(cba.publishedDate, null); // The Faculty report confirms the event day only.
     assert.equal(yearOf(cba), '2026');
 });
 

@@ -4,6 +4,10 @@ import { eventsData } from '../data/eventsData.js';
 // Only entries a human editor has marked `reviewed: true` are ever published.
 // This is the gate for the AI-assisted workflow in CONTENT_UPDATE_GUIDE.md.
 
+export const visibleInEdition = (item, mode) =>
+    item.reviewed === true || (mode === 'review' && item.preview === true);
+const visible = (item) => visibleInEdition(item, import.meta.env?.MODE);
+
 const byDateDesc = (a, b) => {
     const da = a.isoDate || a.publishedDate || '';
     const db = b.isoDate || b.publishedDate || '';
@@ -23,7 +27,7 @@ export const yearOf = (item) => {
 
 export const getNews = () =>
     newsData
-        .filter((n) => n.reviewed === true)
+        .filter(visible)
         .map((n, i) => ({ n, i }))
         .sort((a, b) => {
             const da = newsDate(a.n) || '';
@@ -34,7 +38,7 @@ export const getNews = () =>
         .map(({ n }) => n);
 
 export const getEvents = () => {
-    const published = eventsData.filter((e) => e.reviewed === true);
+    const published = eventsData.filter(visible);
     const upcoming = published
         .filter((e) => e.status === 'upcoming')
         .sort((a, b) => ((a.isoDate || '9999') < (b.isoDate || '9999') ? -1 : 1));

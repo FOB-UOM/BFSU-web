@@ -1,4 +1,5 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { flushSync } from 'react-dom';
+import React, { useLayoutEffect, createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import {
     THEME_STORAGE_KEY,
     DEFAULT_THEME,
@@ -27,7 +28,7 @@ export const ThemeProvider = ({ children }) => {
     }, []);
 
     // Apply to <html>
-    useEffect(() => {
+    useLayoutEffect(() => {
         const root = document.documentElement;
         const isDark = theme === 'dark';
         root.classList.toggle('dark', isDark);
@@ -38,7 +39,11 @@ export const ThemeProvider = ({ children }) => {
 
     const setTheme = useCallback((next) => {
         const value = normalizeTheme(next);
-        setThemeState(value);
+        if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.startViewTransition(() => flushSync(() => setThemeState(value)));
+        } else {
+            setThemeState(value);
+        }
         try {
             window.localStorage.setItem(THEME_STORAGE_KEY, value);
         } catch {

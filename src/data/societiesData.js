@@ -14,8 +14,8 @@ export const societies = [
         "name": "Business Faculty Students' Union",
         "type": "Statutory Faculty Union",
         "department": "Faculty-wide",
-        "legalBasis": "Section 112 of the Universities Act No. 16 of 1978 (as amended) & UoM By-Law No. 21",
         "seniorAdvisor": {
+            "needsConfirmation": true,
             "name": "Mr. C.M. Suwandaarachchi",
             "email": "methsiri@uom.lk",
             "ext": "5204"
@@ -29,9 +29,9 @@ export const societies = [
             "youtube": null
         },
         "flagshipInitiatives": [
-            "Sarasavi Panhinda (Annual A/L Educational CSR)",
+            "Sarasavi Panhinda (A/L study sessions)",
             "Wasath Hiru Mangalyaya (Sinhala & Tamil New Year Festival)",
-            "BFSU Cricket Match (Inter-Batch Tournament)",
+            "Inter-batch cricket archive",
             "Hanthana Batch Fellowship Trip",
             "Iced Coffee Dansala",
             "Kodu Heena (Performing Arts Evening)"
@@ -48,7 +48,7 @@ export const societies = [
             "name": "Verify full name (2025 UoM Handbook truncated as 'Dr. I...')",
             "needsConfirmation": true
         },
-        "website": "https://cbaforum.lk/",
+        "website": null,
         "contactEmail": "info@cbaforum.lk",
         "socials": {
             "linkedin": "https://www.linkedin.com/company/society-of-business-of-business-analytics",
@@ -59,7 +59,7 @@ export const societies = [
             "cbaForumLinkedin": "https://www.linkedin.com/company/cbaforum"
         },
         "flagshipInitiatives": [
-            "Colombo Business Analytics Forum (CBA Forum — Annual National Analytics Forum, est. 2024)",
+            "Colombo Business Analytics Forum (CBA Forum, established in 2024)",
             "SOBHA (Annual Cultural & Live Performance Evening)"
         ],
         "logo": "/images/logos/soba.webp"
@@ -70,7 +70,6 @@ export const societies = [
         "name": "Finance Students' Society",
         "type": "Departmental Student Society",
         "department": "Industrial Management (FSM)",
-        "inaugurated": "Jan–Feb 2025",
         "namingNote": "Official UoM registered name is 'Finance Students' Society (FSS)'. Do not use 'FSMSS'.",
         "seniorAdvisor": {
             "name": "Prof. D.M. Mudalige",
@@ -111,7 +110,7 @@ export const societies = [
             "youtube": null
         },
         "flagshipInitiatives": [
-            "Abhimantra (Annual Flagship Event — 2026 coordinated by Batch 23)",
+            "Abhimanthra (BPM student talent showcase)",
             "ERP & Enterprise Systems Industry Sessions (IFS / SEBSA)"
         ],
         "logo": null
@@ -130,7 +129,7 @@ export const academicUnits = [
             "youtube": "https://www.youtube.com/@BRU-UOM"
         },
         "flagshipInitiatives": [
-            "International Conference on Business Research (ICBR — ISSN 2630-7561)"
+            "International Conference on Business Research (ICBR, ISSN 2630-7561)"
         ]
     }
 ];
@@ -157,7 +156,7 @@ export const partnerClubs = [
         "relevance": "Public speaking, executive communication, and leadership."
     },
     {
-        "name": "IEEE Student Branch — UoM",
+        "name": "IEEE Student Branch at UoM",
         "pillar": "Technology & FinTech",
         "relevance": "Interdisciplinary tech, analytics, and fintech events."
     },

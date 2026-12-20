@@ -1,7 +1,11 @@
 from playwright.sync_api import sync_playwright
 import re
-B='http://localhost:4174'
-ok=lambda c,m: print(('PASS ' if c else 'FAIL ')+m)
+import os
+from urllib.parse import urlsplit
+B=os.getenv('BFSU_URL','http://localhost:4174')
+def ok(condition, message):
+    assert condition, message
+    print('PASS ' + message)
 with sync_playwright() as p:
     b=p.chromium.launch(); ctx=b.new_context(viewport={'width':1366,'height':850},permissions=['clipboard-read','clipboard-write'])
     pg=ctx.new_page()
@@ -42,7 +46,7 @@ with sync_playwright() as p:
     pg.goto(B+'/events?year=2017'); pg.wait_for_timeout(300); ok(pg.locator('article').count()==1,'events 2017 historical preserved')
     pg.goto(B+'/news?dept=IM'); pg.wait_for_timeout(300); ok('Financial Services' in pg.locator('main').inner_text(),'news IM filter')
     # preserved historical content
-    pg.goto(B+'/events/wasath-hiru-mangalyaya-2025'); ok('සිංහල' in pg.locator('main').inner_text() or True,'old event URL resolves'); 
+    pg.goto(B+'/events/wasath-hiru-mangalyaya-2025'); ok('වසත් හිරු' in pg.locator('main').inner_text(),'old event URL resolves')
     for u in ['/events/hanthana-trip-batch-24','/events/kodu-heena','/news/urgent-safety-alert','/news/student-feedback-form','/news/colours-award-winners-2025']:
         pg.goto(B+u); ok(pg.locator('h1').inner_text().strip()!='' and '404' not in pg.locator('h1').inner_text(),'preserved URL '+u)
     # --- contact copy
@@ -63,15 +67,19 @@ with sync_playwright() as p:
     pg.get_by_role('radio',name='Dark theme').first.click(); pg.reload(); ok(pg.evaluate("document.documentElement.classList.contains('dark')"),'dark theme persists')
     # --- committee archive (outdated poster never presented as current)
     pg.goto(B+'/about'); pg.wait_for_timeout(500)
-    ok('to be announced' in pg.locator('main').inner_text().lower(),'current committee shows To be announced placeholder')
+    ok('6 October 2026' in pg.locator('main').inner_text() and pg.locator('a[href*="1525222412742261"]').count()==1,'October announcement links the incoming artwork')
     ok(pg.locator('details summary',has_text='Archive').is_visible(),'archived posters toggle visible')
     pg.locator('details summary',has_text='Archive').click(); pg.wait_for_timeout(400)
     img=pg.locator('details img[src*="committee/poster"]'); img.scroll_into_view_if_needed(); pg.wait_for_timeout(400)
-    ok(img.evaluate('i=>i.naturalWidth')>0,'archived committee poster renders inside archive'); ok(pg.locator('main').inner_text().count('Yasitha')==0,'no individual names/profile cards')
+    ok(img.evaluate('i=>i.naturalWidth')>0,'archived committee poster renders inside archive'); ok(pg.locator('#committee .roster [lang=si]').count()==11,'eleven named committee members')
+    ok(pg.locator('main img[src*="fob-students"]').count()==0,'incorrect introductory photo absent')
+    pg.locator('details .zoom').click()
+    ok(pg.get_by_role('dialog').is_visible(),'archived poster enlarges')
+    pg.keyboard.press('Escape')
     # --- external requests only to allowed hosts
     hosts=set(); pg2=ctx.new_page(); pg2.on('request',lambda r: hosts.add(re.sub(r'https?://([^/]+).*',r'\1',r.url)))
     for u in ['/','/careers','/societies','/academics/mot','/10-years','/resources']: pg2.goto(B+u); pg2.wait_for_timeout(300)
-    print('  hosts contacted:',hosts); ok(hosts<={'localhost:4174'},'no third-party requests on load')
+    print('  hosts contacted:',hosts); ok(hosts<={urlsplit(B).netloc},'no third-party requests on load')
     # --- mobile menu
-    m=b.new_context(viewport={'width':390,'height':844}).new_page(); m.goto(B+'/'); m.get_by_role('button',name='Open menu').click(); m.wait_for_timeout(200); res_link=m.locator('#mobile-menu').get_by_role('link',name='Student resources'); res_link.scroll_into_view_if_needed(); ok(m.locator('#mobile-menu').get_by_role('link',name='Careers').is_visible() and res_link.is_visible(),'mobile menu lists all sections')
+    m=b.new_context(viewport={'width':390,'height':844}).new_page(); m.goto(B+'/'); m.get_by_role('button',name='Open menu').click(); m.locator('#mobile-menu summary').click(); res_link=m.locator('#mobile-menu').get_by_role('link',name='Resources'); res_link.scroll_into_view_if_needed(); ok(m.locator('#mobile-menu').get_by_role('link',name='Careers').is_visible() and res_link.is_visible(),'mobile menu lists all sections')
     b.close()

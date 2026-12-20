@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Container } from '../components/ui/Container';
-import { Typography, Eyebrow } from '../components/ui/Typography';
+import { Typography } from '../components/ui/Typography';
 import { Reveal } from '../components/ui/Reveal';
 import { getIcon } from '../utils/iconMap';
 import { quickLinks } from '../data/linksData';
@@ -12,13 +12,13 @@ export const QuickLinksSection = () => (
         <Container>
             <Reveal className="mb-10 grid gap-4 sm:mb-14 lg:grid-cols-12 lg:items-end">
                 <div className="lg:col-span-7">
-                    <Eyebrow>Student resources</Eyebrow>
+
                     <Typography variant="h2">
-                        Student <span className="text-bfsu-gold-text">Portal</span>
+                        Student Portal
                     </Typography>
                 </div>
                 <Typography variant="p" className="lg:col-span-5">
-                    High-utility links to help you navigate your daily academic life.
+                    Check your timetable, find course documents or send feedback to the Union.
                 </Typography>
             </Reveal>
 
@@ -47,7 +47,7 @@ export const QuickLinksSection = () => (
                                     <span className="block text-base font-semibold text-bfsu-ink sm:text-lg">{link.title}</span>
                                     <span className="mt-0.5 block text-sm leading-snug text-bfsu-muted">{link.description}</span>
                                 </span>
-                                <span className="hidden shrink-0 items-center gap-2 text-xs font-semibold uppercase tracking-wider text-bfsu-gold-text sm:inline-flex">
+                                <span className="hidden shrink-0 items-center gap-2 text-xs font-semibold text-bfsu-gold-text sm:inline-flex">
                                     {link.cta}
                                 </span>
                                 <ArrowUpRight

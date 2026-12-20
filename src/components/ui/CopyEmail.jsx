@@ -17,7 +17,7 @@ export const CopyEmail = ({ email, size = 'lg' }) => {
             <button
                 type="button"
                 onClick={() => copy(email)}
-                className="inline-flex h-10 items-center gap-2 rounded-full border border-bfsu-line-strong px-4 text-xs font-semibold uppercase tracking-wider text-bfsu-ink transition-colors hover:bg-bfsu-btn hover:text-bfsu-btn-fg"
+                className="inline-flex h-10 items-center gap-2 rounded-full border border-bfsu-line-strong px-4 text-xs font-semibold text-bfsu-ink transition-colors hover:bg-bfsu-btn hover:text-bfsu-btn-fg"
             >
                 {state === 'copied' ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
                 {state === 'copied' ? 'Copied' : state === 'failed' ? 'Copy failed' : 'Copy email'}

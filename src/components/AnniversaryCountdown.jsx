@@ -66,19 +66,19 @@ export const AnniversaryCountdown = ({ variant = 'integrated', className = '' })
                 className={
                     isIntegrated
                         ? 'border-t border-bfsu-gold/25 pt-5'
-                        : 'rounded-2xl border border-bfsu-line bg-bfsu-surface/90 p-5 shadow-soft backdrop-blur-sm sm:p-6'
+                        : 'border-y border-bfsu-line py-6'
                 }
             >
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                     <span
-                        className={`text-[10px] font-semibold uppercase tracking-[0.26em] ${
+                        className={`text-sm font-semibold ${
                             isIntegrated ? 'text-bfsu-gold/90' : 'text-bfsu-gold-text'
                         }`}
                     >
-                        {isComplete ? 'Celebration Milestone Reached' : 'Countdown to Celebration'}
+                        {isComplete ? 'Celebration date reached' : 'Celebration countdown'}
                     </span>
                     <span
-                        className={`text-[11px] font-medium tracking-[0.06em] ${
+                        className={`text-sm font-medium tracking-[0.06em] ${
                             isIntegrated ? 'text-bfsu-ink/70' : 'text-bfsu-muted'
                         }`}
                     >
@@ -103,7 +103,7 @@ export const AnniversaryCountdown = ({ variant = 'integrated', className = '' })
                                 }`}
                             />
                             <span
-                                className={`mt-2 text-[9px] font-semibold uppercase tracking-[0.24em] sm:text-[10px] ${
+                                className={`mt-2 text-xs font-semibold sm:text-sm ${
                                     isIntegrated ? 'text-bfsu-ink/60' : 'text-bfsu-muted'
                                 }`}
                             >
@@ -115,7 +115,7 @@ export const AnniversaryCountdown = ({ variant = 'integrated', className = '' })
 
                 {anniversary.celebrationIsHypothetical && anniversary.celebrationNotice && (
                     <p
-                        className={`mt-4 border-t pt-3 text-[11px] leading-relaxed ${
+                        className={`mt-4 border-t pt-3 text-sm leading-relaxed ${
                             isIntegrated
                                 ? 'border-bfsu-gold/15 text-center text-bfsu-ink/65'
                                 : 'border-bfsu-line text-bfsu-muted'

@@ -1,8 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
-import { Button } from './ui/Button';
 import { navLinks, moreLinks, contactLink } from '../data/linksData';
 import { siteConfig } from '../data/siteConfig';
 
@@ -15,12 +14,20 @@ export const Navbar = () => {
     const wrapRef = useRef(null);
     const buttonRef = useRef(null);
 
-    // Shrink the pill slightly once the page has scrolled
+    const transparent = pathname === '/' && !scrolled && !isOpen;
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 40);
         onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
         return () => window.removeEventListener('scroll', onScroll);
+    }, []);
+
+    // Prevent hidden navigation from keeping the page locked after a rotation.
+    useEffect(() => {
+        const desktop = matchMedia('(min-width: 1024px)');
+        const close = () => { setIsOpen(false); setMoreOpen(false); };
+        desktop.addEventListener('change', close);
+        return () => desktop.removeEventListener('change', close);
     }, []);
 
     // Close the drawer on route change
@@ -39,6 +46,8 @@ export const Navbar = () => {
     // Escape closes (and returns focus to the button); clicking/tapping outside closes
     useEffect(() => {
         if (!isOpen) return undefined;
+        const content = document.querySelectorAll('#main, footer');
+        content.forEach(el => { el.inert = true; });
         const onKey = (e) => {
             if (e.key === 'Escape') {
                 setIsOpen(false);
@@ -51,36 +60,21 @@ export const Navbar = () => {
         document.addEventListener('keydown', onKey);
         document.addEventListener('pointerdown', onPointer);
         return () => {
+            content.forEach(el => { el.inert = false; });
             document.removeEventListener('keydown', onKey);
             document.removeEventListener('pointerdown', onPointer);
         };
     }, [isOpen]);
 
-    const desktopLink = ({ isActive }) =>
-        `relative py-1 text-sm font-semibold uppercase tracking-wider transition-colors duration-200 ${
-            isActive ? 'text-bfsu-ink' : 'text-bfsu-muted hover:text-bfsu-gold-text'
-        }`;
+    const desktopLink = ({ isActive }) => 'nav-item ' + (isActive ? 'current' : '');
 
     return (
-        <div ref={wrapRef} className="fixed left-1/2 top-4 z-50 w-[92%] max-w-[1180px] -translate-x-1/2 sm:top-6">
-            <nav
-                aria-label="Main"
-                className={`glass-effect rounded-full shadow-soft transition-[padding] duration-300 ${
-                    scrolled ? 'px-4 py-1.5 sm:px-6' : 'px-4 py-2.5 sm:px-8 sm:py-3'
-                }`}
-            >
-                <div className="relative flex items-center justify-between gap-3">
-                    <Link to="/" className="flex items-center gap-3 rounded-full" aria-label={`${siteConfig.shortName} — home`}>
-                        <img
-                            src="/images/logo.png"
-                            alt=""
-                            width="40"
-                            height="40"
-                            className="h-10 w-10 object-contain drop-shadow-[0_0_5px_rgba(212,175,55,0.45)]"
-                        />
-                        <span className="hidden text-lg font-bold uppercase leading-tight tracking-wider text-bfsu-ink sm:block">
-                            {siteConfig.shortName}
-                        </span>
+        <div ref={wrapRef} className={`masthead ${transparent ? 'over-window' : ''}`}>
+            <nav aria-label="Main">
+                <div className="mast-inner">
+                    <Link to="/" className="signature" aria-label={`${siteConfig.shortName}, home`}>
+                        <img src="/images/logo.png" alt="" width="44" height="44" />
+                        <span>BFSU</span>
                     </Link>
 
                     <div className="hidden items-center gap-6 xl:gap-8 lg:flex">
@@ -105,15 +99,15 @@ export const Navbar = () => {
                                 aria-expanded={moreOpen}
                                 aria-controls="more-menu"
                                 onClick={() => setMoreOpen((v) => !v)}
-                                className="inline-flex items-center gap-1 py-1 text-sm font-semibold uppercase tracking-wider text-bfsu-muted transition-colors hover:text-bfsu-gold-text"
+                                className="nav-item flex items-center gap-1"
                             >
                                 More <ChevronDown size={14} aria-hidden="true" className={`transition-transform duration-300 ${moreOpen ? 'rotate-180' : ''}`} />
                             </button>
                             {moreOpen && (
-                                <ul id="more-menu" className="glass-effect absolute right-0 top-full mt-4 w-64 animate-drawer rounded-2xl p-2 shadow-lift">
+                                <ul onClick={(e) => { if (e.target.closest('a')) setMoreOpen(false); }} id="more-menu" className="dropdown absolute right-0 top-full mt-4 w-64 animate-drawer rounded-2xl p-2 shadow-lift">
                                     {moreLinks.map((l) => (
                                         <li key={l.to}>
-                                            <NavLink to={l.to} className={({ isActive }) => `block rounded-xl px-4 py-3 text-sm font-semibold uppercase tracking-wider transition-colors ${isActive ? 'bg-bfsu-subtle text-bfsu-gold-text' : 'text-bfsu-ink hover:bg-bfsu-subtle'}`}>
+                                            <NavLink to={l.to} className={({ isActive }) => `block rounded-xl px-4 py-3 text-sm font-medium transition-colors ${isActive ? 'bg-bfsu-subtle text-bfsu-gold-text' : 'text-bfsu-ink hover:bg-bfsu-subtle'}`}>
                                                 {l.name}
                                             </NavLink>
                                         </li>
@@ -126,7 +120,7 @@ export const Navbar = () => {
                     <div className="flex items-center gap-2 sm:gap-3">
                         <ThemeToggle />
                         <div className="hidden lg:block">
-                            <Button to={contactLink.to} size="sm">{contactLink.name}</Button>
+                            <Link className="contact-link" to={contactLink.to}>{contactLink.name}<ArrowUpRight size={16} /></Link>
                         </div>
                         <button
                             ref={buttonRef}
@@ -144,15 +138,15 @@ export const Navbar = () => {
             </nav>
 
             {isOpen && (
-                <div id="mobile-menu" className="glass-effect mt-3 animate-drawer overflow-hidden rounded-3xl shadow-lift lg:hidden">
-                    <div className="flex max-h-[70vh] flex-col gap-1 overflow-y-auto px-4 py-4">
-                        {[{ name: 'Home', to: '/', end: true }, ...navLinks, ...moreLinks].map((link) => (
+                <div onClick={(e) => { if (e.target.closest('a')) setIsOpen(false); }} id="mobile-menu" className="mobile-sheet animate-drawer lg:hidden">
+                    <div className="flex max-h-[calc(100dvh-76px)] flex-col gap-1 overflow-y-auto px-4 py-4">
+                        {[{ name: 'Home', to: '/', end: true }, ...navLinks].map((link) => (
                             <NavLink
                                 key={link.to}
                                 to={link.to}
                                 end={link.end}
                                 className={({ isActive }) =>
-                                    `rounded-2xl px-4 py-3 text-base font-semibold uppercase tracking-wider transition-colors ${
+                                    `rounded-2xl px-4 py-3 text-base font-medium transition-colors ${
                                         isActive ? 'bg-bfsu-subtle text-bfsu-gold-text' : 'text-bfsu-ink hover:bg-bfsu-subtle'
                                     }`
                                 }
@@ -160,7 +154,13 @@ export const Navbar = () => {
                                 {link.name}
                             </NavLink>
                         ))}
-                        <Button to={contactLink.to} className="mt-2 w-full">{contactLink.name}</Button>
+                        <details>
+                            <summary className="cursor-pointer rounded-2xl px-4 py-3 font-medium text-bfsu-muted">More</summary>
+                            {moreLinks.map(({ name, to }) => (
+                                <NavLink key={to} to={to} className="block rounded-xl py-3 pl-9 font-semibold text-bfsu-ink hover:bg-bfsu-subtle">{name}</NavLink>
+                            ))}
+                        </details>
+                        <Link className="contact-link" to={contactLink.to}>{contactLink.name}<ArrowUpRight size={16} /></Link>
                     </div>
                 </div>
             )}

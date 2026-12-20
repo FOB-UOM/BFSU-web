@@ -5,15 +5,15 @@ import { Container } from '../components/ui/Container';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Reveal } from '../components/ui/Reveal';
 import { Button } from '../components/ui/Button';
-import { Eyebrow, Typography } from '../components/ui/Typography';
+import { Typography } from '../components/ui/Typography';
 import { faculty } from '../data/facultyData';
 import { departments } from '../data/departmentsData';
 import { usePageMeta } from '../utils/usePageMeta';
 
 const Fact = ({ k, v }) => (
     <div className="border-t border-bfsu-line py-5">
-        <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-bfsu-muted">{k}</dt>
-        <dd className="mt-1 text-2xl font-semibold text-bfsu-ink">{v}</dd>
+        <dt className="text-xs font-semibold text-bfsu-muted">{k}</dt>
+        <dd className="programme-fact mt-2 text-bfsu-ink">{v}</dd>
     </div>
 );
 
@@ -22,13 +22,12 @@ export const AcademicsPage = () => {
     const p = faculty.degreeProgram;
     return (
         <>
-            <PageHeader eyebrow="Academics" title={<>Faculty of <span className="text-bfsu-gold-text">Business</span></>} lead="A four-year Bachelor of Business Science (Honours) with three specialisations, taught across three departments of the University of Moratuwa." />
+            <PageHeader title="Faculty of Business" lead="A four-year Bachelor of Business Science (Honours) with three specialisations, taught across three departments of the University of Moratuwa." />
 
             <section className="pb-16 sm:pb-24">
                 <Container>
                     <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
                         <Reveal className="lg:col-span-7">
-                            <Eyebrow>The programme</Eyebrow>
                             <Typography variant="h3" className="mb-5">{p.name}</Typography>
                             <Typography variant="p">{p.structure}</Typography>
                             <Typography variant="p" className="mt-4">
@@ -54,13 +53,13 @@ export const AcademicsPage = () => {
 
             <section aria-labelledby="specs" className="border-y border-bfsu-line bg-bfsu-subtle/50 py-16 sm:py-24">
                 <Container>
-                    <Reveal className="mb-10"><Eyebrow>Specialisations at a glance</Eyebrow><Typography variant="h2" id="specs">BA · BPM · FSM</Typography></Reveal>
-                    <Reveal className="overflow-x-auto">
+                    <Reveal className="mb-10"><Typography variant="h2" id="specs">Compare BA, BPM and FSM</Typography></Reveal>
+                    <Reveal role="region" aria-label="Specialisation comparison" tabIndex={0} className="overflow-x-auto">
                         <table className="w-full min-w-[44rem] border-collapse text-left text-sm">
                             <caption className="sr-only">Comparison of the three specialisations</caption>
                             <thead>
                                 <tr className="border-b border-bfsu-line-strong">
-                                    <th scope="col" className="w-36 py-3 pr-4 text-xs font-semibold uppercase tracking-wider text-bfsu-muted"><span className="sr-only">Attribute</span></th>
+                                    <th scope="col" className="w-36 py-3 pr-4 text-xs font-semibold text-bfsu-muted"><span className="sr-only">Attribute</span></th>
                                     {departments.map((d) => (
                                         <th key={d.slug} scope="col" className="py-3 pr-6 align-bottom">
                                             <Link to={`/academics/${d.slug}`} className="link-underline text-base font-semibold text-bfsu-ink hover:text-bfsu-gold-text">{d.specialization.name} ({d.specialization.code})</Link>
@@ -77,7 +76,7 @@ export const AcademicsPage = () => {
                                     ['Student society', (d) => d.society.toUpperCase()],
                                 ].map(([label, fn]) => (
                                     <tr key={label} className="border-b border-bfsu-line">
-                                        <th scope="row" className="py-4 pr-4 text-xs font-semibold uppercase tracking-wider text-bfsu-ink">{label}</th>
+                                        <th scope="row" className="py-4 pr-4 text-xs font-semibold text-bfsu-ink">{label}</th>
                                         {departments.map((d) => <td key={d.slug} className="py-4 pr-6 leading-relaxed">{fn(d)}</td>)}
                                     </tr>
                                 ))}
@@ -90,13 +89,13 @@ export const AcademicsPage = () => {
 
             <section className="py-16 sm:py-24">
                 <Container>
-                    <Reveal className="mb-10"><Eyebrow>Departments</Eyebrow><Typography variant="h2">Choose a department</Typography></Reveal>
+                    <Reveal className="mb-10"><Typography variant="h2">Choose a department</Typography></Reveal>
                     <ul className="border-t border-bfsu-line">
                         {departments.map((d) => (
                             <li key={d.slug} className="border-b border-bfsu-line">
                                 <Link to={`/academics/${d.slug}`} className="group grid items-center gap-4 py-8 sm:grid-cols-[18rem_1fr_auto]">
                                     <img src={d.logo} alt={`${d.name} logo`} width="575" height="72" loading="lazy" className="h-10 w-auto max-w-full rounded bg-white object-contain p-1" />
-                                    <span className="text-bfsu-muted">Head: {d.head.name} · {d.specialization.name}</span>
+                                    <span className="text-bfsu-muted">Head: {d.head.name}, {d.specialization.name}</span>
                                     <ArrowRight aria-hidden="true" size={18} className="text-bfsu-gold-text transition-transform duration-300 group-hover:translate-x-1.5" />
                                 </Link>
                             </li>
