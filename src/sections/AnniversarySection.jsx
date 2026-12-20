@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useRainPaused } from '../utils/rainPreference';
 import { Container } from '../components/ui/Container';
 import { Button } from '../components/ui/Button';
 import { Reveal } from '../components/ui/Reveal';
@@ -22,6 +23,7 @@ export const useAnniversaryDays = () => {
 };
 
 export const AnniversarySection = () => {
+    const paused = useRainPaused();
     const { anniversary } = siteConfig;
     const days = useAnniversaryDays();
     if (!anniversary.enabled) return null;
@@ -37,6 +39,7 @@ export const AnniversarySection = () => {
 
     return (
         <section id="anniversary" aria-labelledby="anniversary-heading" className="scope-dark relative overflow-hidden bg-bfsu-primary text-bfsu-ink">
+            {!paused && !navigator.connection?.saveData && <div className="edge-glass" aria-hidden="true" />}
             <Container className="relative">
                 <div className="grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
                     <Reveal className="lg:col-span-6">

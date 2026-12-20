@@ -1,35 +1,38 @@
-import { useEffect, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLayoutEffect, useRef } from 'react';
+import { useLocation, useNavigationType } from 'react-router-dom';
 
-/**
- * On every route change: scroll to top (or to the #hash target) and move keyboard focus to
- * <main id="main"> so screen-reader / keyboard users land at the start of the new page.
- * Nothing happens on the very first load (the browser handles that).
- */
 export const ScrollToTop = () => {
-    const { pathname, hash } = useLocation();
-    const first = useRef(true);
+    const { pathname, hash, key } = useLocation();
+    const action = useNavigationType();
+    const positions = useRef(new Map());
+    const previous = useRef(null);
 
-    useEffect(() => {
-        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const behavior = reduce ? 'auto' : 'smooth';
+    useLayoutEffect(() => {
+        const original = history.scrollRestoration;
+        history.scrollRestoration = 'manual';
+        return () => { history.scrollRestoration = original; };
+    }, []);
 
-        if (hash) {
-            // wait one frame so the target page has rendered
-            const t = setTimeout(() => {
-                document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ behavior });
-            }, 60);
-            return () => clearTimeout(t);
+    useLayoutEffect(() => {
+        const saved = positions.current;
+        const changed = previous.current !== pathname;
+        previous.current = pathname;
+        if (action === 'POP' && saved.has(key)) {
+            window.scrollTo({ top:saved.get(key), behavior:'instant' });
+        } else if (hash) {
+            let id = hash.slice(1);
+            try { id = decodeURIComponent(id); } catch { /* Literal fragment */ }
+            document.getElementById(id)?.scrollIntoView();
+        } else if (changed && action !== 'POP') {
+            window.scrollTo({ top:0, behavior:'instant' });
         }
-
-        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-        if (first.current) {
-            first.current = false;
-            return undefined;
-        }
-        document.getElementById('main')?.focus({ preventScroll: true });
-        return undefined;
-    }, [pathname, hash]);
+        if (changed && action !== 'POP') document.getElementById('main')?.focus({ preventScroll:true });
+        const remember = () => saved.set(key, window.scrollY);
+        if (saved.size > 100) saved.delete(saved.keys().next().value);
+        remember();
+        window.addEventListener('scroll', remember, { passive:true });
+        return () => window.removeEventListener('scroll', remember);
+    }, [pathname, hash, key, action]);
 
     return null;
 };

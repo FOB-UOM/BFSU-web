@@ -51,9 +51,10 @@ export const AboutUs = () => {
                             <h2 id="committee-heading" className="type-h2">{current.label}</h2>
                             <p>Announced {current.announced}</p>
                         </div>
-                        <ul className="roster">
-                            {current.members.map(({ name, role }) => (
+                        <ul className={current.poster ? "roster portraits" : "roster"}>
+                            {current.members.map(({ name, role, portrait }) => (
                                 <li key={name}>
+                                    {current.poster && portrait && <img loading="lazy" width="116" height="128" alt="" src={`/committee/${portrait}.webp`} />}
                                     <span lang="si">{name}</span>
                                     <span>{role}</span>
                                 </li>

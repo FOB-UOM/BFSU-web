@@ -493,7 +493,7 @@ export const eventsData =
         "department": "Faculty-wide",
         "society": "Faculty of Business",
         "category": "Hackathon",
-        "title": "FoB Code Slam · announcement",
+        "title": "FoB Code Slam announcement",
         "isoDate": "2021-04-09",
         "publishedDate": null,
         "status": "archive",

@@ -68,7 +68,7 @@ export const DepartmentPage = () => {
                         <div className="animate-rise lg:col-span-8">
                             <Eyebrow>{d.name}</Eyebrow>
                             <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-bfsu-ink sm:text-5xl md:text-6xl">
-                                {d.specialization.name} <span className="text-bfsu-gold-text">({d.specialization.code})</span>
+                                {d.specialization.name} <span className="whitespace-nowrap text-bfsu-gold-text">({d.specialization.code})</span>
                             </h1>
                             <p className="mt-4 max-w-2xl text-base leading-relaxed text-bfsu-muted sm:text-lg">
                                 BBSc (Hons) specialisation offered by the {d.name}
@@ -114,7 +114,7 @@ export const DepartmentPage = () => {
                                     <ul className="space-y-2">
                                         {d.minors.map((m) => (
                                             <li key={m.code} className="text-lg text-bfsu-ink">
-                                                {m.name} <span className="text-bfsu-muted">({m.code})</span>
+                                                {m.name} <span className="whitespace-nowrap text-bfsu-muted">({m.code})</span>
                                             </li>
                                         ))}
                                     </ul>

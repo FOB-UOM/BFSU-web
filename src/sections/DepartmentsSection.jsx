@@ -14,11 +14,11 @@ export const DepartmentsSection = () => (
             <ol className="border-t border-bfsu-line">
                 {departments.map((d, i) => (
                     <Reveal as="li" key={d.slug} delay={i * 70} className="border-b border-bfsu-line">
-                        <Link to={`/academics/${d.slug}`} className="group grid items-center gap-x-8 gap-y-3 py-8 sm:grid-cols-[5rem_1fr_auto] sm:py-10">
-                            <span className="text-4xl font-extralight tracking-tight text-bfsu-gold-text sm:text-5xl" aria-hidden="true">{d.specialization.code}</span>
+                        <Link to={`/academics/${d.slug}`} className="group grid items-center gap-x-8 gap-y-3 py-8 sm:grid-cols-[7.5rem_minmax(0,1fr)_auto] sm:gap-x-5 lg:gap-x-10 sm:py-10">
+                            <span className="whitespace-nowrap text-4xl font-extralight tracking-tight text-bfsu-gold-text lg:text-5xl" aria-hidden="true">{d.specialization.code}</span>
                             <span>
                                 <span className="block text-xl font-semibold text-bfsu-ink sm:text-2xl">{d.specialization.name}</span>
-                                <span className="mt-1 block text-sm text-bfsu-muted">{d.name}, Student society: {d.society.toUpperCase()}</span>
+                                <span className="mt-1 block text-sm text-bfsu-muted">{d.name} <span className="block">Student society: {d.society.toUpperCase()}</span></span>
                                 <span className="mt-3 block text-sm text-bfsu-muted">{d.specialization.focusAreas.slice(0, 2).join(', ')}</span>
                             </span>
                             <span className="inline-flex items-center gap-2 text-xs font-semibold text-bfsu-gold-text">
