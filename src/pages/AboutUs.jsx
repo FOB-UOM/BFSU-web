@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
+import { Representatives } from '../components/Representatives';
 import { getEventBySlug } from '../utils/content';
 import { ArchiveImage } from '../components/ArchiveImage';
 import { Container } from '../components/ui/Container';
@@ -10,12 +12,15 @@ import { siteConfig } from '../data/siteConfig';
 import { committeeData } from '../data/committeeData';
 import { usePageMeta } from '../utils/usePageMeta';
 
-const Poster = ({ item }) => (
+const Poster = ({ item, compact = false }) => (
     <PhotoViewer images={[item.poster]} title={item.label}>
         {open => (
-            <button type="button" className="zoom max-w-md" onClick={() => open(0)}>
-                <img src={item.poster} alt={item.alt} width={item.width} height={item.height} loading="lazy" />
-                <span className="block py-3 text-sm">Enlarge poster</span>
+            <button type="button" className={compact ? 'zoom poster-link' : 'zoom max-w-md'}
+                aria-haspopup="dialog" onClick={() => open(0)}>
+                <img src={item.poster} srcSet={item.thumbnail} alt={compact ? '' : item.alt}
+                    width={item.width} height={item.height} loading="lazy" />
+                {compact ? <span>View original poster <ArrowUpRight size={17} aria-hidden /></span>
+                    : <span className="block py-3 text-sm">Enlarge poster</span>}
             </button>
         )}
     </PhotoViewer>
@@ -52,22 +57,16 @@ export const AboutUs = () => {
                 <section id="committee" aria-labelledby="committee-heading">
                     <Container>
                         <div className="committee-title">
-                            <h2 id="committee-heading" className="type-h2">{current.label}</h2>
-                            <p>Announced {current.announced}</p>
+                            <h2 id="committee-heading" className="type-h2">Your Representatives</h2>
+                            <div className="announcement">
+                                <p>Announced {current.announced}</p>
+                                {current.poster && <Poster item={current} compact />}
+                            </div>
                         </div>
-                        <ul className={current.poster ? "roster portraits" : "roster"}>
-                            {current.members.map(({ name, role, portrait }) => (
-                                <li key={name}>
-                                    {current.poster && portrait && <img loading="lazy" width="116" height="128" alt="" src={`/committee/${portrait}.webp`} />}
-                                    <span lang="si">{name}</span>
-                                    <span>{role}</span>
-                                </li>
-                            ))}
-                        </ul>
+                        <Representatives members={current.members} />
                         {seniorAdvisor && <p>{seniorAdvisor.role} <a href={`mailto:${seniorAdvisor.email}`}>{seniorAdvisor.name}</a></p>}
-                        {current.poster && <Poster item={current} />}
-                        <div className="references">
-                            <a href={current.artwork}>Original poster on Facebook</a>
+                        <div className="references committee-sources">
+                            <a href={current.artwork}>Poster on Facebook</a>
                             <a href={current.announcement}>Facebook announcement</a>
                             <a href={current.linkedin}>LinkedIn announcement</a>
                         </div>

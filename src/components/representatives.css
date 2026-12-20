@@ -1,0 +1,140 @@
+#committee {
+    background: rgb(var(--bg-subtle));
+    padding-block: clamp(2rem, 5svh, 4rem) clamp(2.5rem, 5vw, 5rem);
+}
+.committee-title, .announcement, .poster-link, .poster-link > span {
+    display: flex;
+    align-items: center;
+}
+.committee-title { justify-content: space-between; gap: 1rem; }
+.committee-title h2.type-h2 { font-size: clamp(2.65rem, 4.5vw, 4.4rem); }
+.announcement { gap: 1.5rem; color: rgb(var(--muted)); font-size: .96rem; }
+.poster-link.zoom { display: flex; width: auto; gap: .8rem; color: rgb(var(--gold-text)); }
+.poster-link > img { width: 54px; height: 54px; }
+.poster-link > span { gap: .24rem; }
+.poster-link svg { transition: translate .2s var(--ease); }
+.poster-link:is(:hover,:focus-visible) svg { translate: 2px -2px; }
+
+/* A half-column inset centres the row of five above the row of six. */
+.roster {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    row-gap: clamp(1.5rem, 4.2svh, 3rem);
+    margin: clamp(2rem, 5svh, 4rem) auto;
+}
+.roster li { grid-column: span 2; }
+.roster button {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: rgb(var(--ink));
+    cursor: zoom-in;
+    text-align: center;
+}
+.portrait-window {
+    width: clamp(92px, min(9vw, 15svh), 116px);
+    aspect-ratio: 116 / 128;
+    margin-bottom: .77rem;
+    overflow: hidden;
+    border-radius: 50% 50% 2px 2px / 46% 46% 2px 2px;
+    background: rgb(var(--bg));
+}
+.portrait-window img { width: 100%; height: auto; }
+#committee .roster [lang=si] {
+    padding-inline: .25rem;
+    line-height: 1.63;
+    font-size: clamp(1rem, 1.29vw, 1.17rem);
+    text-wrap: balance;
+}
+.office { color: rgb(var(--gold-text)); font-size: .95rem; line-height: 1.5; }
+.committee-sources { justify-content: center; }
+#committee .committee-archive { margin-top: 1.4rem; padding-top: 1.3rem; }
+
+.portrait-viewer {
+    margin: auto;
+    background: transparent;
+    width: min(28rem, 94vw);
+    color: rgb(var(--ink));
+    text-align: center;
+}
+.portrait-viewer::backdrop { background: rgb(8 15 12 / .78); }
+.portrait-stage {
+    background: rgb(var(--bg));
+    padding: .5rem .5rem 1.5rem;
+    border-radius: 5px;
+}
+.portrait-viewer button { width: 46px; height: 46px; display: grid; place-items: center; }
+.portrait-viewer button:is(:hover,:focus-visible) { color: rgb(var(--gold-text)); }
+.portrait-close { margin-left: auto; }
+.portrait-stage figure { touch-action: pan-y pinch-zoom; }
+.portrait-stage figure img { width: clamp(100px, 25svh, 164px); margin: auto; }
+.portrait-stage figcaption { display: grid; gap: .15rem; padding: 1.4rem 0 1rem; }
+.portrait-stage [lang=si] { font-size: clamp(1.35rem, 5.6vw, 1.7rem); line-height: 1.6; }
+.portrait-stage .office { font-size: 1.08rem; }
+.portrait-controls { display: flex; align-items: center; justify-content: center; gap: 1.3rem; }
+.portrait-controls span { font-variant-numeric: tabular-nums; color: rgb(var(--muted)); min-width: 4rem; }
+
+@media (min-width: 1024px) {
+    .roster li:first-child:nth-last-child(11) { grid-column: 2 / span 2; }
+}
+@media (1024px <= width <= 1120px) {
+    .roster { margin-inline: -1.7vw; }
+    #committee .roster [lang=si] { font-size: .97rem; }
+    .office { font-size: .92rem; }
+}
+@media (780px < width < 1024px) {
+    .roster { grid-template-columns: repeat(8, minmax(0,1fr)); }
+    .roster li:nth-child(9):nth-last-child(3) { grid-column: 2 / span 2; }
+}
+@media (max-width: 1023px) {
+    .portrait-window { width: clamp(88px, 10vw, 105px); }
+    .announcement { flex-direction: column; align-items: flex-end; gap: .1rem; }
+    .poster-link.zoom { min-height: 44px; }
+    .poster-link > img { width: 36px; height: 36px; }
+}
+@media (580px < width <= 780px) {
+    .roster { grid-template-columns: repeat(6, minmax(0,1fr)); }
+    .roster li:nth-child(10):nth-last-child(2) { grid-column: 2 / span 2; }
+}
+@media (max-width: 780px) {
+    .committee-title { flex-direction: column; gap: .85rem; text-align: center; }
+    .announcement { align-items: center; }
+}
+@media (max-width: 580px) {
+    .roster { grid-template-columns: repeat(4, minmax(0,1fr)); row-gap: 1.7rem; margin-block: 1.8rem; }
+    .roster li:last-child:nth-child(odd) { grid-column: 2 / span 2; }
+    .portrait-window { width: min(26vw, 106px); margin-bottom: .65rem; }
+    .office { font-size: .9rem; }
+    .committee-title h2.type-h2 { font-size: clamp(2.3rem, 10.7vw, 3rem); }
+    .committee-sources { gap: .6rem 1rem; }
+    .committee-sources a { padding-block: .55rem; }
+}
+@media (max-width: 359px) {
+    .roster { margin-inline: -2vw; }
+    #committee .roster [lang=si] { font-size: .94rem; }
+    .office { font-size: .875rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .portrait-window {
+        transition: border-radius .32s var(--ease), transform .32s var(--ease);
+        transform-origin: bottom;
+    }
+    .roster button:is(:focus-visible,:active) .portrait-window {
+        border-radius: 3px;
+        transform: translateY(-3px) scale(1.045);
+    }
+    @media (hover: hover) {
+        .roster button:hover .portrait-window {
+            border-radius: 3px;
+            transform: translateY(-3px) scale(1.045);
+        }
+    }
+    .portrait-stage figure { animation: turn-page .2s var(--ease); }
+    .portrait-viewer[open] { animation: turn-page .22s var(--ease); }
+    .portrait-viewer[open]::backdrop { animation: veil-in .22s ease-out; }
+    .portrait-controls button { transition: transform .15s; }
+    .portrait-controls button:active { transform: scale(.88); }
+    @keyframes turn-page { from { opacity: 0; transform: scale(.975); } }
+    @keyframes veil-in { from { opacity: 0; } }
+}

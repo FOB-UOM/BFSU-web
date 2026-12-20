@@ -6,6 +6,7 @@ export const committeeData = {
     current: {
         label: 'Current committee',
         poster: '/committee/incoming.jpg',
+        thumbnail: '/committee/incoming-thumb.webp',
         width: 1000,
         height: 1000,
         alt: 'October 2026 committee announcement in Sinhala',

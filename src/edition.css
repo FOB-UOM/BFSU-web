@@ -212,16 +212,6 @@ body:has(dialog[open]) { overflow:hidden; }
 .union-story p { line-height:1.7; color:rgb(var(--muted)); }
 .union-story h2 ~ p { margin-top:1rem; }
 .union-story p a,.references a,.committee-archive>a { color:rgb(var(--gold-text)); text-decoration:underline; text-underline-offset:4px; }
-#committee { background:rgb(var(--bg-subtle)); padding-block:clamp(3rem,6vw,6rem); }
-.committee-title { display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; gap:.7rem; }
-.committee-title p { color:rgb(var(--muted)); }
-.roster { display:grid; grid-template-columns:repeat(3,1fr); gap:2.6rem 5vw; margin-block:3.4rem; }
-.roster li { display:grid; gap:.35rem; color:rgb(var(--gold-text)); }
-.roster.portraits { grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:2.6rem 2vw; }
-.roster.portraits li { grid-template-columns:auto 1fr; align-content:center; column-gap:1.25rem; }
-.portraits img { grid-row:1/3; align-self:center; width:clamp(80px,9vw,116px); }
-.portraits li span:first-of-type { align-self:end; font-size:1.22rem; line-height:1.65; }
-.roster [lang=si] { font-size:clamp(1.26rem,1.8vw,1.9rem); color:rgb(var(--ink)); }
 .references { display:flex; flex-wrap:wrap; gap:.9rem 2rem; font-size:.94rem; }
 .committee-archive { margin-top:2rem; padding-top:1.6rem; border-top:1px solid var(--line); }
 .committee-archive summary { cursor:pointer; font-size:1.15rem; }
@@ -231,15 +221,8 @@ main :is(h2,h3).text-xs { font:600 1.02rem/1.45 Outfit,system-ui,sans-serif; let
 main .event-row,.story-row { border-color:var(--line); }
 main .event-row .event-status,main .story-row span,main .event-row .text-xs { font-size:.88rem; }
 @media(max-width:950px) {
-  .roster { grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem; }
   .union-story { grid-template-columns:1fr; gap:2.2rem; margin-top:1.5rem; }
 }
-@media(max-width:620px) {
-  .roster { grid-template-columns:1fr; gap:1.55rem; margin-block:2.4rem; }
-  .roster li { gap:0; }
-  .roster [lang=si] { font-size:1.35rem; }
-}
-
 /* Confine the second glimpse of the window to the outside of the dial. */
 .edge-glass { display:none; }
 @media (prefers-reduced-motion:no-preference) {
