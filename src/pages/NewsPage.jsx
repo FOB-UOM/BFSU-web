@@ -14,20 +14,20 @@ import { usePageMeta } from '../utils/usePageMeta';
 const KEYS = ['dept', 'society', 'category', 'year'];
 
 const Featured = ({ item }) => (
-    <article className="group relative grid overflow-hidden rounded-2xl border border-bfsu-line bg-bfsu-surface shadow-soft transition-[border-color,box-shadow] duration-300 hover:border-bfsu-line-strong hover:shadow-lift md:grid-cols-2">
+    <article className="feature group relative grid md:grid-cols-2">
         <div className="overflow-hidden">
             <img src={item.cover} alt="" width="1024" height="1024" decoding="async" className="aspect-[4/3] h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]" />
         </div>
         <div className="flex flex-col justify-center p-6 sm:p-10">
-            <div className="mb-3 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider">
-                <span className="rounded-full border border-bfsu-line-strong px-3 py-0.5 text-bfsu-gold-text">{item.category}</span>
+            <div className="mb-3 flex flex-wrap items-center gap-3 text-xs font-semibold">
+                <span className="text-bfsu-gold-text">{item.category}</span>
                 {(item.dateLabel || newsDate(item)) && <span className="text-bfsu-muted">{item.dateLabel || formatDate(newsDate(item))}</span>}
             </div>
             <h2 lang={langOf(item.title)} className="text-2xl font-bold leading-tight text-bfsu-ink sm:text-3xl">
                 <Link to={`/news/${item.slug}`} className="after:absolute after:inset-0 after:content-['']">{item.title}</Link>
             </h2>
             <p className="mt-4 text-bfsu-muted">{item.summary}</p>
-            <span aria-hidden="true" className="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-bfsu-gold-text">Read full notice <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1.5" /></span>
+            <span aria-hidden="true" className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-bfsu-gold-text">Read full notice <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1.5" /></span>
         </div>
     </article>
 );
@@ -49,13 +49,13 @@ export const NewsPage = () => {
 
     return (
         <>
-            <PageHeader eyebrow="Latest" title={<>News & <span className="text-bfsu-gold-text">Announcements</span></>} lead="Official updates, general notices, and important faculty announcements." />
+            <PageHeader title="Union news" lead="Union notices, student achievements and updates from the Faculty." />
             <section className="pb-20 sm:pb-28">
                 <Container>
                     <FilterBar fields={fields} values={values} onChange={set} onReset={reset} active={active} resultText={`${items.length} item${items.length === 1 ? '' : 's'} shown.`} />
                     {items.length === 0 && <p className="rounded-2xl border border-dashed border-bfsu-line-strong px-6 py-10 text-center text-bfsu-muted">Nothing matches these filters. Clear a filter to see more.</p>}
                     {feature && <Reveal className="mb-10 sm:mb-14"><Featured item={feature} /></Reveal>}
-                    <div className="max-w-4xl">
+                    <div className="news-feed">
                         {list.map((item, i) => <Reveal key={item.slug} delay={Math.min(i, 4) * 60}><NewsRow item={item} /></Reveal>)}
                     </div>
                 </Container>

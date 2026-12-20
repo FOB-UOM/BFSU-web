@@ -1,6 +1,6 @@
 import React from 'react';
 import { Container } from '../components/ui/Container';
-import { Typography, Eyebrow } from '../components/ui/Typography';
+import { Typography } from '../components/ui/Typography';
 import { Button } from '../components/ui/Button';
 import { Reveal } from '../components/ui/Reveal';
 import { EventRow } from '../components/EventRow';
@@ -17,12 +17,12 @@ export const EventsSection = () => {
             <Container>
                 <Reveal className="mb-10 flex flex-col justify-between gap-6 sm:mb-14 md:flex-row md:items-end">
                     <div className="max-w-2xl">
-                        <Eyebrow>Community</Eyebrow>
+
                         <Typography variant="h2">
-                            Our <span className="text-bfsu-gold-text">Events</span>
+                            Events
                         </Typography>
                         <Typography variant="p" className="mt-5">
-                            Be a part of our vibrant student community. Explore memories from our workshops and celebrations.
+                            Explore the workshops, competitions and celebrations organised by students across the Faculty.
                         </Typography>
                     </div>
                     <Button to="/events" variant="secondary" arrow className="self-start md:self-auto">View all events</Button>

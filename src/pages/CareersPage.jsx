@@ -5,7 +5,7 @@ import { Container } from '../components/ui/Container';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Reveal } from '../components/ui/Reveal';
 import { PillGroup } from '../components/ui/FilterBar';
-import { Eyebrow, Typography } from '../components/ui/Typography';
+import { Typography } from '../components/ui/Typography';
 import careerData from '../data/careerOpportunities.json';
 import { careerPathways } from '../data/careerPathwaysData';
 import { locationOptions, matchesFilters, splitListings, urgencyLabel } from '../utils/careers';
@@ -25,7 +25,7 @@ const TYPES = [
 const Badge = ({ status }) => {
     const soon = status.state === 'soon';
     return (
-        <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider ${soon ? 'bg-bfsu-btn text-bfsu-btn-fg' : 'border border-bfsu-line-strong text-bfsu-gold-text'}`}>
+        <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${soon ? 'bg-bfsu-btn text-bfsu-btn-fg' : 'border border-bfsu-line-strong text-bfsu-gold-text'}`}>
             <Clock size={12} aria-hidden="true" />{urgencyLabel(status)}
         </span>
     );
@@ -36,9 +36,9 @@ const Listing = ({ o }) => (
         <div className="min-w-0">
             <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-2">
                 <Badge status={o.status} />
-                <span className="text-xs font-semibold uppercase tracking-wider text-bfsu-muted">{o.type || 'Scholarship'}</span>
+                <span className="text-xs font-semibold text-bfsu-muted">{o.type || 'Scholarship'}</span>
                 {(o.tracks || []).map((t) => (
-                    <span key={t} className="rounded-full border border-bfsu-line px-2.5 py-0.5 text-[0.68rem] font-semibold tracking-wider text-bfsu-muted">{t}</span>
+                    <span key={t} className="rounded-full border border-bfsu-line px-2.5 py-0.5 text-xs font-semibold text-bfsu-muted">{t}</span>
                 ))}
             </div>
             <h3 className="text-xl font-semibold leading-snug text-bfsu-ink">{o.title}</h3>
@@ -47,7 +47,7 @@ const Listing = ({ o }) => (
                 {o.location && (
                     <span className="ml-2 inline-flex items-center gap-1 text-sm">
                         <MapPin size={13} aria-hidden="true" />
-                        {o.location}{o.workMode ? ` · ${o.workMode}` : ''}
+                        {o.location}{o.workMode ? `, ${o.workMode}` : ''}
                     </span>
                 )}
             </p>
@@ -56,12 +56,12 @@ const Listing = ({ o }) => (
         </div>
         <div className="flex flex-col gap-2 md:items-end md:text-right">
             <p className="text-sm text-bfsu-ink">{o.closingDate ? <>Closes <strong>{formatDate(o.closingDate)}</strong></> : 'No fixed closing date'}</p>
-            <p className="text-xs text-bfsu-muted">Last verified {formatDate(o.verifiedDate)}{o.sourcePortal ? ` · via ${o.sourcePortal}` : ''}</p>
+            <p className="text-xs text-bfsu-muted">Last verified {formatDate(o.verifiedDate)}{o.sourcePortal ? `, via ${o.sourcePortal}` : ''}</p>
             <a
                 href={o.applicationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group mt-1 inline-flex h-11 items-center gap-2 self-start rounded-full bg-bfsu-btn px-6 text-xs font-semibold uppercase tracking-wider text-bfsu-btn-fg shadow-soft transition-[background-color,transform] duration-300 hover:-translate-y-px hover:bg-bfsu-btn-hover md:self-end"
+                className="group mt-1 inline-flex h-11 items-center gap-2 self-start rounded-full bg-bfsu-btn px-6 text-xs font-semibold text-bfsu-btn-fg shadow-soft transition-[background-color,transform] duration-300 hover:-translate-y-px hover:bg-bfsu-btn-hover md:self-end"
             >
                 Apply
                 <ArrowUpRight size={15} aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -129,20 +129,14 @@ export const CareersPage = () => {
     return (
         <>
             <PageHeader
-                eyebrow="Career Hub"
-                title={<>Pathways &amp; openings, <span className="text-bfsu-gold-text">kept honest</span></>}
-                lead="Explore graduate career pathways for BA, BPM and FSM alongside verified internships, management trainee programmes and graduate roles. A listing disappears the moment its closing date passes in Sri Lanka."
+
+                title="Career pathways"
+                lead="Explore roles for BA, BPM and FSM graduates. Internships and graduate openings close automatically at their Sri Lankan deadlines."
             />
 
             <section aria-labelledby="pathways-heading" className="pb-14 sm:pb-20">
                 <Container>
-                    <Reveal className="mb-8 max-w-2xl">
-                        <Eyebrow>Graduate pathways</Eyebrow>
-                        <Typography variant="h2" id="pathways-heading">Where each <span className="text-bfsu-gold-text">specialisation</span> leads</Typography>
-                        <Typography variant="p" className="mt-3">
-                            Typical professional roles and industries for Business Analytics, Business Process Management and Financial Services Management graduates.
-                        </Typography>
-                    </Reveal>
+                    <h2 className="sr-only" id="pathways-heading">Where each specialisation leads</h2>
                     <div className="grid gap-6 lg:grid-cols-3">
                         {careerPathways.map((p, i) => {
                             const selected = values.track === p.code;
@@ -152,19 +146,19 @@ export const CareersPage = () => {
                                     key={p.code}
                                     delay={i * 70}
                                     as="article"
-                                    className={`flex flex-col rounded-2xl border bg-bfsu-surface p-6 shadow-soft transition-colors ${
+                                    className={`pathway flex flex-col border-t transition-colors ${
                                         selected ? 'border-bfsu-gold-text' : 'border-bfsu-line'
                                     }`}
                                 >
                                     <div className="flex items-baseline justify-between gap-3">
-                                        <span className="text-xs font-semibold uppercase tracking-[0.22em] text-bfsu-gold-text">{p.code}</span>
+                                        <span className="text-xs font-semibold text-bfsu-gold-text">{p.code}</span>
                                         <span className="text-xs text-bfsu-muted">{openCount} open listing{openCount === 1 ? '' : 's'}</span>
                                     </div>
                                     <h3 className="mt-2 text-xl font-semibold text-bfsu-ink">{p.name}</h3>
                                     <p className="mt-1 text-xs text-bfsu-muted">{p.department}</p>
                                     <p className="mt-3 text-sm leading-relaxed text-bfsu-muted">{p.summary}</p>
 
-                                    <p className="mt-5 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-bfsu-gold-text">Typical roles</p>
+                                    <p className="mt-5 text-xs font-semibold text-bfsu-gold-text">Typical roles</p>
                                     <ul className="mt-2 space-y-1.5 text-sm text-bfsu-ink">
                                         {p.roles.map((role) => (
                                             <li key={role} className="flex gap-2.5">
@@ -180,7 +174,7 @@ export const CareersPage = () => {
                                         <button
                                             type="button"
                                             onClick={() => selectTrackAndScroll(selected ? 'all' : p.code)}
-                                            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-bfsu-gold-text transition-colors hover:text-bfsu-ink"
+                                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-bfsu-gold-text transition-colors hover:text-bfsu-ink"
                                         >
                                             {selected ? 'Showing this track' : `Filter ${p.code} openings`}
                                             <ArrowRight size={14} aria-hidden="true" />
@@ -199,8 +193,7 @@ export const CareersPage = () => {
             <section id="open-vacancies" aria-labelledby="vacancies-heading" className="scroll-mt-28 border-t border-bfsu-line pb-12 pt-14 sm:pt-20">
                 <Container>
                     <Reveal className="mb-8 max-w-2xl">
-                        <Eyebrow>Live vacancies</Eyebrow>
-                        <Typography variant="h2" id="vacancies-heading">Current <span className="text-bfsu-gold-text">opportunities</span></Typography>
+                        <Typography variant="h2" id="vacancies-heading">Current opportunities</Typography>
                     </Reveal>
 
                     <div className="mb-8 flex flex-col gap-4 border-y border-bfsu-line py-5">
@@ -208,13 +201,13 @@ export const CareersPage = () => {
                         <div className="flex flex-wrap items-center justify-between gap-4">
                             <PillGroup label="Type" options={TYPES} value={values.type} onChange={(v) => set('type', v)} />
                             <label className="flex max-w-full flex-wrap items-center gap-2.5">
-                                <span className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-bfsu-muted">Location</span>
+                                <span className="text-xs font-semibold text-bfsu-muted">Location</span>
                                 <span className="relative max-w-full">
                                     <select
                                         aria-label="Filter by location"
                                         value={values.location}
                                         onChange={(e) => set('location', e.target.value)}
-                                        className="h-10 max-w-full appearance-none rounded-full border border-bfsu-line-strong bg-bfsu-bg pl-4 pr-9 text-xs font-semibold uppercase tracking-wider text-bfsu-ink transition-colors hover:border-bfsu-gold-text focus-visible:outline-none"
+                                        className="h-10 max-w-full appearance-none rounded-full border border-bfsu-line-strong bg-bfsu-bg pl-4 pr-9 text-xs font-semibold text-bfsu-ink transition-colors hover:border-bfsu-gold-text focus-visible:outline-none"
                                     >
                                         <option value="all">Any location</option>
                                         {locations.map((loc) => (
@@ -226,7 +219,7 @@ export const CareersPage = () => {
                             </label>
                         </div>
                         {active && (
-                            <button type="button" onClick={reset} className="self-start text-xs font-semibold uppercase tracking-wider text-bfsu-gold-text hover:text-bfsu-ink">
+                            <button type="button" onClick={reset} className="self-start text-xs font-semibold text-bfsu-gold-text hover:text-bfsu-ink">
                                 Clear filters
                             </button>
                         )}
@@ -256,8 +249,7 @@ export const CareersPage = () => {
                 <section className="border-t border-bfsu-line py-12 sm:py-16">
                     <Container>
                         <Reveal className="mb-6">
-                            <Eyebrow>Scholarships &amp; fellowships</Eyebrow>
-                            <Typography variant="h2">Study further</Typography>
+                            <Typography variant="h2">Scholarships and fellowships</Typography>
                         </Reveal>
                         <ul>{shownSch.map((o) => <Listing key={o.id} o={o} />)}</ul>
                     </Container>
@@ -267,7 +259,6 @@ export const CareersPage = () => {
             <section className="border-t border-bfsu-line bg-bfsu-subtle/50 py-16 sm:py-24">
                 <Container>
                     <Reveal className="mb-10 max-w-2xl">
-                        <Eyebrow>Always available</Eyebrow>
                         <Typography variant="h2">Permanent career portals</Typography>
                         <Typography variant="p" className="mt-4">
                             These stay here even when no dated vacancy is open. Bookmark the employers you want to follow.
@@ -276,7 +267,7 @@ export const CareersPage = () => {
                     <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
                         {groups.map(([cat, list]) => (
                             <div key={cat}>
-                                <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-bfsu-gold-text">{cat}</h3>
+                                <h3 className="mb-3 text-xs font-semibold text-bfsu-gold-text">{cat}</h3>
                                 <ul className="border-t border-bfsu-line">
                                     {list.map((r) => (
                                         <li key={r.url} className="border-b border-bfsu-line py-3">

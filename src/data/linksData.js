@@ -5,18 +5,19 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const navLinks = [
-    { name: 'Academics', to: '/academics' },
-    { name: 'Societies', to: '/societies' },
+    { name: 'Our Union', to: '/about' },
     { name: 'News', to: '/news' },
     { name: 'Events', to: '/events' },
-    { name: 'Careers', to: '/careers' },
+    { name: 'Support', to: '/support' },
+    { name: 'Societies', to: '/societies' },
 ];
 
-// Shown under "More" on desktop and in the mobile menu.
 export const moreLinks = [
-    { name: 'Student resources', to: '/resources' },
-    { name: '10 years · 2017–2027', to: '/10-years' },
-    { name: 'About the Union', to: '/about' },
+    { name: 'Academics', to: '/academics' },
+    { name: 'Careers', to: '/careers' },
+    { name: 'Resources', to: '/resources' },
+    { name: 'Gallery', to: '/gallery' },
+    { name: '10 Years', to: '/10-years' },
 ];
 
 export const contactLink = { name: 'Contact', to: '/contact' };
@@ -62,7 +63,7 @@ export const quickLinks = [
     {
         id: 'complaints',
         title: 'Complaints & Feedback',
-        description: 'Report issues and submit feedback directly.',
+        description: 'Check the listed batches before submitting feedback.',
         icon: 'alert',
         cta: 'Open the form',
         url: 'https://forms.gle/uPNxwgi6P3wp8HAA8',
@@ -76,15 +77,4 @@ export const footerResources = [
     { name: 'Complaints & Feedback Form', url: 'https://forms.gle/uPNxwgi6P3wp8HAA8' },
 ];
 
-export const footerQuickLinks = [
-    { name: 'Home', to: '/' },
-    { name: 'Academics', to: '/academics' },
-    { name: 'Societies', to: '/societies' },
-    { name: 'News', to: '/news' },
-    { name: 'Events', to: '/events' },
-    { name: 'Career Hub', to: '/careers' },
-    { name: 'Student resources', to: '/resources' },
-    { name: '10 years · 2017–2027', to: '/10-years' },
-    { name: 'About the Union', to: '/about' },
-    { name: 'Contact', to: '/contact' },
-];
+export const footerQuickLinks = [{ name: 'Home', to: '/' }, ...navLinks, ...moreLinks, contactLink];

@@ -1,3 +1,6 @@
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
+import { ArchiveImage } from '../components/ArchiveImage';
 import React, { useMemo, useState } from 'react';
 import { Container } from '../components/ui/Container';
 import { PageHeader } from '../components/ui/PageHeader';
@@ -14,12 +17,13 @@ const KEYS = ['dept', 'society', 'category', 'year'];
 const FILTERS = [
     { id: 'all', label: 'All' },
     { id: 'upcoming', label: 'Upcoming' },
-    { id: 'completed', label: 'Completed' },
+    { id: 'completed', label: 'Past & archive' },
 ];
 
 export const EventsPage = () => {
     usePageMeta({ title: 'Events', description: 'Upcoming and past events organised by the Business Faculty Students’ Union.' });
     const all = useMemo(() => getEvents(), []);
+    const trip = all.find(event => event.slug === 'hanthana-trip-batch-24');
     const [filter, setFilter] = useState('all');
     const { values, set, reset, active } = useFilters(KEYS);
 
@@ -56,9 +60,15 @@ export const EventsPage = () => {
     return (
         <>
             <PageHeader
-                eyebrow="Community"
+
                 title="Events"
-                lead="Stay updated with the latest happenings and past activities."
+                media={trip?.cover && !active && filter === 'all' && (
+                    <Link to={`/events/${trip.slug}`} className="event-portrait">
+                        <ArchiveImage src={trip.cover} sizes="(min-width: 950px) 400px, 100vw" />
+                        <span>Hanthana, Batch 24 <ArrowUpRight size={16} aria-hidden="true" /></span>
+                    </Link>
+                )}
+                lead="Find student competitions, celebrations, workshops and community projects by year or organiser."
             />
             <section className="pb-20 sm:pb-28">
                 <Container>
@@ -70,7 +80,7 @@ export const EventsPage = () => {
                                 type="button"
                                 aria-pressed={filter === f.id}
                                 onClick={() => setFilter(f.id)}
-                                className={`rounded-full border px-5 py-2 text-xs font-semibold uppercase tracking-wider transition-colors duration-200 ${
+                                className={`rounded-full border px-5 py-2 text-xs font-semibold transition-colors duration-200 ${
                                     filter === f.id
                                         ? 'border-transparent bg-bfsu-btn text-bfsu-btn-fg'
                                         : 'border-bfsu-line text-bfsu-muted hover:border-bfsu-line-strong hover:text-bfsu-ink'
@@ -102,11 +112,10 @@ export const EventsPage = () => {
 
                     {groups.map(([label, events]) => (
                         <div key={label} className="mb-12 last:mb-0">
-                            <Reveal as="h2" className="mb-6 flex items-center gap-4 text-sm font-semibold uppercase tracking-[0.22em] text-bfsu-gold-text">
+                            <Reveal as="h2" className="mb-6 type-h3 text-bfsu-gold-text">
                                 {label}
-                                <span aria-hidden="true" className="h-px flex-1 bg-bfsu-line" />
                             </Reveal>
-                            <div className="max-w-5xl">
+                            <div className="events-feed">
                                 {events.map((event, i) => (
                                     <Reveal key={event.slug} delay={Math.min(i, 4) * 60}>
                                         <EventRow event={event} />

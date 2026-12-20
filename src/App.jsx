@@ -5,6 +5,8 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ScrollToTop } from './components/ScrollToTop';
 import { WelcomeIntro } from './components/WelcomeIntro';
+import { SupportPage } from './pages/SupportPage';
+import { GalleryPage } from './pages/GalleryPage';
 import { Home } from './pages/Home';
 import { AboutUs } from './pages/AboutUs';
 import { NewsPage } from './pages/NewsPage';
@@ -47,6 +49,8 @@ function App() {
                             <Route path="/academics/:dept" element={<DepartmentPage />} />
                             <Route path="/societies" element={<SocietiesPage />} />
                             <Route path="/careers" element={<CareersPage />} />
+                            <Route path="/support" element={<SupportPage />} />
+                            <Route path="/gallery" element={<GalleryPage />} />
                             <Route path="/resources" element={<ResourcesPage />} />
                             <Route path="/10-years" element={<TenYearsPage />} />
                             <Route path="/contact" element={<ContactPage />} />

@@ -17,7 +17,7 @@ import { usePageMeta } from '../utils/usePageMeta';
 
 const Block = ({ title, children }) => (
     <div>
-        <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-bfsu-gold-text">{title}</h2>
+        <h2 className="mb-3 text-xs font-semibold text-bfsu-gold-text">{title}</h2>
         {children}
     </div>
 );
@@ -55,11 +55,11 @@ export const DepartmentPage = () => {
 
     return (
         <>
-            <header className="page-glow relative pb-12 pt-32 sm:pb-16 sm:pt-40">
+            <header className="department page-title">
                 <Container>
                     <Link
                         to="/academics"
-                        className="group mb-8 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-bfsu-muted transition-colors hover:text-bfsu-gold-text"
+                        className="group mb-8 inline-flex items-center gap-2 text-sm font-semibold text-bfsu-muted transition-colors hover:text-bfsu-gold-text"
                     >
                         <ArrowLeft size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-x-1" />
                         All academics
@@ -102,7 +102,7 @@ export const DepartmentPage = () => {
                             <Block title="Focus areas">
                                 <ul className="grid gap-3 sm:grid-cols-2">
                                     {d.specialization.focusAreas.map((f) => (
-                                        <li key={f} className="rounded-xl border border-bfsu-line bg-bfsu-surface px-4 py-3 text-sm font-medium text-bfsu-ink">
+                                        <li key={f} className="border-t border-bfsu-line py-3 text-base text-bfsu-ink">
                                             {f}
                                         </li>
                                     ))}
@@ -154,7 +154,7 @@ export const DepartmentPage = () => {
                                                 <span className="sr-only"> (opens in a new tab)</span>
                                             </a>
                                             {(p.level || p.duration) && (
-                                                <p className="text-sm text-bfsu-muted">{[p.level, p.duration].filter(Boolean).join(' · ')}</p>
+                                                <p className="text-sm text-bfsu-muted">{[p.level, p.duration].filter(Boolean).join(', ')}</p>
                                             )}
                                             {p.contactEmail && (
                                                 <p className="text-sm text-bfsu-muted">
@@ -168,10 +168,10 @@ export const DepartmentPage = () => {
                         </div>
 
                         <aside className="space-y-6 lg:col-span-5" aria-label="Department contacts and links">
-                            <div className="rounded-2xl border border-bfsu-line bg-bfsu-surface p-6 shadow-soft">
-                                <p className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-bfsu-gold-text">Head of Department</p>
+                            <div className="department-note">
+                                <p className="text-[0.7rem] font-semibold text-bfsu-gold-text">Head of Department</p>
                                 <p className="mt-2 text-xl font-semibold text-bfsu-ink">{d.head.name}</p>
-                                <p className="text-sm text-bfsu-muted">{d.head.roles.join(' · ')}</p>
+                                <p className="text-sm text-bfsu-muted">{d.head.roles.join(', ')}</p>
                                 <ul className="mt-4 space-y-1.5 text-sm">
                                     {d.head.email.map((e) => (
                                         <li key={e}>
@@ -185,8 +185,8 @@ export const DepartmentPage = () => {
                                 </ul>
                             </div>
 
-                            <div className="rounded-2xl border border-bfsu-line bg-bfsu-surface p-6 shadow-soft">
-                                <p className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-bfsu-gold-text">Official pages</p>
+                            <div className="department-note">
+                                <p className="text-[0.7rem] font-semibold text-bfsu-gold-text">Official pages</p>
                                 <ul className="mt-3 space-y-2.5 text-sm">
                                     {Object.entries(d.officialUrls).map(([k, u]) => (
                                         <li key={k}>
@@ -201,8 +201,8 @@ export const DepartmentPage = () => {
                             </div>
 
                             {society && (
-                                <div className="rounded-2xl border border-bfsu-line bg-bfsu-surface p-6 shadow-soft">
-                                    <p className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-bfsu-gold-text">Student society</p>
+                                <div className="department-note">
+                                    <p className="text-[0.7rem] font-semibold text-bfsu-gold-text">Student society</p>
                                     <Link to={`/societies#${society.id}`} className="group mt-3 flex items-center gap-4">
                                         <OrgMark name={society.name} short={society.shortName} logo={society.logo} />
                                         <span className="min-w-0">
@@ -210,15 +210,15 @@ export const DepartmentPage = () => {
                                                 {society.name} ({society.shortName})
                                             </span>
                                             <span className="mt-0.5 block text-xs text-bfsu-muted">
-                                                {society.flagshipInitiatives.map((f) => f.split(' (')[0]).join(' · ')}
+                                                {society.flagshipInitiatives.map((f) => f.split(' (')[0]).join(', ')}
                                             </span>
                                         </span>
                                     </Link>
                                 </div>
                             )}
 
-                            <div className="rounded-2xl border border-bfsu-line bg-bfsu-surface p-6 shadow-soft">
-                                <p className="flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-bfsu-gold-text">
+                            <div className="department-note">
+                                <p className="flex items-center gap-2 text-[0.7rem] font-semibold text-bfsu-gold-text">
                                     <Briefcase size={13} aria-hidden="true" />
                                     Career pathways
                                 </p>
@@ -239,13 +239,13 @@ export const DepartmentPage = () => {
             <section className="border-t border-bfsu-line bg-bfsu-subtle/50 py-14 sm:py-20">
                 <Container>
                     <SectionHead
-                        eyebrow="Documents & links"
+
                         title="Department resources & curricula"
                         lead="Each document is labelled with the intakes it applies to. Open the one that matches your intake."
                         to={`/resources?dept=${d.slug}`}
                         linkLabel={`All resources for ${d.code}`}
                     />
-                    <ul className="divide-y divide-bfsu-line overflow-hidden rounded-2xl border border-bfsu-line bg-bfsu-surface">
+                    <ul className="divide-y divide-bfsu-line border-y border-bfsu-line">
                         {allDocs.map((r) => (
                             <li key={r.url + r.name} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
                                 <div className="min-w-0">
@@ -256,7 +256,7 @@ export const DepartmentPage = () => {
                                     </a>
                                     {r.note && <p className="text-sm text-bfsu-muted">{r.note}</p>}
                                 </div>
-                                <span className="text-xs font-semibold uppercase tracking-wider text-bfsu-muted">
+                                <span className="text-xs font-semibold text-bfsu-muted">
                                     {r.intakes.includes('all') ? 'All intakes' : r.intakes.map(intakeLabel).join(', ')}
                                 </span>
                             </li>
@@ -269,7 +269,7 @@ export const DepartmentPage = () => {
                 <section className="py-14 sm:py-20">
                     <Container>
                         <SectionHead
-                            eyebrow="From the department"
+
                             title="Related events"
                             to={`/events?dept=${d.code}`}
                             linkLabel={`All ${d.code} events`}

@@ -7,52 +7,39 @@
 @font-face { font-family: 'Outfit'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/outfit-latin-600-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Outfit'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/outfit-latin-700-normal.woff2') format('woff2'); }
 
-/* ──────────────────────────────────────────────────────────────────────────
-   THEME TOKENS
-   Colours are space-separated RGB triplets so Tailwind can add alpha (bg-bfsu-bg/80).
-   `.dark` is applied to <html> by ThemeContext (and by public/theme-init.js before paint).
-   `.scope-dark` forces the dark tokens inside always-dark regions (hero photo, anniversary band).
-   Contrast (WCAG): ink 17:1 · muted 7.7:1 · gold-text 5.6:1 on the light page; gold 9.4:1 on the dark page.
-   ────────────────────────────────────────────────────────────────────────── */
+/* V2.4 colour system. Keep the RGB triplets compatible with Tailwind opacity. */
 :root {
   color-scheme: light;
-  --bg: 250 249 246; /* #FAF9F6 warm alabaster */
-  --bg-subtle: 243 239 232; /* #F3EFE8 */
-  --surface-solid: 255 255 255;
-  --surface: rgba(255, 255, 255, 0.78);
-  --line: rgba(45, 27, 16, 0.12);
-  --line-strong: rgba(138, 90, 0, 0.5);
-  --ink: 26 20 18; /* #1A1412 */
-  --muted: 87 78 73; /* #574E49 */
-  --gold-text: 138 90 0; /* #8A5A00 burnished gold — readable on ivory */
-  --btn: 45 27 16; /* maroon fill */
-  --btn-fg: 250 249 246;
-  --btn-hover: 74 46 27;
-  --shadow-soft: 0 1px 2px rgba(45, 27, 16, 0.06), 0 8px 24px -12px rgba(45, 27, 16, 0.18);
-  --shadow-lift: 0 2px 4px rgba(45, 27, 16, 0.06), 0 18px 36px -16px rgba(45, 27, 16, 0.28);
-  --glow-a: rgba(138, 90, 0, 0.07);
-  --glow-b: rgba(45, 27, 16, 0.05);
+  --bg: 249 247 240;
+  --bg-subtle: 240 237 227;
+  --surface-solid: 255 253 247;
+  --surface: rgb(var(--surface-solid));
+  --line: rgba(32, 39, 33, .17);
+  --line-strong: rgba(124, 89, 31, .56);
+  --ink: 32 36 33;
+  --muted: 83 87 81;
+  --gold-text: 123 85 26;
+  --btn: 32 36 33;
+  --btn-fg: 253 251 243;
+  --btn-hover: 79 65 40;
+  --shadow-soft: none;
+  --shadow-lift: 0 12px 40px -10px #131a153d;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark,
 .scope-dark {
-  --bg: 10 10 10; /* #0A0A0A obsidian */
-  --bg-subtle: 18 17 16;
-  --surface-solid: 20 20 20;
-  --surface: rgba(255, 255, 255, 0.05);
-  --line: rgba(255, 255, 255, 0.1);
-  --line-strong: rgba(212, 175, 55, 0.6);
-  --ink: 245 245 244;
-  --muted: 168 162 158;
-  --gold-text: 212 175 55; /* #D4AF37 */
-  --btn: 212 175 55;
-  --btn-fg: 45 27 16;
-  --btn-hover: 255 215 0;
-  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
-  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.4), 0 18px 36px -16px rgba(0, 0, 0, 0.7);
-  --glow-a: rgba(212, 175, 55, 0.05);
-  --glow-b: rgba(45, 27, 16, 0.15);
+  --bg: 22 26 24;
+  --bg-subtle: 29 34 31;
+  --surface-solid: 37 42 39;
+  --line: rgba(250, 246, 234, .17);
+  --line-strong: rgba(219, 185, 121, .55);
+  --ink: 250 247 237;
+  --muted: 190 193 183;
+  --gold-text: 228 197 138;
+  --btn: 236 210 164;
+  --btn-fg: 26 31 26;
+  --btn-hover: 255 239 210;
 }
 .dark { color-scheme: dark; }
 
@@ -65,18 +52,6 @@
   body {
     @apply font-sans antialiased bg-bfsu-bg text-bfsu-ink overflow-x-hidden;
     text-rendering: optimizeLegibility;
-  }
-
-  /* Soft ambient light behind the whole page (same as the original dark look) */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-      radial-gradient(circle at 10% 20%, var(--glow-b) 0%, transparent 40%),
-      radial-gradient(circle at 90% 80%, var(--glow-a) 0%, transparent 40%);
   }
 
   /* Sinhala & Tamil need more line height so diacritics never clip */
@@ -125,12 +100,7 @@
   }
   .link-underline:hover { background-size: 100% 1px; }
 
-  /* Page header glow used on inner pages instead of the old 1.25 MB fixed photo */
-  .page-glow {
-    background:
-      radial-gradient(60% 50% at 85% 0%, var(--glow-a), transparent 70%),
-      radial-gradient(50% 45% at 5% 10%, var(--glow-b), transparent 70%);
-  }
+
 }
 
 /* ── Scroll reveal (see components/ui/Reveal.jsx) ─────────────────────── */

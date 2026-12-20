@@ -22,7 +22,7 @@ export const ScrollToTop = () => {
             return () => clearTimeout(t);
         }
 
-        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
         if (first.current) {
             first.current = false;
             return undefined;

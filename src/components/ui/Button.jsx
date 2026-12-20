@@ -51,7 +51,8 @@ export const Button = ({
 }) => {
     const external = href ? isExternal(href) : false;
     const classes = [
-        'group inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold uppercase tracking-wider',
+        'group action inline-flex select-none items-center justify-center gap-4 font-semibold',
+        'action-' + variant,
         'transition-[background-color,color,box-shadow,transform,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
         'hover:-translate-y-px active:translate-y-0 active:scale-[0.98]',
         'disabled:pointer-events-none disabled:opacity-60',

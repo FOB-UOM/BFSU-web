@@ -7,7 +7,7 @@ import { usePageMeta } from '../utils/usePageMeta';
 export const NotFoundPage = ({ what = 'page', backTo = '/', backLabel = 'Back to Home' }) => {
     usePageMeta({ title: 'Not found' });
     return (
-        <section className="page-glow flex min-h-[70vh] items-center pb-20 pt-40">
+        <section className="flex min-h-[76svh] items-center pb-20 pt-40">
             <Container>
                 <div className="max-w-2xl animate-rise">
                     <Eyebrow>Error 404</Eyebrow>

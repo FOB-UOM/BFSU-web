@@ -1,4 +1,6 @@
+import { AboutSection } from '../sections/AboutSection';
 import React from 'react';
+import { CommunitySection } from '../sections/CommunitySection';
 import { HeroSection } from '../sections/HeroSection';
 import { AnniversarySection } from '../sections/AnniversarySection';
 import { DepartmentsSection } from '../sections/DepartmentsSection';
@@ -15,12 +17,14 @@ export const Home = () => {
     return (
         <>
             <HeroSection />
+            <AboutSection />
             <AnniversarySection />
-            <DepartmentsSection />
-            <EventsSection />
             <NewsSection />
-            <CareersSection />
+            <EventsSection />
+            <CommunitySection />
             <SocietiesSection />
+            <DepartmentsSection />
+            <CareersSection />
             <WelcomeSection />
             <QuickLinksSection />
         </>

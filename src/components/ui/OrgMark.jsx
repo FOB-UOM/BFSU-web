@@ -12,7 +12,7 @@ export const OrgMark = ({ name, short, logo, size = 'md', className = '' }) => {
         );
     }
     return (
-        <span aria-hidden="true" className={`flex ${dim} shrink-0 items-center justify-center rounded-2xl border border-bfsu-line-strong bg-bfsu-primary text-sm font-semibold tracking-wider text-bfsu-gold ${className}`}>
+        <span aria-hidden="true" className={`flex ${dim} shrink-0 items-center justify-center rounded-2xl border border-bfsu-line-strong bg-bfsu-primary text-sm font-semibold text-bfsu-gold ${className}`}>
             {short || acronym(name)}
         </span>
     );

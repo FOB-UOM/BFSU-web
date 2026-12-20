@@ -25,13 +25,13 @@ export const Typography = ({ variant = 'p', tone, className = '', children, ...p
     const Component = isHeading ? variant : 'p';
     const resolvedTone = tone ?? (isHeading ? 'ink' : 'muted');
     return (
-        <Component className={`font-sans ${VARIANTS[variant] || VARIANTS.p} ${TONES[resolvedTone]} ${className}`} {...props}>
+        <Component className={`type-${variant} ${VARIANTS[variant] || VARIANTS.p} ${TONES[resolvedTone]} ${className}`} {...props}>
             {children}
         </Component>
     );
 };
 
-/** Small uppercase label that sits above a heading. */
+/** Small label that sits above a heading. */
 export const Eyebrow = ({ children, className = '' }) => (
-    <p className={`mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-bfsu-gold-text ${className}`}>{children}</p>
+    <p className={`kicker mb-3 text-xs font-semibold text-bfsu-gold-text ${className}`}>{children}</p>
 );

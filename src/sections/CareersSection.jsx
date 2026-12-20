@@ -18,16 +18,16 @@ export const CareersSection = () => {
     return (
         <section aria-labelledby="careers-heading" className="py-16 sm:py-24">
             <Container>
-                <SectionHead id="careers-heading" eyebrow="Career Hub" title="Openings for BA, BPM and FSM students" lead={`${visible.length} open listing${visible.length === 1 ? '' : 's'} right now. Closed vacancies disappear automatically.`} to="/careers" linkLabel="All opportunities" />
+                <SectionHead id="careers-heading" title="Openings for BA, BPM and FSM students" lead={`${visible.length} open listing${visible.length === 1 ? '' : 's'} right now. Closed vacancies disappear automatically.`} to="/careers" linkLabel="All opportunities" />
                 {top.length > 0 ? (
                     <ul className="border-t border-bfsu-line">
                         {top.map((o, i) => (
                             <Reveal as="li" key={o.id} delay={i * 60} className="grid gap-2 border-b border-bfsu-line py-5 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8">
                                 <div>
                                     <p className="font-semibold text-bfsu-ink">{o.title}</p>
-                                    <p className="text-sm text-bfsu-muted">{o.employer} · {o.type} · {(o.tracks || []).join(' / ')}</p>
+                                    <p className="text-sm text-bfsu-muted">{o.employer}, {o.type}, {(o.tracks || []).join(' / ')}</p>
                                 </div>
-                                <p className="text-sm font-semibold text-bfsu-gold-text">{urgencyLabel(o.status)} <span className="font-normal text-bfsu-muted">· {formatDate(o.closingDate)}</span></p>
+                                <p className="text-sm font-semibold text-bfsu-gold-text">{urgencyLabel(o.status)} <span className="font-normal text-bfsu-muted">{formatDate(o.closingDate)}</span></p>
                             </Reveal>
                         ))}
                     </ul>

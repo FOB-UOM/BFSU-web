@@ -1,10 +1,11 @@
 import React, { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
-import { ArrowUpRight, Mail } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowDown, ArrowUpRight, Mail } from 'lucide-react';
+import { getEvents, getNews } from '../utils/content';
 import { Container } from '../components/ui/Container';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Reveal } from '../components/ui/Reveal';
-import { Eyebrow, Typography } from '../components/ui/Typography';
+import { Typography } from '../components/ui/Typography';
 import { OrgMark } from '../components/ui/OrgMark';
 import { FacebookIcon, LinkedInIcon } from '../components/ui/SocialIcons';
 import { societies, academicUnits, partnerClubs } from '../data/societiesData';
@@ -34,6 +35,8 @@ const Links = ({ org }) => {
 };
 
 const OrgEntry = ({ org }) => {
+    const hasEvents = getEvents().some(item => item.society === org.shortName);
+    const hasNews = getNews().some(item => item.society === org.shortName);
     const advisor = org.seniorAdvisor && !org.seniorAdvisor.needsConfirmation ? org.seniorAdvisor : null;
     return (
         <Reveal as="article" id={org.id} className="scroll-mt-28 border-t border-bfsu-line py-10 sm:py-14">
@@ -41,19 +44,24 @@ const OrgEntry = ({ org }) => {
                 <div className="lg:col-span-5">
                     <OrgMark name={org.name} short={org.shortName} logo={org.logo} size="lg" className="mb-5" />
                     <h2 className="text-2xl font-bold text-bfsu-ink sm:text-3xl">{org.name}</h2>
-                    <p className="mt-1 text-sm font-semibold uppercase tracking-wider text-bfsu-gold-text">{org.shortName} · {org.type}</p>
+                    <p className="mt-1 text-sm font-semibold text-bfsu-gold-text">{org.shortName}, {org.type}</p>
                     <p className="mt-2 text-sm text-bfsu-muted">{org.department}</p>
                     {org.inaugurated && <p className="mt-1 text-sm text-bfsu-muted">Inaugurated {org.inaugurated}</p>}
                     {org.legalBasis && <p className="mt-3 text-xs leading-relaxed text-bfsu-muted">{org.legalBasis}</p>}
                 </div>
                 <div className="space-y-7 lg:col-span-7">
                     <div>
-                        <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-bfsu-muted">Flagship initiatives</h3>
+                        <h3 className="mb-3 text-xs font-semibold text-bfsu-muted">Flagship initiatives</h3>
                         <ul className="space-y-2">{org.flagshipInitiatives.map((f) => <li key={f} className="flex gap-3 text-bfsu-ink"><span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-bfsu-gold" />{f}</li>)}</ul>
                     </div>
-                    {advisor && <p className="text-sm text-bfsu-muted"><span className="font-semibold text-bfsu-ink">Senior Advisor:</span> {advisor.name}{advisor.email && <> · <a className={ext} href={`mailto:${advisor.email}`}>{advisor.email}</a></>}</p>}
+                    <div className="flex flex-wrap gap-5 text-sm">
+                        {org.id === 'bfsu' && <Link className={ext} to="/about#committee">Union committee</Link>}
+                        {hasEvents && <Link className={ext} to={`/events?society=${org.shortName}`}>{org.shortName} events</Link>}
+                        {hasNews && <Link className={ext} to={`/news?society=${org.shortName}`}>{org.shortName} news</Link>}
+                    </div>
+                    {advisor && <p className="text-sm text-bfsu-muted"><span className="font-semibold text-bfsu-ink">Senior Advisor:</span> {advisor.name}{advisor.email && <>, <a className={ext} href={`mailto:${advisor.email}`}>{advisor.email}</a></>}</p>}
                     <div>
-                        <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-bfsu-muted">Official links</h3>
+                        <h3 className="mb-3 text-xs font-semibold text-bfsu-muted">Official links</h3>
                         <Links org={org} />
                     </div>
                 </div>
@@ -73,11 +81,11 @@ export const SocietiesPage = () => {
 
     return (
         <>
-            <PageHeader eyebrow="Student life" title={<>The <span className="text-bfsu-gold-text">societies</span></>} lead="One statutory union for every student, and one society for each department. Each runs flagship events that you can join, volunteer for or lead." />
+            <PageHeader title="Student societies" lead="Meet the Union and the three departmental societies. Find events you can join, volunteer for or lead." />
             <section className="pb-8">
                 <Container>
                     <nav aria-label="Jump to society" className="mb-6 flex flex-wrap gap-2">
-                        {societies.map((s) => <a key={s.id} href={`#${s.id}`} className="rounded-full border border-bfsu-line px-4 py-2 text-xs font-semibold uppercase tracking-wider text-bfsu-muted transition-colors hover:border-bfsu-line-strong hover:text-bfsu-ink">{s.shortName}</a>)}
+                        {societies.map((s) => <a key={s.id} href={`#${s.id}`} className="society-link">{s.shortName} <ArrowDown size={15} aria-hidden="true" /></a>)}
                     </nav>
                     {societies.map((o) => <OrgEntry key={o.id} org={o} />)}
                     {academicUnits.map((u) => <OrgEntry key={u.id} org={{ ...u, logo: null, department: 'Faculty-wide', flagshipInitiatives: u.flagshipInitiatives }} />)}
@@ -85,12 +93,12 @@ export const SocietiesPage = () => {
             </section>
             <section className="border-t border-bfsu-line bg-bfsu-subtle/50 py-16 sm:py-24">
                 <Container>
-                    <Reveal className="mb-10 max-w-2xl"><Eyebrow>Across campus</Eyebrow><Typography variant="h2">University clubs that welcome business students</Typography><Typography variant="p" className="mt-4">These clubs belong to the wider University of Moratuwa, not to the Faculty of Business.</Typography></Reveal>
+                    <Reveal className="mb-10 max-w-2xl"><Typography variant="h2">University clubs that welcome business students</Typography><Typography variant="p" className="mt-4">These clubs belong to the wider University of Moratuwa, not to the Faculty of Business.</Typography></Reveal>
                     <ul className="grid gap-x-12 md:grid-cols-2">
                         {partnerClubs.map((c) => (
                             <li key={c.name} className="border-t border-bfsu-line py-5">
                                 <p className="font-semibold text-bfsu-ink">{c.name}</p>
-                                <p className="text-xs font-semibold uppercase tracking-wider text-bfsu-gold-text">{c.pillar}</p>
+                                <p className="text-xs font-semibold text-bfsu-gold-text">{c.pillar}</p>
                                 <p className="mt-1 text-sm text-bfsu-muted">{c.relevance}</p>
                             </li>
                         ))}

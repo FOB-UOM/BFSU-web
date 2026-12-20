@@ -119,8 +119,15 @@ export const timeline = [
         "to": "/events/sahas-roo-2017"
     },
     {
-        "date": "2019-09-02",
-        "label": "Sep 2019",
+        "date": "2018-06-12",
+        "label": "12 Jun 2018",
+        "title": "First Faculty Students’ Union",
+        "text": "BFSU dates its formation to this day in its first Union album.",
+        "source": "https://www.facebook.com/media/set/?set=a.203614786986997&type=3"
+    },
+    {
+        "date": "2019-08-15",
+        "label": "15 Aug 2019",
         "title": "Champions at the first SLFJBE",
         "text": "The Faculty won the first Sri Lanka Forum of Junior Business Economists.",
         "to": "/news/slfjbe-2019-champions"
@@ -136,7 +143,7 @@ export const timeline = [
         "date": "2021-04-09",
         "label": "9 Apr 2021",
         "title": "FoB Code Slam",
-        "text": "The first Faculty hackathon.",
+        "text": "The Faculty announced an online coding competition for 9–10 April.",
         "to": "/events/fob-code-slam-2021"
     },
     {
@@ -154,22 +161,22 @@ export const timeline = [
         "to": "/events/cfa-affiliation-2024"
     },
     {
-        "date": "2024-08-19",
-        "label": "19 Aug 2024",
+        "date": "2024-08-14",
+        "label": "14 Aug 2024",
         "title": "First Colombo Business Analytics Forum",
         "text": "Organised by SOBA.",
         "to": "/events/cba-forum-2024"
     },
     {
-        "date": "2025-01",
-        "label": "Jan–Feb 2025",
-        "title": "Finance Students' Society inaugurated",
-        "text": "FSS became the student society of the Department of Industrial Management.",
+        "date": "2025-02-13",
+        "label": "13 Feb 2025",
+        "title": "First Finance Students’ Society AGM",
+        "text": "Students of Industrial Management held the first annual general meeting of FSS.",
         "source": "https://finnovatesummit.lk/"
     },
     {
-        "date": "2026-02-16",
-        "label": "Feb 2026",
+        "date": "2025-12-18",
+        "label": "18 Dec 2025",
         "title": "First FSM batch graduates",
         "text": "Batch 20 was the first cohort of Financial Services Management.",
         "to": "/news/first-fsm-cohort-batch-20-graduates"

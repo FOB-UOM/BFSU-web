@@ -19,11 +19,11 @@ export const ContactPage = () => {
     const socEmails = societies.filter((s) => s.contactEmail && s.id !== 'bfsu');
     return (
         <>
-            <PageHeader eyebrow="Get in touch" title={<>Contact <span className="text-bfsu-gold-text">the union</span></>} lead="Write to us directly. We read every message, and replies come from the union mailbox." />
+            <PageHeader title="Contact the union" lead="For student concerns, write to the Union. For academic matters, contact the Faculty." />
             <section className="pb-12 sm:pb-16">
                 <Container>
-                    <Reveal className="rounded-3xl border border-bfsu-line-strong bg-bfsu-surface p-6 shadow-soft sm:p-10">
-                        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-bfsu-gold-text">Email the union</p>
+                    <Reveal className="contact-block scope-dark">
+                        <p className="mb-4 text-xs font-semibold text-bfsu-gold-text">Email the union</p>
                         <CopyEmail email={contact.email} />
                         <p className="mt-5 max-w-xl text-sm text-bfsu-muted">For events, collaboration, sponsorship, media, feedback or website issues. Please include your name, batch and a clear subject line.</p>
                     </Reveal>
@@ -34,19 +34,19 @@ export const ContactPage = () => {
                 <Container>
                     <div className="grid gap-x-14 gap-y-12 md:grid-cols-2">
                         <Reveal>
-                            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-bfsu-gold-text">Official channels</h2>
+                            <h2 className="mb-4 text-xs font-semibold text-bfsu-gold-text">Official channels</h2>
                             <ul className="border-t border-bfsu-line">
                                 {[[social.facebook, FacebookIcon], [social.linkedin, LinkedInIcon], [social.facultyFacebook, FacebookIcon]].map(([s, Icon]) => (
                                     <li key={s.url} className="border-b border-bfsu-line py-4"><a href={s.url} target="_blank" rel="noopener noreferrer" className={ext}><Icon size={18} />{s.label}<ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a></li>
                                 ))}
                             </ul>
-                            <h2 className="mb-4 mt-10 text-xs font-semibold uppercase tracking-[0.22em] text-bfsu-gold-text">Feedback & complaints</h2>
-                            <p className="mb-4 text-bfsu-muted">Prefer to write it down? The feedback form goes straight to the union.</p>
+                            <h2 className="mb-4 mt-10 text-xs font-semibold text-bfsu-gold-text">Feedback & complaints</h2>
+                            <p className="mb-4 text-bfsu-muted">The form lists Batches 21–25. If your batch is missing, email the Union. Check the form’s privacy information before sharing personal details.</p>
                             <Button href={contact.feedbackFormUrl} variant="secondary" arrow>Open the feedback form</Button>
                         </Reveal>
 
                         <Reveal delay={90}>
-                            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-bfsu-gold-text">Faculty & society contacts</h2>
+                            <h2 className="mb-4 text-xs font-semibold text-bfsu-gold-text">Faculty & society contacts</h2>
                             <ul className="border-t border-bfsu-line">
                                 <li className="border-b border-bfsu-line py-4">
                                     <p className="font-semibold text-bfsu-ink">{contact.faculty.name}</p>

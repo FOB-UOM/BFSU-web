@@ -1,34 +1,41 @@
-// ─────────────────────────────────────────────────────────────────────────────
-// COMMITTEE — poster-only display on /about. No names are stored on the site.
-//
-// The union announces each committee as a poster image. To publish the CURRENT committee:
-//   1. Save the new poster in /public/images/committee/ (about 900×1024, under 300 KB, WebP or JPG).
-//   2. Fill in `current` below (poster, width, height, label, alt).
-//      `alt` = one sentence describing the poster; do NOT type member names here.
-//   3. Move the previous `current` into `archive` (newest first).
-// While `current.poster` is null the site shows a "to be announced" panel instead.
-// The 2026 poster was reported OUTDATED by the project owner, so it is shown only as an
-// archived item and is never presented as the current committee.
-// ─────────────────────────────────────────────────────────────────────────────
-
+// Transcribed left to right from BFSU's 6 October 2026 incoming artwork.
+// Keep the published Sinhala spellings. Announcement date is not a term boundary.
+// Only set poster after receiving permission to reproduce the artwork.
 export const committeeData = {
     show: true,
     current: {
         label: 'Current committee',
-        poster: null, // e.g. '/images/committee/poster-2027.webp'
-        width: 900,
-        height: 1024,
-        alt: '',
-        pendingMessage: 'The current committee poster will be published here once the union confirms it.',
+        poster: null,
+        width: 1000,
+        height: 1000,
+        alt: 'October 2026 committee announcement in Sinhala',
+        members: [
+            { name: 'ලක්ෂාන් කෝසල', role: 'President' },
+            { name: 'හර්ෂ ජයවීර', role: 'Vice President' },
+            { name: 'සෙනුර නිදුක්', role: 'Secretary' },
+            { name: 'පූර්ණ ලක්ෂාන්', role: 'Editor' },
+            { name: 'නිතිල සිල්වා', role: 'Junior Treasurer' },
+            { name: 'කල්හාර රත්නායක', role: 'Assistant Secretary' },
+            { name: 'දිනුක හිමිසර', role: 'Co-editor' },
+            { name: 'උත්පලා වෙල්ගම', role: 'Committee member' },
+            { name: 'රෙෂාන් සමරවිතාන', role: 'Committee member' },
+            { name: 'තරුෂි නවෝද්‍යා', role: 'Committee member' },
+            { name: 'රිද්මි කාවින්ද්‍යා', role: 'Committee member' },
+        ],
+        announced: '6 October 2026',
+        announcement: 'https://www.facebook.com/BfacMora/posts/pfbid0bdpshfDkbuVnDzdsNiQ2trZECwY6Hp9PhNhZVa84EfD57WDPYcFTmDjisKxtmuwKl',
+        artwork: 'https://www.facebook.com/photo/?fbid=1525222412742261&set=a.522411629690016',
+        linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7513229906579820544/',
+        outgoing: 'https://www.facebook.com/BfacMora/posts/pfbid0319roTkxgWXmkRK4N35A1hAN4AXHcnLhRkgcMi3rfMvXp82nFQuE3SeUxba5uLwrql',
     },
     archive: [
         {
-            label: '2026 academic year (previous committee)',
+            label: 'Previous committee (2026 announcement)',
             poster: '/images/committee/poster.jpg',
             width: 900,
             height: 1024,
-            alt: 'Archived BFSU committee announcement poster for the 2026 academic year, in Sinhala. Not the current committee.',
+            alt: 'Archived BFSU committee announcement poster from 2026, in Sinhala. Not the current committee.',
         },
     ],
-    seniorAdvisor: { role: 'Senior Advisor (union contact)', name: 'Mr. C.M. Suwandaarachchi', email: 'methsiri@uom.lk' },
+    seniorAdvisor: null,
 };

@@ -45,7 +45,7 @@ for (const [name, list] of [['news', newsData], ['events', eventsData]]) {
         if (!it.category) err(`${id} missing category`);
         if (it.icon && !ICON_KEYS.includes(it.icon)) err(`${id} unknown icon "${it.icon}"`);
         if (typeof it.reviewed !== 'boolean') err(`${id} reviewed must be true/false`);
-        if (name === 'events' && !['upcoming', 'completed'].includes(it.status)) err(`${id} status must be upcoming or completed`);
+        if (name === 'events' && !['upcoming', 'completed', 'archive'].includes(it.status)) err(`${id} invalid event status`);
         if (!fileOk(it.cover)) err(`${id} cover not found: ${it.cover}`);
         for (const g of it.gallery || []) if (!fileOk(g)) err(`${id} gallery image not found: ${g}`);
         for (const y of it.youtubeIds || []) if (!/^[A-Za-z0-9_-]{11}$/.test(y)) err(`${id} bad YouTube id ${y}`);
@@ -119,7 +119,7 @@ if (!isDay(careers.lastVerifiedDate)) err('careers.lastVerifiedDate invalid');
 // ── committee / config / prohibited assets ──
 if (committeeData.current?.poster && !fileOk(committeeData.current.poster)) err('current committee poster file not found');
 for (const a of committeeData.archive || []) if (!fileOk(a.poster)) err(`archived committee poster not found: ${a.poster}`);
-if (committeeData.show && !committeeData.current?.poster) warn('committee: current poster not supplied yet ("To be announced" shown; previous poster in archive)');
+if (committeeData.show && !committeeData.current?.poster) warn('committee: current poster not supplied yet (original announcement linked, previous poster in archive)');
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(siteConfig.contact.email)) err('siteConfig.contact.email invalid');
 else warn(`contact email ${siteConfig.contact.email} must be confirmed by BFSU before launch`);
 if (siteConfig.anniversary.statutoryDate !== faculty.tenthAnniversaryDate) err('anniversary.statutoryDate and faculty.tenthAnniversaryDate differ');

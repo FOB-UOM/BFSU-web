@@ -33,11 +33,11 @@ export const SingleEventPage = () => {
             meta={
                 <>
                     <span
-                        className={`rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider ${
+                        className={`rounded-full px-3 py-1 text-xs font-semibold ${
                             upcoming ? 'bg-bfsu-btn text-bfsu-btn-fg' : 'border border-bfsu-line-strong text-bfsu-gold-text'
                         }`}
                     >
-                        {upcoming ? 'Upcoming' : 'Completed'}
+                        {upcoming ? 'Upcoming' : event.status === 'archive' ? 'Archive' : 'Completed'}
                     </span>
                     {date && (
                         <span className="flex items-center gap-2 text-sm font-medium text-bfsu-muted">
@@ -45,7 +45,7 @@ export const SingleEventPage = () => {
                             <span className="sr-only">Event date: </span>{date}
                         </span>
                     )}
-                    {event.society && <span className="text-sm text-bfsu-muted">· {event.society}</span>}
+                    {event.society && <span className="text-sm text-bfsu-muted">{event.society}</span>}
                     {event.location && (
                         <span className="flex items-center gap-2 text-sm font-medium text-bfsu-muted">
                             <MapPin size={14} aria-hidden="true" className="text-bfsu-gold-text" />
