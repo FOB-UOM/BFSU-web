@@ -258,9 +258,10 @@ export function createWindow(canvas, img, onLoss, day = false) {
                 if (samples >= 18) {
                     const pixels = canvas.width*canvas.height;
                     const mean = sampleTime/samples;
+                    const late = mean > (interval === 15 ? 23 : 36);
                     if (mean > 24) interval = 31;
-                    if (mean > 40 && pixels > 570000) {
-                        budget = Math.max(520000,Math.floor(pixels*.72));
+                    if (late && pixels > 570000) {
+                        budget = Math.max(520000,Math.floor(pixels*(mean > 30 ? .64 : .8)));
                         resize();
                         last=now;
                         sampleTime=samples=0;

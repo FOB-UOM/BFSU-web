@@ -139,6 +139,18 @@ with sync_playwright() as pw:
     assert before == p.evaluate("paints['snow snow-hero']")
     p.close()
     print('PASS all local previews, repeat switching, separate layers and offscreen suspension')
+    p = page(reduced_motion='reduce')
+    p.goto(dev+'/about#committee')
+    expect(p.locator('.roster .member-name[lang=en]')).to_have_count(11)
+    members = p.locator('.roster button')
+    members.first.click()
+    for i in range(11):
+        name = members.nth(i).locator('.member-name').inner_text()
+        expect(p.locator('.portrait-viewer .member-name[lang=en]')).to_have_text(name)
+        p.keyboard.press('ArrowRight')
+    p.keyboard.press('Escape')
+    p.close()
+    print('PASS English names in the preview roster and all eleven portraits')
     assert not errors, errors
     print('PASS reduced motion and recovery from missing Christmas artwork')
     browser.close()

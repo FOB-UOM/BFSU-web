@@ -187,6 +187,10 @@ main .window .window-copy h1 {
   .pendant:nth-of-type(3) { right:6%; width:min(9vw,72px); top:22%; }
   .pendant:nth-of-type(2),.pendant:nth-of-type(n+4) { display:none; }
 }
+@media(min-width:540px) and (max-width:1023px) {
+  .pendant:nth-of-type(1) { left:4%; width:7.5vw; }
+  .pendant:nth-of-type(3) { right:4%; width:6.5vw; }
+}
 @media(prefers-reduced-motion:no-preference) {
   [data-effects=on] .in-view .pendant { rotate:var(--breeze,0deg); transition:rotate 1.3s ease-out; }
   [data-effects=on] .in-view .pendant svg { animation:sway 4.9s ease-in-out var(--delay,0s) infinite alternate; }
@@ -195,9 +199,13 @@ main .window .window-copy h1 {
 @keyframes sway { from { transform:rotate(-3deg); } to { transform:rotate(4deg); } }
 
 .preview-weather {
-  max-height:88svh; overflow:auto; position:fixed; bottom:.8rem; right:.8rem; z-index:51; background:rgb(var(--bg)/.94);
+  max-height:88svh; overflow:auto; overscroll-behavior:contain; position:fixed; bottom:.8rem; right:.8rem; z-index:51; background:rgb(var(--bg)/.94);
   border:1px solid var(--line); color:rgb(var(--ink)); border-radius:14px;
   font-size:14px; box-shadow:0 4px 20px #0002;
 }
 .preview-weather :is(summary,button) { cursor:pointer; display:block; padding:11px 16px; width:100%; text-align:left; }
 .preview-weather button[aria-pressed=true] { color:rgb(var(--gold-text)); text-decoration:underline; }
+@media(max-width:380px) {
+  .preview-weather:not([open]) { right:.4rem; }
+  .preview-weather:not([open]) summary { padding-inline:8px; font-size:13px; }
+}

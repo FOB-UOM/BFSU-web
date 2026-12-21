@@ -1,10 +1,11 @@
 import { haze } from './haze';
 export default function poson(c,p) {
     const mist=haze(c,p,false);
-    let lights;
+    let lights=[];
     return {
+        mist:true,
         resize(w,h,d) {
-            lights=Array.from({length:Math.ceil(30*d)},()=>[Math.random(),Math.random(),Math.random()*7]);
+            lights=Array.from({length:Math.ceil(30*d)},(_,i)=>lights[i] || [Math.random(),Math.random(),Math.random()*7]);
         },
         draw(t,dt,w,h) {
             mist(t,dt,w,h);

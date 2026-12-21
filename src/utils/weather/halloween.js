@@ -3,6 +3,7 @@ export default function halloween(c,p) {
     const fog=haze(c,p,true);
     let flight=0;
     return {
+        mist:true,
         resize(){},
         draw(t,dt,w,h) {
             fog(t,dt,w,h);

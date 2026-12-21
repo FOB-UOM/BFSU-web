@@ -6,12 +6,14 @@ export function startLayer(canvas, create) {
     const small = matchMedia('(pointer: coarse)').matches || navigator.deviceMemory <= 4;
     const pointer = { x:-1000, y:-1000, push:0 };
     const scene = create(ctx, pointer);
-    const interval = small ? 31 : 15;
+    let interval = small ? 31 : 15;
+    // Diffuse mist does not need the sampling density of the petal edges.
+    const budget = (small ? 440000 : 1100000) * (scene.mist ? .57 : 1);
     let w, h, frame, last, active, t = 0, samples = 0, cost = 0, quality = 1;
     function resize() {
         w = canvas.clientWidth;
         h = canvas.clientHeight;
-        const scale = Math.min(devicePixelRatio, 1.5, Math.sqrt((small ? 440000 : 1100000) / (w*h || 1))) * quality;
+        const scale = Math.min(devicePixelRatio, 1.5, Math.sqrt(budget / (w*h || 1))) * quality;
         canvas.width = Math.round(w*scale);
         canvas.height = Math.round(h*scale);
         ctx.setTransform(scale,0,0,scale,0,0);
@@ -35,8 +37,11 @@ export function startLayer(canvas, create) {
             scene.draw(t,dt,w,h);
             if (ms < 200 && quality > .66) {
                 cost += ms;
-                if (++samples === 48) {
-                    if (cost/samples > (small ? 45 : 25)) {
+                if (++samples === 24) {
+                    const mean = cost/samples;
+                    if (mean > (interval === 31 ? 39 : 23)) {
+                        // Avoid a repeating short/long cadence on an overloaded device.
+                        if (mean > 28) interval = 31;
                         quality *= .8;
                         resize();
                     }

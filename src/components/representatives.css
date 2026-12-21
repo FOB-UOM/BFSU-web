@@ -105,6 +105,7 @@
     .roster { grid-template-columns: repeat(4, minmax(0,1fr)); row-gap: 1.7rem; margin-block: 1.8rem; }
     .roster li:last-child:nth-child(odd) { grid-column: 2 / span 2; }
     .portrait-window { width: min(26vw, 106px); margin-bottom: .65rem; }
+    #committee .roster .member-name:lang(en) { font-size:clamp(.94rem,3.8vw,1rem); }
     .office { font-size: .9rem; }
     .committee-title h2.type-h2 { font-size: clamp(2.3rem, 10.7vw, 3rem); }
     .committee-sources { gap: .6rem 1rem; }

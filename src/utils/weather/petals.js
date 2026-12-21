@@ -6,13 +6,17 @@ export function petals(c, pointer, rose) {
     const silk = c.createLinearGradient(-8,-6,7,6);
     const colors = rose ? ['#fff0ed','#f495a6','#ba395e'] : ['#ffcb64','#fe5727','#bc2515'];
     colors.forEach((color,i)=>silk.addColorStop(i*.5,color));
-    let items;
+    let items=[], width, height;
     return {
         resize(w,h,density) {
-            items=Array.from({length:Math.ceil((rose ? 46 : 57)*density)},(_,i)=>({
-                x:Math.random()*w, y:Math.random()*h, a:Math.random()*6.28,
-                size:.24+Math.random()**2*.79, heart:rose && i%8===0, vx:0, vy:0
-            }));
+            const preserve = width===w && height===h;
+            width=w;
+            height=h;
+            items=Array.from({length:Math.ceil((rose ? 46 : 57)*density)},(_,i)=>
+                preserve && items[i] ? items[i] : {
+                    x:Math.random()*w, y:Math.random()*h, a:Math.random()*6.28,
+                    size:.24+Math.random()**2*.79, heart:rose && i%8===0, vx:0, vy:0
+                });
         },
         draw(t,dt,w,h) {
             for (const f of items) {
