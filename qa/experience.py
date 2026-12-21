@@ -18,6 +18,7 @@ with sync_playwright() as pw:
                 return original.apply(this,args);
             };
         """)
+        page.clock.set_fixed_time("2027-01-03T00:00:00Z")  # Exercise ordinary rain in any month.
         page.goto(BASE + "/")
         page.locator(".campus").wait_for()
         if not motion:

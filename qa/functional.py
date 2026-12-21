@@ -10,7 +10,10 @@ with sync_playwright() as p:
     b=p.chromium.launch(); ctx=b.new_context(viewport={'width':1366,'height':850},permissions=['clipboard-read','clipboard-write'])
     pg=ctx.new_page()
     def count(): 
-        pg.wait_for_timeout(500); t=pg.locator('[role=status]').first.inner_text(); return int(re.search(r'(\d+) open',t).group(1)), t
+        status = pg.locator('#open-vacancies [role=status]').filter(has_text=re.compile(r'\d+ open'))
+        status.wait_for()
+        t = status.inner_text()
+        return int(re.search(r'(\d+) open', t).group(1)), t
     # --- expiry at several Sri Lanka instants
     cases=[('2026-12-07T05:00:00Z',24),('2026-12-10T18:29:00Z',None),('2026-12-10T18:31:00Z',None),('2027-01-05T05:00:00Z',None)]
     prev=None

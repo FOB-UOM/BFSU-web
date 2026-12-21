@@ -1,3 +1,5 @@
+import { Snow } from './Snow';
+import { useSeason } from '../context/SeasonContext';
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
@@ -6,17 +8,19 @@ import { FacebookIcon, LinkedInIcon } from './ui/SocialIcons';
 import { siteConfig } from '../data/siteConfig';
 import { footerResources, footerQuickLinks } from '../data/linksData';
 
-import { useRainPaused } from '../utils/rainPreference';
+import { useEffectsPaused } from '../utils/effects';
 
 export const Footer = () => {
+    const winter = useSeason() === 'christmas';
     const home = useLocation().pathname === '/';
-    const paused = useRainPaused();
+    const paused = useEffectsPaused();
     return (
     <footer className={'colophon scope-dark' + (home ? ' home-end' : '')}>
         {home && (
             <div className="gateway" aria-hidden="true">
                 <img loading="lazy" decoding="async" src="/images/hero.webp" alt="" />
-                {!paused && !navigator.connection?.saveData && (
+                <Snow area="footer" />
+                {!winter && !paused && !navigator.connection?.saveData && (
                     <img className="wet-pane" loading="lazy" decoding="async" src="/images/campus/rain-still.webp" alt="" />
                 )}
                 <div className="frame">BFSU</div>

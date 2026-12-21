@@ -10,10 +10,10 @@
   content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
   background:rgb(var(--bg)/.91); opacity:var(--frost,0); backdrop-filter:blur(14px);
 }
-.rain-toggle { display:flex; align-items:center; justify-content:center; gap:3px; min-height:44px; min-width:44px; }
-.rain-toggle svg+svg { fill:currentColor; }
-.rain-toggle:is(:hover,:focus-visible) { color:rgb(var(--gold-text)); }
-@media(prefers-reduced-motion:reduce) { .rain-toggle { display:none; } }
+.effects-toggle { display:flex; align-items:center; justify-content:center; gap:3px; min-height:44px; min-width:44px; }
+.effects-toggle svg+svg { fill:currentColor; }
+.effects-toggle:is(:hover,:focus-visible) { color:rgb(var(--gold-text)); }
+@media(prefers-reduced-motion:reduce) { .effects-toggle { display:none; } }
 @media(max-width:1100px) {
   .masthead .mast-inner { width:95%; }
   .mast-inner .contact-link { padding:.68rem .8rem; gap:.55rem; }

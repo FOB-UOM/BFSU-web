@@ -1,3 +1,4 @@
+import { Snow } from './Snow';
 import { PhotoViewer } from './PhotoViewer';
 import React from 'react';
 import { ArchiveImage } from './ArchiveImage';
@@ -18,6 +19,7 @@ export const ArticleLayout = ({ backTo, backLabel, meta, title, cover, coverCred
 
     return (
         <article className="story">
+            <Snow />
             <Container className="article-body">
                 <Link
                     to={backTo}

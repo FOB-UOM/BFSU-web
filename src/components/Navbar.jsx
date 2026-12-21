@@ -1,16 +1,20 @@
+import { useSeason } from '../context/SeasonContext';
+import { glassEvents } from '../utils/glass';
 import React, { useLayoutEffect, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ArrowUpRight, ChevronDown, Check, Menu, X, CloudRain, Play, Pause } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Check, Menu, X, CloudRain, Snowflake, Play, Pause } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 import { navLinks, moreLinks, contactLink } from '../data/linksData';
 import { siteConfig } from '../data/siteConfig';
 
-import { useRainPaused, toggleRain } from '../utils/rainPreference';
+import { useEffectsPaused, toggleEffects } from '../utils/effects';
 
 export const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
-    const paused = useRainPaused();
-    const action = paused ? "Resume rain" : "Pause rain";
+    const paused = useEffectsPaused();
+    const winter = useSeason() === 'christmas';
+    const Icon = winter ? Snowflake : CloudRain;
+    const action = (paused ? 'Resume' : 'Pause') + (winter ? ' snow' : ' rain') + ' effects';
     const [moreOpen, setMoreOpen] = useState(false);
     const moreRef = useRef(null);
     const { pathname } = useLocation();
@@ -146,13 +150,13 @@ export const Navbar = () => {
                     </div>
 
                     <div className="flex items-center gap-2 sm:gap-3">
-                        <button className="rain-toggle" type="button" aria-label={action} title={action} onClick={toggleRain}>
-                            <CloudRain size={19} aria-hidden="true" />
+                        <button className="effects-toggle liquid" {...glassEvents} type="button" aria-label={action} title={action} onClick={toggleEffects}>
+                            <Icon size={19} aria-hidden="true" />
                             {paused ? <Play size={10} /> : <Pause size={10} />}
                         </button>
-                        <ThemeToggle />
+                        <ThemeToggle className="liquid" />
                         <div className="hidden lg:block">
-                            <Link className="contact-link" to={contactLink.to}>{contactLink.name}<ArrowUpRight size={16} /></Link>
+                            <Link className="contact-link liquid" {...glassEvents} to={contactLink.to}>{contactLink.name}<ArrowUpRight size={16} /></Link>
                         </div>
                         <button
                             ref={buttonRef}

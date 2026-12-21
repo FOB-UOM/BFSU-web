@@ -1,3 +1,4 @@
+// The legacy key preserves earlier choices across all seasons.
 import { useSyncExternalStore } from 'react';
 
 const key = 'bfsu-rain-paused';
@@ -15,10 +16,10 @@ function update(value) {
     listeners.forEach(fn => fn());
 }
 if (typeof window !== 'undefined') {
-    window.addEventListener('storage', e => { if (e.key === key) update(read()); });
+    window.addEventListener('storage', e => { if (e.key === key || e.key === null) update(read()); });
 }
-export function toggleRain() {
+export function toggleEffects() {
     update(!paused);
     try { localStorage.setItem(key, String(paused)); } catch { /* Session only */ }
 }
-export const useRainPaused = () => useSyncExternalStore(subscribe, () => paused, () => false);
+export const useEffectsPaused = () => useSyncExternalStore(subscribe, () => paused, () => false);

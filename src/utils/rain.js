@@ -130,6 +130,19 @@ export function createWindow(canvas, img, onLoss, day = false) {
     let sampleTime = 0, samples = 0, elapsed = 0;
     let drops = [], w, h, frame, last = 0, visible = false, paused = false;
     let x = 0, y = 0, tx = 0, ty = 0, previous = null;
+    // The lip diverts running beads toward the two shoulders of the link.
+    const lip = canvas.parentElement.querySelector('.discover');
+    let edge;
+    function locate() {
+        if (!lip || !w) return;
+        const box = lip.getBoundingClientRect(), pane = canvas.getBoundingClientRect();
+        edge = {
+            x: (box.left + box.width/2 - pane.left)*w/pane.width,
+            y: (box.top - pane.top)*h/pane.height,
+            half: box.width*w/(2*pane.width),
+            r: box.height*h/(2*pane.height)
+        };
+    }
     const random = Math.random;
     const bead = (x,y,r,v=0) => ({x,y,r,v,drift:random()*6,aspect:.96+random()*.35, pin:5.3+random()*1.5, next:0});
     function resize() {
@@ -153,6 +166,7 @@ export function createWindow(canvas, img, onLoss, day = false) {
                 bead(random()*w,random()*h,1.15+random()**4*3.94));
             for (let i=0;i<7;i++) drops.push(bead(random()*w,random()*h,5+random()*4,30+random()*75));
         }
+        locate();
         paint(0);
     }
 
@@ -184,6 +198,17 @@ export function createWindow(canvas, img, onLoss, day = false) {
             const advance = dt*d.v;
             d.y += advance;
             d.x += dt*(wind+Math.sin(d.drift+d.y*.053)*10+random()*6-3);
+            if (edge && d.y > edge.y-d.r && d.y < edge.y+edge.r) {
+                const distance = Math.abs(d.x-edge.x);
+                const curve = Math.max(0, distance-edge.half+edge.r);
+                if (curve < edge.r) {
+                    const top = edge.y + edge.r - Math.sqrt(edge.r**2-curve**2);
+                    if (d.y+d.r > top && d.y < top+advance+1) {
+                        d.x += Math.sign(d.x-edge.x || 1)*advance*.82;
+                        d.y = top-d.r*.5;
+                    }
+                }
+            }
             d.r -= dt*.25+advance*.007;
             for (const q of drops) {
                 if (q===d || q.r<1 || Math.abs(q.y-d.y)>22) continue;
@@ -277,6 +302,7 @@ export function createWindow(canvas, img, onLoss, day = false) {
     const bounds=new ResizeObserver(resize);
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting; schedule();});
     bounds.observe(canvas);
+    lip?.addEventListener('animationend', locate);
     observer.observe(canvas);
     document.addEventListener('visibilitychange',schedule);
     parent.addEventListener('pointermove',pointer,{ passive:true });
@@ -287,6 +313,7 @@ export function createWindow(canvas, img, onLoss, day = false) {
     return {
         pause(value) { paused=value; schedule(); },
         destroy() {
+            lip?.removeEventListener('animationend', locate);
             bounds.disconnect();
             observer.disconnect();
             cancelAnimationFrame(frame);

@@ -33,14 +33,14 @@ const makeMemoryStorage = (initial = {}) => {
 
 // ── 1. Theme persistence, migration, and flash-prevention script ─────────────
 
-test('theme defaults to light and only exposes light and dark', () => {
-    assert.equal(DEFAULT_THEME, 'light');
+test('theme defaults to dark and only exposes light and dark', () => {
+    assert.equal(DEFAULT_THEME, 'dark');
     assert.deepEqual(THEMES, ['light', 'dark']);
-    assert.equal(normalizeTheme(null), 'light');
+    assert.equal(normalizeTheme(null), 'dark');
     assert.equal(normalizeTheme('system'), 'light');
     assert.equal(normalizeTheme('light'), 'light');
     assert.equal(normalizeTheme('dark'), 'dark');
-    assert.equal(normalizeTheme('unexpected'), 'light');
+    assert.equal(normalizeTheme('unexpected'), 'dark');
 });
 
 test('readAndMigrateTheme migrates legacy system preference to light in storage', () => {
@@ -95,11 +95,11 @@ test('public/theme-init.js applies correct theme before first paint and migrates
         };
     };
 
-    // New visitor -> Light
+    // New visitor -> Dark
     assert.deepEqual(runInit(null), {
-        isDark: false,
-        dataTheme: 'light',
-        metaContent: '#FAF9F6',
+        isDark: true,
+        dataTheme: 'dark',
+        metaContent: '#0A0A0A',
         stored: null,
     });
 
@@ -110,6 +110,8 @@ test('public/theme-init.js applies correct theme before first paint and migrates
         metaContent: '#FAF9F6',
         stored: 'light',
     });
+
+    assert.equal(runInit('light').dataTheme, 'light');
 
     // Explicit 'dark' -> stays 'dark'
     assert.deepEqual(runInit('dark'), {

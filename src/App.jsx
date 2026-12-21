@@ -1,3 +1,4 @@
+import { SeasonProvider } from './context/SeasonContext';
 import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
@@ -27,6 +28,7 @@ const NotFoundPage = page(() => import('./pages/NotFoundPage'), 'NotFoundPage');
 function App() {
     return (
         <ThemeProvider>
+          <SeasonProvider>
             <WelcomeIntro />
             <Router>
                 <div className="flex min-h-screen flex-col font-sans text-bfsu-ink">
@@ -65,6 +67,7 @@ function App() {
                     <Footer />
                 </div>
             </Router>
+          </SeasonProvider>
         </ThemeProvider>
     );
 }

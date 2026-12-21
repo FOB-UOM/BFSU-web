@@ -1,3 +1,4 @@
+import { glassEvents } from '../utils/glass';
 import React from 'react';
 import { Sun, Moon } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
@@ -28,7 +29,7 @@ export const ThemeToggle = ({ className = '' }) => {
 
     return (
         <div
-            role="radiogroup"
+            role="radiogroup" {...glassEvents}
             aria-label="Colour theme"
             onKeyDown={onKeyDown}
             className={`theme-picker relative inline-flex items-center p-0.5 ${className}`}

@@ -1,0 +1,115 @@
+/* The snow sits between the photograph and the text. Only a narrow strip
+   at the top of an article gets atmosphere. */
+.snow {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:-1;
+}
+.snow-hero { mask-image:radial-gradient(ellipse 33% 22% at center, #0005, black); }
+.snow-footer { opacity:.91; mask-image:linear-gradient(transparent,#000 32%,#000 66%,transparent); }
+[data-season=christmas] :is(.page-title,.story) { position:relative; isolation:isolate; }
+.snow-header {
+  height:min(100%,360px); opacity:.68;
+  mask-image:linear-gradient(black 45%,transparent);
+  background:radial-gradient(ellipse at 82% 0%, #e1b87825,transparent 62%);
+}
+:root:not(.dark) .snow-header { filter:drop-shadow(0 1px 1px #57492d8c); }
+[data-season=christmas] .anniversary-stage {
+  background-image:radial-gradient(ellipse at 53% 34%,#eebc5c10,transparent 63%);
+}
+[data-season=christmas] .gateway::before {
+  content:""; position:absolute; inset:0; z-index:-2;
+  background:radial-gradient(ellipse 32% 55% at 29% 56%,#ffbe5e32,transparent),
+             radial-gradient(ellipse 27% 41% at 90% 47%,#f8c87e26,transparent);
+  mix-blend-mode:screen;
+}
+[data-season=christmas] .evening::before {
+  background:linear-gradient(#020912a8,transparent 26%,transparent 68%,#030b14bf),
+             radial-gradient(ellipse 53% 36% at center,#04111ed1,#03111e75 59%,transparent);
+}
+[data-season=christmas] .evening h1 { text-shadow:0 2px 16px #040b12db,0 1px 3px #060b0f87; }
+[data-season=christmas] .morning {
+  --sky:linear-gradient(#fffdf5ed,#fcf9efb8 63px,transparent 180px);
+}
+[data-season=christmas] .morning::before {
+  background:var(--sky),radial-gradient(ellipse 58% 40% at 50% 47%, #fffef2dd,#fffdf2a8 47%,transparent 89%),
+             linear-gradient(0deg,#141e17dc,transparent 17%);
+}
+@media(max-width:1023px) {
+  [data-season=christmas] .morning::before { background:var(--sky),radial-gradient(ellipse 92% 30% at center,#fffdf5e5,#fffdf5a6 49%,transparent),linear-gradient(0deg,#111915db,transparent 18%); }
+  [data-season=christmas] .evening::before { background:linear-gradient(#030c19bd,transparent 27%,transparent 72%,#040911c9),radial-gradient(ellipse 85% 36%,#021224cc,#07142788 53%,transparent); }
+}
+@media(orientation:portrait) and (max-width:600px) {
+  [data-season=christmas] .campus { object-position:17% 50%; }
+}
+@media(prefers-reduced-motion:reduce) { .snow {display:none} }
+
+/* Curved edge, stationary backdrop and a moving glint. Keep reflected light
+   off the foreground type. */
+.liquid {
+  --flash:#fffdec50;
+  --rim:#fff9df69;
+  --shade:#121d2470;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border-radius:100px;
+  transition:scale .28s var(--ease),background-color .24s,color .24s,box-shadow .28s;
+}
+[data-season=christmas] .liquid { --flash:#ffdc9073; --rim:#ffefd698; }
+.liquid::before,.liquid::after { content:''; position:absolute; pointer-events:none; border-radius:inherit; }
+.liquid::before {
+  inset:0; z-index:-1;
+  background:radial-gradient(100px 50px at var(--shine,25% -10%),var(--flash),transparent 78%),
+             linear-gradient(162deg,#fff3,transparent 33%,transparent 76%,#ffffff19);
+  box-shadow:inset 0 1px 1px var(--rim),inset 0 -1px 2px #ffffff43,inset 1px 0 4px #ffffff30;
+}
+.liquid::after {
+  width:108%; aspect-ratio:1; left:50%; top:50%; translate:-50% -50%;
+  opacity:0; border:2px solid var(--rim); box-shadow:0 0 9px #ffffff90,inset 0 0 10px #ffffff65;
+}
+.liquid:focus-visible,.theme-picker.liquid:focus-within { outline:3px solid currentColor; outline-offset:4px; }
+.masthead .liquid {
+  border:1px solid rgb(var(--ink)/.18);
+  background-color:rgb(var(--bg)/.26);
+  backdrop-filter:blur(8px) saturate(1.22);
+}
+.masthead .liquid:hover { color:rgb(var(--ink)); background-color:rgb(var(--bg)/.52); }
+.masthead .effects-toggle { width:46px; height:44px; }
+.masthead .theme-picker { margin-right:0; }
+.masthead .theme-picker>span { box-shadow:inset 0 1px 1px #fff4,0 1px 4px #1112; }
+:root:not(.dark) .liquid { --rim:#ffffffcf; --flash:#fff9; }
+:root:not(.dark) .over-window .theme-picker button { color:#152017; }
+.window .discover.liquid {
+  color:#fffbef; background:#13232c87;
+  border:1px solid #f8e7c576; border-radius:100px;
+  box-shadow:0 7px 21px #0003,inset 0 0 12px #b1cee827;
+  backdrop-filter:blur(6px) saturate(1.35);
+}
+@supports(backdrop-filter:url(#rim)) {
+  .window:has(#rim) .discover.liquid { backdrop-filter:url(#rim) blur(2px) saturate(1.35); }
+}
+.window.morning .discover.liquid { color:#14201c; background:#fffdf1ac; border-color:#50462c5e; }
+.window .discover.liquid:hover { box-shadow:0 8px 25px #0003,inset 0 0 16px #f7d79a47; }
+[data-season=christmas] .discover.liquid::before {
+  box-shadow:inset 0 2px 2px #fffdf0b8,inset 0 -1px 2px #fcd88891,inset 0 0 10px #fff3;
+}
+[data-season=rain] .discover.liquid::before { box-shadow:inset 0 1px 2px #fff9,inset 0 0 9px #d5edff57; }
+@media(prefers-reduced-motion:no-preference) {
+  [data-effects=on] .liquid:active { scale:.957 .924; transition-duration:.09s; }
+  [data-effects=on] .discover.liquid:hover { scale:1.025; }
+  [data-effects=on] .discover.liquid:active { scale:.97 .92; }
+}
+@media(max-width:360px) {
+  .mast-inner .signature img { width:31px; }
+  .mast-inner .liquid { margin:0; }
+}
+@media(forced-colors:active) {
+  .liquid { border:1px solid ButtonText; }
+  .liquid::before,.liquid::after,.snow { display:none; }
+}
+.preview-weather {
+  position:fixed; bottom:.8rem; right:.8rem; z-index:51; background:rgb(var(--bg)/.94);
+  border:1px solid var(--line); color:rgb(var(--ink)); border-radius:14px;
+  font-size:14px; box-shadow:0 4px 20px #0002;
+}
+.preview-weather :is(summary,button) { cursor:pointer; display:block; padding:11px 16px; text-transform:capitalize; }
+.preview-weather button[aria-pressed=true] { color:rgb(var(--gold-text)); text-decoration:underline; }

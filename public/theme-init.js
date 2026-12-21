@@ -3,7 +3,7 @@
    Storage key and default must match src/utils/theme.js and src/context/ThemeContext.jsx. */
 (function () {
   var STORAGE_KEY = 'bfsu-theme';
-  var theme = 'light';
+  var theme = 'dark';
   try {
     var saved = localStorage.getItem(STORAGE_KEY);
     if (saved === 'dark') {
