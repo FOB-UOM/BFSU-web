@@ -2,12 +2,27 @@ import { useEffect, useRef } from 'react';
 import { useSeason } from '../context/SeasonContext';
 import { useEffectsPaused } from '../utils/effects';
 
+// Keep module paths explicit so Vite can omit inactive effects.
+const layers = {
+    valentines: () => import('../utils/weather/petals').then(m => (c,p) => m.petals(c,p,true)),
+    'new-year': () => import('../utils/weather/petals').then(m => (c,p) => m.petals(c,p,false)),
+    halloween: () => import('../utils/weather/halloween').then(m => m.default),
+    poson: () => import('../utils/weather/poson').then(m => m.default),
+};
+
+async function load(season) {
+    if (season === 'christmas') return (await import('../utils/snow')).snowfall;
+    const [{ startLayer }, render] = await Promise.all([import('../utils/weather/weatherEngine'), layers[season]()]);
+    return node => startLayer(node, render);
+}
+
 export function Snow({ area = 'header' }) {
     const season = useSeason();
+    const enabled = season === 'christmas' || (area === 'hero' && Boolean(layers[season]));
     const paused = useEffectsPaused();
     const canvas = useRef(null);
     useEffect(() => {
-        if (season !== 'christmas' || paused || navigator.connection?.saveData) return;
+        if (!enabled || paused || navigator.connection?.saveData) return;
         const node = canvas.current;
         const reduced = matchMedia('(prefers-reduced-motion: reduce)');
         let visible = false, controller, revision = 0;
@@ -23,9 +38,9 @@ export function Snow({ area = 'header' }) {
             }
             try {
                 if (!controller) {
-                    const { snowfall } = await import('../utils/snow');
+                    const create = await load(season);
                     if (id !== revision) return;
-                    controller = snowfall(node, area);
+                    controller = create(node, area);
                 }
                 controller.start();
             } catch {
@@ -47,6 +62,6 @@ export function Snow({ area = 'header' }) {
             controller?.destroy();
         };
     }, [season, area, paused]);
-    return season === 'christmas' && !paused
-        ? <canvas ref={canvas} className={'snow snow-' + area} aria-hidden="true" /> : null;
+    return enabled && !paused
+        ? <canvas key={season} ref={canvas} className={'snow snow-' + area} aria-hidden="true" /> : null;
 }

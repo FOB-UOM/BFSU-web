@@ -11,7 +11,7 @@ import { footerResources, footerQuickLinks } from '../data/linksData';
 import { useEffectsPaused } from '../utils/effects';
 
 export const Footer = () => {
-    const winter = useSeason() === 'christmas';
+    const rain = useSeason() === 'rain';
     const home = useLocation().pathname === '/';
     const paused = useEffectsPaused();
     return (
@@ -20,7 +20,7 @@ export const Footer = () => {
             <div className="gateway" aria-hidden="true">
                 <img loading="lazy" decoding="async" src="/images/hero.webp" alt="" />
                 <Snow area="footer" />
-                {!winter && !paused && !navigator.connection?.saveData && (
+                {rain && !paused && !navigator.connection?.saveData && (
                     <img className="wet-pane" loading="lazy" decoding="async" src="/images/campus/rain-still.webp" alt="" />
                 )}
                 <div className="frame">BFSU</div>

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { available } from '../data/seasons';
+import { available, labels } from '../data/seasons';
 import { seasonAt } from '../utils/seasons';
 import { useEffectsPaused } from '../utils/effects';
 
@@ -43,7 +43,7 @@ export function SeasonProvider({ children }) {
                 {['auto', ...available].map(id => <button key={id} type="button"
                     aria-pressed={id === (override || 'auto')}
                     onClick={() => { setFailed(false); setOverride(id === 'auto' ? null : id); }}>
-                    {id === 'auto' ? 'Colombo date' : id}
+                    {id === 'auto' ? 'Colombo date' : labels[id]}
                 </button>)}
             </details>}
         </div>

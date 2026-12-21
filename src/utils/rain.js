@@ -127,7 +127,7 @@ export function createWindow(canvas, img, onLoss, day = false) {
     const wipe = brush('0,255,0',[[0,1],[.6,.85],[1,0]]);
     const fine = brush('0,0,255',[[0,.9],[.45,.58],[1,0]]);
     let budget = navigator.deviceMemory <= 4 ? 780000 : 1350000;
-    let sampleTime = 0, samples = 0, elapsed = 0;
+    let interval = 15, sampleTime = 0, samples = 0, elapsed = 0;
     let drops = [], w, h, frame, last = 0, visible = false, paused = false;
     let x = 0, y = 0, tx = 0, ty = 0, previous = null;
     // The lip diverts running beads toward the two shoulders of the link.
@@ -140,7 +140,7 @@ export function createWindow(canvas, img, onLoss, day = false) {
             x: (box.left + box.width/2 - pane.left)*w/pane.width,
             y: (box.top - pane.top)*h/pane.height,
             half: box.width*w/(2*pane.width),
-            r: box.height*h/(2*pane.height)
+            r: 11*w/pane.width
         };
     }
     const random = Math.random;
@@ -248,7 +248,7 @@ export function createWindow(canvas, img, onLoss, day = false) {
     }
 
     function tick(now) {
-        if (now-last>=32 && w) {
+        if (now-last>=interval && w) {
             const delta = last ? now-last : 0;
             // A mix of 33 and 50 ms frames can still feel sluggish. Average
             // over a half-second or longer and ignore one-off tab stalls.
@@ -257,7 +257,9 @@ export function createWindow(canvas, img, onLoss, day = false) {
                 samples++;
                 if (samples >= 18) {
                     const pixels = canvas.width*canvas.height;
-                    if (sampleTime/samples > 41 && pixels > 570000) {
+                    const mean = sampleTime/samples;
+                    if (mean > 24) interval = 31;
+                    if (mean > 40 && pixels > 570000) {
                         budget = Math.max(520000,Math.floor(pixels*.72));
                         resize();
                         last=now;
@@ -324,6 +326,10 @@ export function createWindow(canvas, img, onLoss, day = false) {
             parent.removeEventListener('pointerleave',leave);
             canvas.removeEventListener('webglcontextlost',onLoss);
             renderer.dispose();
+            // A theme change reuses this canvas. Release only detached contexts.
+            queueMicrotask(() => {
+                if (!canvas.isConnected) canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext();
+            });
         }
     };
 }

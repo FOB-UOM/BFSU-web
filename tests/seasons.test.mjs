@@ -16,7 +16,7 @@ for (const [id, month, start, end] of [
         assert.equal(at(first).remaining, 86400000);
         assert.equal(at(next-1).scheduled, id);
         assert.equal(at(next).scheduled, 'rain');
-        assert.equal(at(first).active, id === 'christmas' ? id : 'rain');
+        assert.equal(at(first).active, id);
         assert.equal(at(Date.UTC(2028,month-1,start)).scheduled,
             ['vesak','poson'].includes(id) ? 'rain' : id);
     });

@@ -39,7 +39,7 @@ export function snowfall(node, area) {
         if (!button) return;
         const box = button.getBoundingClientRect();
         const origin = node.getBoundingClientRect();
-        rim = { x: box.left-origin.left+18, y: box.top-origin.top, w: box.width-36 };
+        rim = { x: box.left-origin.left+10, y: box.top-origin.top, w: box.width-20 };
     }
     function spawn(f, initial) {
         const depth = Math.random();
@@ -58,6 +58,7 @@ export function snowfall(node, area) {
         f.phase = Math.random()*Math.PI*2;
     }
     function resize() {
+        const sameSize = width === node.clientWidth && height === node.clientHeight;
         width = node.clientWidth;
         height = node.clientHeight;
         if (!width || !height) return;
@@ -67,7 +68,8 @@ export function snowfall(node, area) {
         node.height = Math.round(height*ratio);
         const target = Math.min(low ? 156 : 465, width*height / (hero ? 2370 : 5950));
         const count = Math.ceil(target*quality);
-        flakes = Array.from({ length: count }, () => {
+        flakes = Array.from({ length: count }, (_,i) => {
+            if (sameSize && flakes[i]) return flakes[i];
             const f = {};
             spawn(f, true);
             return f;
@@ -123,7 +125,10 @@ export function snowfall(node, area) {
             const c = Math.cos(yaw)*ratio, s = Math.sin(yaw)*ratio;
             const tilt = .72 + .24*Math.sin(1.5*yaw);
             ctx.setTransform(c, s, -s*tilt, c*tilt, f.x*ratio, f.y*ratio);
-            ctx.globalAlpha = f.alpha*(.85+.15*sway);
+            // Thin out flakes over the type without compositing a full-screen mask.
+            const distance = ((f.x/width-.5)*3)**2 + ((f.y/height-.5)*4.5)**2;
+            const coverage = hero ? Math.min(1,.33+distance) : 1;
+            ctx.globalAlpha = coverage*f.alpha*(.85+.15*sway);
             ctx.drawImage(f.tile, -f.size/2, -f.size/2, f.size, f.size);
         }
         if (rim) {

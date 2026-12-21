@@ -53,7 +53,7 @@ with sync_playwright() as p:
         page.keyboard.press(key)
         viewer.locator('img').evaluate('img=>img.decode()')
         assert viewer.locator('img').get_attribute('src') == portraits.nth(i).locator('img').get_attribute('src')
-        for selector in ['[lang=si]', '.office']:
+        for selector in ['.member-name', '.office']:
             assert viewer.locator(selector).inner_text() == portraits.nth(i).locator(selector).inner_text()
     page.keyboard.press('Escape')
     assert portraits.first.evaluate('el=>document.activeElement===el')

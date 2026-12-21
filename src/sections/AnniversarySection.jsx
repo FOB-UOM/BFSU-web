@@ -24,7 +24,7 @@ export const useAnniversaryDays = () => {
 };
 
 export const AnniversarySection = () => {
-    const winter = useSeason() === 'christmas';
+    const rain = useSeason() === 'rain';
     const paused = useEffectsPaused();
     const { anniversary } = siteConfig;
     const days = useAnniversaryDays();
@@ -41,7 +41,7 @@ export const AnniversarySection = () => {
 
     return (
         <section id="anniversary" aria-labelledby="anniversary-heading" className="scope-dark relative overflow-hidden bg-bfsu-primary text-bfsu-ink">
-            {!winter && !paused && !navigator.connection?.saveData && <div className="edge-glass" aria-hidden="true" />}
+            {rain && !paused && !navigator.connection?.saveData && <div className="edge-glass" aria-hidden="true" />}
             <Container className="relative">
                 <div className="grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
                     <Reveal className="lg:col-span-6">

@@ -79,11 +79,11 @@ with sync_playwright() as pw:
     p.wait_for_function("paints['snow snow-hero']>3")
     p.touchscreen.tap(100,250)
     p.locator('.preview-weather summary').tap()
-    p.locator('.preview-weather button',has_text='rain').tap()
+    p.locator('.preview-weather button',has_text='Rain').tap()
     expect(p.locator('[data-season]')).to_have_attribute('data-season','rain')
     p.touchscreen.tap(80,180)
     expect(p.locator('.touch-glass')).to_have_class('touch-glass clear')
-    p.locator('.preview-weather button',has_text='christmas').tap()
+    p.locator('.preview-weather button',has_text='Christmas').tap()
     expect(p.locator('[data-season]')).to_have_attribute('data-season','christmas')
     p.locator('.preview-weather summary').tap()
     p.locator('.discover').tap()
@@ -107,6 +107,38 @@ with sync_playwright() as pw:
     expect(p.locator('[data-season]')).to_have_attribute('data-season','rain')
     p.locator('.glass.active').wait_for()
     p.close()
+    p = page(viewport={'width': 1366, 'height': 850})
+    p.goto(dev+'/?season=auto')
+    p.locator('.preview-weather summary').click()
+    for cycle in range(2):
+        for key, label in [('valentines','Valentine’s'), ('new-year','Avurudu'),
+                           ('vesak','Vesak'), ('poson','Poson'), ('halloween','Halloween'),
+                           ('christmas','Christmas'), ('rain','Rain')]:
+            p.locator('.preview-weather button',has_text=label).click()
+            expect(p.locator('[data-season]')).to_have_attribute('data-season', key)
+            src = p.locator('.campus').evaluate('async i=>{await i.decode();return i.currentSrc}')
+            assert (key if key!='rain' else 'faculty') in src
+            if key=='rain':
+                expect(p.locator('.glass.active')).to_have_count(1)
+            elif key=='vesak':
+                expect(p.locator('.lanterns.in-view .pendant')).to_have_count(5)
+                p.mouse.move(235,200)
+                p.wait_for_function("document.querySelector('.lanterns').style.getPropertyValue('--breeze')")
+            else:
+                p.evaluate("paints['snow snow-hero']=0")
+                p.wait_for_function("paints['snow snow-hero']>2")
+                p.mouse.move(300,600)
+            expect(p.locator('.window :is(canvas,.lanterns)')).to_have_count(1)
+    p.locator('.preview-weather button',has_text='Halloween').click()
+    p.locator('.preview-weather summary').click()
+    p.wait_for_function("paints['snow snow-hero']>3")
+    p.locator('.gateway').evaluate("el=>el.scrollIntoView({behavior:'instant'})")
+    p.wait_for_timeout(240)
+    before = p.evaluate("paints['snow snow-hero']")
+    p.wait_for_timeout(400)
+    assert before == p.evaluate("paints['snow snow-hero']")
+    p.close()
+    print('PASS all local previews, repeat switching, separate layers and offscreen suspension')
     assert not errors, errors
     print('PASS reduced motion and recovery from missing Christmas artwork')
     browser.close()

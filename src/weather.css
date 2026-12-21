@@ -3,7 +3,6 @@
 .snow {
   position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:-1;
 }
-.snow-hero { mask-image:radial-gradient(ellipse 33% 22% at center, #0005, black); }
 .snow-footer { opacity:.91; mask-image:linear-gradient(transparent,#000 32%,#000 66%,transparent); }
 [data-season=christmas] :is(.page-title,.story) { position:relative; isolation:isolate; }
 .snow-header {
@@ -27,7 +26,7 @@
 }
 [data-season=christmas] .evening h1 { text-shadow:0 2px 16px #040b12db,0 1px 3px #060b0f87; }
 [data-season=christmas] .morning {
-  --sky:linear-gradient(#fffdf5ed,#fcf9efb8 63px,transparent 180px);
+  --sky:linear-gradient(#fffdf5b8,#fcf9ef85 59px,transparent 162px);
 }
 [data-season=christmas] .morning::before {
   background:var(--sky),radial-gradient(ellipse 58% 40% at 50% 47%, #fffef2dd,#fffdf2a8 47%,transparent 89%),
@@ -42,61 +41,120 @@
 }
 @media(prefers-reduced-motion:reduce) { .snow {display:none} }
 
-/* Curved edge, stationary backdrop and a moving glint. Keep reflected light
-   off the foreground type. */
-.liquid {
-  --flash:#fffdec50;
-  --rim:#fff9df69;
-  --shade:#121d2470;
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  border-radius:100px;
-  transition:scale .28s var(--ease),background-color .24s,color .24s,box-shadow .28s;
+@font-face {
+  font-family:"Bodoni Moda";
+  src:url("/fonts/bodoni-moda.woff2") format("woff2");
+  font-style:normal; font-weight:400; font-display:swap;
 }
-[data-season=christmas] .liquid { --flash:#ffdc9073; --rim:#ffefd698; }
-.liquid::before,.liquid::after { content:''; position:absolute; pointer-events:none; border-radius:inherit; }
+main .window .window-copy h1 {
+  font:400 min(7.25vw,9rem)/1.12 "Bodoni Moda",var(--display);
+  letter-spacing:-.044em;
+  margin:.2em 0 .15em;
+}
+.window-copy h1 em {
+  font-family:var(--display);
+  font-size:1.08em;
+  letter-spacing:-.037em;
+  line-height:1;
+  margin-top:.11em;
+}
+@media(max-width:1023px) {
+  main .window .window-copy h1 { font-size:10vw; }
+}
+@media(max-width:759px) {
+  main .window .window-copy h1 { font-size:11.4vw; margin:.48em 0 .36em; }
+}
+@media(orientation:portrait) and (max-width:600px) {
+  :is([data-season=halloween],[data-season=valentines],[data-season=poson]) .campus { object-position:12% 50%; }
+  [data-season=new-year] .campus { object-position:87% 50%; }
+}
+
+/* Keep the canopy visible through the masthead. Shade only the area of
+   the links, feathering away well before the centre of the photograph. */
+.masthead.over-window::after {
+  content:""; position:absolute; inset:0 0 -68px; z-index:-1; pointer-events:none;
+  opacity:calc(1 - var(--frost,0));
+  background:linear-gradient(#050b1096,#050b108c 38%,transparent);
+}
+:root:not(.dark) .masthead.over-window::after {
+  background:linear-gradient(#fff9e936,#fffbee6b 34%,transparent 96%);
+}
+:root:not(.dark) .masthead.over-window { color:#111c15; text-shadow:0 1px 4px #fffff5ba; }
+:root:not(.dark) .over-window .signature img { filter:drop-shadow(0 1px 3px #fffbeb); }
+.evening::before {
+  background:linear-gradient(#04090d65,transparent 27%,transparent 66%,#04090dcc),
+             radial-gradient(ellipse 53% 38% at center,#050d14ba,#040d1470 55%,transparent);
+}
+@media(max-width:1023px) {
+  .evening::before {
+    background:linear-gradient(#04090d65,transparent 29%,transparent 66%,#04090dcc),
+               radial-gradient(ellipse 87% 34% at center,#050d14b8,#040d1478 55%,transparent);
+  }
+}
+
+/* A shallow pool with a tight meniscus. Displace the backdrop only.
+   The centre stays still, even while the perimeter follows the pointer. */
+.liquid {
+  --flash:#fff8de48;
+  --rim:#f9f3d985;
+  --pool:#101b247a;
+  position:relative; isolation:isolate;
+  border-radius:10px;
+  transition:background-color .24s,color .24s,box-shadow .28s;
+}
+.liquid::before,.liquid::after { content:''; position:absolute; pointer-events:none; }
 .liquid::before {
-  inset:0; z-index:-1;
-  background:radial-gradient(100px 50px at var(--shine,25% -10%),var(--flash),transparent 78%),
-             linear-gradient(162deg,#fff3,transparent 33%,transparent 76%,#ffffff19);
-  box-shadow:inset 0 1px 1px var(--rim),inset 0 -1px 2px #ffffff43,inset 1px 0 4px #ffffff30;
+  inset:0; z-index:-1; border-radius:inherit;
+  background:radial-gradient(90px 32px at var(--shine,22% 0%),var(--flash),transparent),
+             linear-gradient(156deg,#fff2,transparent 25% 79%,#fff1),var(--pool);
+  box-shadow:inset 0 1px 1px var(--rim),inset -1px -1px 1px #fff5,
+             inset 1px 0 3px #ffffff40,inset 0 -3px 4px #040b1429,0 2px 7px #10180e15;
+  backdrop-filter:blur(3px) saturate(1.15);
+  transition:transform .54s cubic-bezier(.2,1.65,.34,1),box-shadow .26s;
 }
 .liquid::after {
-  width:108%; aspect-ratio:1; left:50%; top:50%; translate:-50% -50%;
-  opacity:0; border:2px solid var(--rim); box-shadow:0 0 9px #ffffff90,inset 0 0 10px #ffffff65;
+  inset:0; opacity:0; border-radius:inherit;
+  background:radial-gradient(circle at var(--origin,center),transparent calc(var(--wave) - 9px),#fffbdd78 var(--wave),transparent calc(var(--wave) + 5px));
 }
+@property --wave { syntax:"<length>"; inherits:false; initial-value:0px; }
 .liquid:focus-visible,.theme-picker.liquid:focus-within { outline:3px solid currentColor; outline-offset:4px; }
 .masthead .liquid {
-  border:1px solid rgb(var(--ink)/.18);
-  background-color:rgb(var(--bg)/.26);
-  backdrop-filter:blur(8px) saturate(1.22);
+  border:0; border-radius:10px; background:transparent; --pool:rgb(var(--bg)/.23);
 }
-.masthead .liquid:hover { color:rgb(var(--ink)); background-color:rgb(var(--bg)/.52); }
+.masthead .liquid:hover { color:rgb(var(--ink)); --pool:rgb(var(--bg)/.48); }
 .masthead .effects-toggle { width:46px; height:44px; }
 .masthead .theme-picker { margin-right:0; }
-.masthead .theme-picker>span { box-shadow:inset 0 1px 1px #fff4,0 1px 4px #1112; }
-:root:not(.dark) .liquid { --rim:#ffffffcf; --flash:#fff9; }
+.masthead .theme-picker>span { border-radius:8px; box-shadow:inset 0 1px 1px #fff4,0 1px 4px #1112; }
+:root:not(.dark) .liquid { --rim:#fffffff2; --flash:#fff9; }
 :root:not(.dark) .over-window .theme-picker button { color:#152017; }
 .window .discover.liquid {
-  color:#fffbef; background:#13232c87;
-  border:1px solid #f8e7c576; border-radius:100px;
-  box-shadow:0 7px 21px #0003,inset 0 0 12px #b1cee827;
-  backdrop-filter:blur(6px) saturate(1.35);
+  color:#fffbef; background:transparent; border:0; border-radius:11px;
+  text-shadow:0 1px 4px #1018209c;
+}
+.window .discover.liquid::before {
+  backdrop-filter:blur(2px) saturate(1.22);
+  box-shadow:inset 0 1px 1px var(--rim),inset 0 -1px 2px #fff7,
+             inset 1px 0 4px #fffaea59,inset 0 -4px 5px #030b1729,0 3px 9px #10180e26;
+}
+@media(max-width:760px) {
+  .evening .discover.liquid { --pool:#0b16259e; }
 }
 @supports(backdrop-filter:url(#rim)) {
-  .window:has(#rim) .discover.liquid { backdrop-filter:url(#rim) blur(2px) saturate(1.35); }
+  .window:has(#rim) .discover.liquid::before { backdrop-filter:url(#rim) blur(.85px) saturate(1.22); }
 }
-.window.morning .discover.liquid { color:#14201c; background:#fffdf1ac; border-color:#50462c5e; }
-.window .discover.liquid:hover { box-shadow:0 8px 25px #0003,inset 0 0 16px #f7d79a47; }
+.window.morning .discover.liquid { color:#101b16; --pool:#fffceb73; text-shadow:0 1px 4px #fff8; }
+[data-season=christmas] .liquid { --flash:#ffdf9b78; --rim:#fffde9cf; }
 [data-season=christmas] .discover.liquid::before {
-  box-shadow:inset 0 2px 2px #fffdf0b8,inset 0 -1px 2px #fcd88891,inset 0 0 10px #fff3;
+  box-shadow:inset 0 2px 2px #fffde1ae,inset 0 -1px 2px #fcd88891,inset 0 0 9px #fff3,0 2px 7px #1112;
 }
-[data-season=rain] .discover.liquid::before { box-shadow:inset 0 1px 2px #fff9,inset 0 0 9px #d5edff57; }
 @media(prefers-reduced-motion:no-preference) {
-  [data-effects=on] .liquid:active { scale:.957 .924; transition-duration:.09s; }
-  [data-effects=on] .discover.liquid:hover { scale:1.025; }
-  [data-effects=on] .discover.liquid:active { scale:.97 .92; }
+  [data-effects=on] .liquid:hover::before {
+    transform:translate(var(--pull-x,0),var(--pull-y,0)) scale(1.012,1.025);
+    transition:transform .15s ease-out;
+  }
+  [data-effects=on] .liquid:active::before {
+    transform:scale(.977,.94); transition-duration:.09s;
+  }
 }
 @media(max-width:360px) {
   .mast-inner .signature img { width:31px; }
@@ -106,10 +164,40 @@
   .liquid { border:1px solid ButtonText; }
   .liquid::before,.liquid::after,.snow { display:none; }
 }
+
+.lanterns { position:absolute; inset:0; z-index:-1; pointer-events:none; }
+.pendant { position:absolute; width:5.5vw; transform-origin:50% -12%; }
+.pendant::before {
+  content:""; position:absolute; left:50%; bottom:98%; width:1px; height:14vh;
+  background:linear-gradient(transparent,#766246);
+}
+.pendant::after {
+  content:""; position:absolute; z-index:-1; inset:-30% -84% 15%;
+  background:radial-gradient(#ffbb5b75,transparent 69%);
+}
+.pendant svg { width:100%; overflow:visible; transform-origin:50% -3%; }
+.pendant:nth-of-type(1) { top:23%; left:10%; width:6.5vw; }
+.pendant:nth-of-type(2) { top:31%; left:20%; width:3.4vw; --delay:-1.9s; }
+.pendant:nth-of-type(3) { top:21%; right:9%; --delay:-3s; }
+.pendant:nth-of-type(4) { top:28%; right:17%; width:3vw; --delay:-1s; }
+.pendant:nth-of-type(5) { top:32%; right:22%; width:1.9vw; --delay:-2.4s; }
+.morning .pendant { filter:saturate(.65); }
+@media(max-width:1023px) {
+  .pendant:nth-of-type(1) { left:6%; width:min(11vw,86px); top:20%; }
+  .pendant:nth-of-type(3) { right:6%; width:min(9vw,72px); top:22%; }
+  .pendant:nth-of-type(2),.pendant:nth-of-type(n+4) { display:none; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  [data-effects=on] .in-view .pendant { rotate:var(--breeze,0deg); transition:rotate 1.3s ease-out; }
+  [data-effects=on] .in-view .pendant svg { animation:sway 4.9s ease-in-out var(--delay,0s) infinite alternate; }
+  [data-effects=on] .in-view .fringe { transform-origin:50% 42%; animation:sway 2.2s ease-in-out var(--delay,0s) infinite alternate-reverse; }
+}
+@keyframes sway { from { transform:rotate(-3deg); } to { transform:rotate(4deg); } }
+
 .preview-weather {
-  position:fixed; bottom:.8rem; right:.8rem; z-index:51; background:rgb(var(--bg)/.94);
+  max-height:88svh; overflow:auto; position:fixed; bottom:.8rem; right:.8rem; z-index:51; background:rgb(var(--bg)/.94);
   border:1px solid var(--line); color:rgb(var(--ink)); border-radius:14px;
   font-size:14px; box-shadow:0 4px 20px #0002;
 }
-.preview-weather :is(summary,button) { cursor:pointer; display:block; padding:11px 16px; text-transform:capitalize; }
+.preview-weather :is(summary,button) { cursor:pointer; display:block; padding:11px 16px; width:100%; text-align:left; }
 .preview-weather button[aria-pressed=true] { color:rgb(var(--gold-text)); text-decoration:underline; }

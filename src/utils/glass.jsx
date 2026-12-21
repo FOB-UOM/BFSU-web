@@ -12,10 +12,10 @@ function lensMap() {
     const field = ctx.createImageData(w, h);
     for (let y=0; y<h; y++) {
         for (let x=0; x<w; x++) {
-            const dx = x - Math.max(28, Math.min(w-28, x));
-            const dy = y - 28;
+            const dx = x - Math.max(10, Math.min(w-10, x));
+            const dy = y - Math.max(10, Math.min(h-10, y));
             const length = Math.hypot(dx,dy);
-            const d = Math.max(0, Math.min(1, (28-length)/11));
+            const d = Math.max(0, Math.min(1, (10-length)/9));
             const bend = 122 * Math.sin(Math.PI*Math.sqrt(d)) / Math.max(length,1);
             const i = (y*w+x)*4;
             field.data[i] = 128 - bend*dx;
@@ -38,7 +38,7 @@ export function Lens() {
         <defs>
             <filter id="rim" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
                 <feImage href={url} preserveAspectRatio="none" width="100%" height="100%" result="bend" />
-                <feDisplacementMap in="SourceGraphic" in2="bend" scale="19" xChannelSelector="R" yChannelSelector="G" />
+                <feDisplacementMap in="SourceGraphic" in2="bend" scale="32" xChannelSelector="R" yChannelSelector="G" />
             </filter>
         </defs>
     </svg>;
@@ -48,13 +48,19 @@ function reflect(event) {
     const el = event.currentTarget;
     if (el.closest('[data-effects="paused"]') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const box = el.getBoundingClientRect();
-    el.style.setProperty('--shine', (event.clientX-box.left)+'px '+(event.clientY-box.top)+'px');
+    const x = event.clientX-box.left, y = event.clientY-box.top;
+    el.style.setProperty('--shine', x+'px '+y+'px');
+    el.style.setProperty('--pull-x', (x/box.width-.5)*4+'px');
+    el.style.setProperty('--pull-y', (y/box.height-.5)*3+'px');
     if (event.type === 'pointerdown') {
-        el.animate?.([{transform: 'scale(.2)', opacity:.75}, {transform:'scale(2.7)',opacity:0}],
-            {pseudoElement:'::after', duration:550, easing:'ease-out'});
+        el.style.setProperty('--origin', x+'px '+y+'px');
+        el.animate?.([{'--wave':'0px', opacity:.8}, {'--wave':box.width+'px', opacity:0}],
+            {pseudoElement:'::after', duration:570, easing:'ease-out'});
     }
 }
+function release({ currentTarget }) {
+    for (const prop of ['--shine','--pull-x','--pull-y']) currentTarget.style.removeProperty(prop);
+}
 export const glassEvents = {
-    onPointerMove: reflect, onPointerDown: reflect,
-    onPointerLeave: e => e.currentTarget.style.removeProperty('--shine'),
+    onPointerMove:reflect, onPointerDown:reflect, onPointerLeave:release, onPointerCancel:release,
 };

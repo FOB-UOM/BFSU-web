@@ -10,4 +10,8 @@ export const calendar = [
 ];
 
 // Only enable a season once its scene, effects and controls are ready.
-export const available = ['rain', 'christmas'];
+export const labels = {
+    rain: 'Rain', christmas: 'Christmas', valentines: 'Valentine’s',
+    'new-year': 'Avurudu', vesak: 'Vesak', poson: 'Poson', halloween: 'Halloween'
+};
+export const available = Object.keys(labels);

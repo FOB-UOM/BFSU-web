@@ -85,7 +85,7 @@ with sync_playwright() as p:
     pg.keyboard.press('Escape')
     pg.locator('details summary',has_text='Archive').click(); pg.wait_for_timeout(400)
     img=pg.locator('details img[src*="committee/poster"]'); img.scroll_into_view_if_needed(); pg.wait_for_timeout(400)
-    ok(img.evaluate('i=>i.naturalWidth')>0,'archived committee poster renders inside archive'); ok(pg.locator('#committee .roster [lang=si]').count()==11,'eleven named committee members')
+    ok(img.evaluate('i=>i.naturalWidth')>0,'archived committee poster renders inside archive'); ok(pg.locator('#committee .roster .member-name').count()==11,'eleven named committee members')
     ok(pg.locator('main img[src*="fob-students"]').count()==0,'incorrect introductory photo absent')
     pg.locator('details .zoom').click()
     ok(pg.get_by_role('dialog').is_visible(),'archived poster enlarges')
