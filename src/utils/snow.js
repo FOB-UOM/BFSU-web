@@ -32,14 +32,16 @@ export function snowfall(node, area) {
     let width, height, ratio, last, frame, running = false, time = 0;
     let flakes = [], quality = 1, samples = 0, total = 0;
     let cursorX = -300, cursorY = -300, gust = 0;
-    let rim = null;
+    let rim = null, captionY = 0;
     const drift = new Float32Array(32);
 
     function measure() {
         if (!button) return;
         const box = button.getBoundingClientRect();
         const origin = node.getBoundingClientRect();
-        rim = { x: box.left-origin.left+10, y: box.top-origin.top, w: box.width-20 };
+        const caption = host.querySelector('.window-copy p').getBoundingClientRect();
+        captionY = caption.top-origin.top+caption.height/2;
+        rim = { x: box.left-origin.left+10, y: box.top-origin.top, w: box.width-20, h:box.height };
     }
     function spawn(f, initial) {
         const depth = Math.random();
@@ -127,7 +129,14 @@ export function snowfall(node, area) {
             ctx.setTransform(c, s, -s*tilt, c*tilt, f.x*ratio, f.y*ratio);
             // Thin out flakes over the type without compositing a full-screen mask.
             const distance = ((f.x/width-.5)*3)**2 + ((f.y/height-.5)*4.5)**2;
-            const coverage = hero ? Math.min(1,.33+distance) : 1;
+            let coverage = hero ? Math.min(1,.3+distance) : 1;
+            if (rim) {
+                // Fade bright crystals before crossing small letters, then let
+                // them brighten again. Keep the ridge of snow on the rim.
+                const dx = Math.max(0, Math.abs(f.x-width/2)-Math.max(118,rim.w*.56));
+                const dy = Math.min(Math.abs(f.y-captionY), Math.abs(f.y-rim.y-rim.h/2));
+                coverage *= Math.min(1, .14+(dx*dx+dy*dy)/2400);
+            }
             ctx.globalAlpha = coverage*f.alpha*(.85+.15*sway);
             ctx.drawImage(f.tile, -f.size/2, -f.size/2, f.size, f.size);
         }

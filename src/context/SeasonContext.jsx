@@ -1,15 +1,23 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { available, labels } from '../data/seasons';
+import { available } from '../data/seasons';
 import { seasonAt } from '../utils/seasons';
 import { useEffectsPaused } from '../utils/effects';
 
 const Season = createContext('rain');
 export const useSeason = () => useContext(Season);
-const requested = import.meta.env.DEV ? new URLSearchParams(location.search).get('season') : null;
+const Choice = createContext(null);
+export const useSeasonChoice = () => useContext(Choice);
+const sessionKey = 'bfsu-season';
+function sessionChoice() {
+    try {
+        const id = sessionStorage.getItem(sessionKey);
+        return available.includes(id) ? id : null;
+    } catch { return null; }
+}
 
 export function SeasonProvider({ children }) {
     const [current, setCurrent] = useState(() => seasonAt().active);
-    const [override, setOverride] = useState(available.includes(requested) ? requested : null);
+    const [override, setOverride] = useState(sessionChoice);
     const [failed, setFailed] = useState(false);
     const paused = useEffectsPaused();
     const scene = failed ? 'rain' : override || current;
@@ -35,17 +43,20 @@ export function SeasonProvider({ children }) {
     }, []);
     useEffect(() => { setFailed(false); }, [override, current]);
 
+    function choose(id) {
+        setFailed(false);
+        setOverride(id);
+        try {
+            if (id) sessionStorage.setItem(sessionKey,id);
+            else sessionStorage.removeItem(sessionKey);
+        } catch { /* Navigation still preserves this choice in memory. */ }
+    }
+
     return <Season.Provider value={scene}>
-        <div data-season={scene} data-effects={paused ? 'paused' : 'on'}>
-            {children}
-            {import.meta.env.DEV && requested && <details className="preview-weather">
-                <summary>Preview</summary>
-                {['auto', ...available].map(id => <button key={id} type="button"
-                    aria-pressed={id === (override || 'auto')}
-                    onClick={() => { setFailed(false); setOverride(id === 'auto' ? null : id); }}>
-                    {id === 'auto' ? 'Colombo date' : labels[id]}
-                </button>)}
-            </details>}
-        </div>
+        <Choice.Provider value={{current, override, choose}}>
+            <div data-season={scene} data-effects={paused ? 'paused' : 'on'}>
+                {children}
+            </div>
+        </Choice.Provider>
     </Season.Provider>;
 }

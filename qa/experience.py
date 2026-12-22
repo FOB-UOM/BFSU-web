@@ -46,8 +46,8 @@ with sync_playwright() as pw:
             page.wait_for_timeout(340)
             assert page.evaluate("renders") == frozen
             page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
-            for target, image_url in [("Dark theme","/images/campus/faculty-dark.avif"),("Light theme","/images/campus/faculty-light.avif")]:
-                page.get_by_role("radio", name=target).click()
+            for target, image_url in [("Switch to light mode","/images/campus/faculty-light.avif"),("Switch to dark mode","/images/campus/faculty-dark.avif")]:
+                page.get_by_role("button", name=target).click()
                 page.wait_for_function("url => document.querySelector('.campus').currentSrc.endsWith(url)", arg=image_url)
                 page.locator(".glass.active").wait_for()
                 page.wait_for_function("count=>renders>count", arg=page.evaluate("renders"))

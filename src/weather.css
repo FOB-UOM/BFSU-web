@@ -41,29 +41,6 @@
 }
 @media(prefers-reduced-motion:reduce) { .snow {display:none} }
 
-@font-face {
-  font-family:"Bodoni Moda";
-  src:url("/fonts/bodoni-moda.woff2") format("woff2");
-  font-style:normal; font-weight:400; font-display:swap;
-}
-main .window .window-copy h1 {
-  font:400 min(7.25vw,9rem)/1.12 "Bodoni Moda",var(--display);
-  letter-spacing:-.044em;
-  margin:.2em 0 .15em;
-}
-.window-copy h1 em {
-  font-family:var(--display);
-  font-size:1.08em;
-  letter-spacing:-.037em;
-  line-height:1;
-  margin-top:.11em;
-}
-@media(max-width:1023px) {
-  main .window .window-copy h1 { font-size:10vw; }
-}
-@media(max-width:759px) {
-  main .window .window-copy h1 { font-size:11.4vw; margin:.48em 0 .36em; }
-}
 @media(orientation:portrait) and (max-width:600px) {
   :is([data-season=halloween],[data-season=valentines],[data-season=poson]) .campus { object-position:12% 50%; }
   [data-season=new-year] .campus { object-position:87% 50%; }
@@ -117,16 +94,8 @@ main .window .window-copy h1 {
   background:radial-gradient(circle at var(--origin,center),transparent calc(var(--wave) - 9px),#fffbdd78 var(--wave),transparent calc(var(--wave) + 5px));
 }
 @property --wave { syntax:"<length>"; inherits:false; initial-value:0px; }
-.liquid:focus-visible,.theme-picker.liquid:focus-within { outline:3px solid currentColor; outline-offset:4px; }
-.masthead .liquid {
-  border:0; border-radius:10px; background:transparent; --pool:rgb(var(--bg)/.23);
-}
-.masthead .liquid:hover { color:rgb(var(--ink)); --pool:rgb(var(--bg)/.48); }
-.masthead .effects-toggle { width:46px; height:44px; }
-.masthead .theme-picker { margin-right:0; }
-.masthead .theme-picker>span { border-radius:8px; box-shadow:inset 0 1px 1px #fff4,0 1px 4px #1112; }
+.liquid:focus-visible { outline:3px solid currentColor; outline-offset:4px; }
 :root:not(.dark) .liquid { --rim:#fffffff2; --flash:#fff9; }
-:root:not(.dark) .over-window .theme-picker button { color:#152017; }
 .window .discover.liquid {
   color:#fffbef; background:transparent; border:0; border-radius:11px;
   text-shadow:0 1px 4px #1018209c;
@@ -197,15 +166,3 @@ main .window .window-copy h1 {
   [data-effects=on] .in-view .fringe { transform-origin:50% 42%; animation:sway 2.2s ease-in-out var(--delay,0s) infinite alternate-reverse; }
 }
 @keyframes sway { from { transform:rotate(-3deg); } to { transform:rotate(4deg); } }
-
-.preview-weather {
-  max-height:88svh; overflow:auto; overscroll-behavior:contain; position:fixed; bottom:.8rem; right:.8rem; z-index:51; background:rgb(var(--bg)/.94);
-  border:1px solid var(--line); color:rgb(var(--ink)); border-radius:14px;
-  font-size:14px; box-shadow:0 4px 20px #0002;
-}
-.preview-weather :is(summary,button) { cursor:pointer; display:block; padding:11px 16px; width:100%; text-align:left; }
-.preview-weather button[aria-pressed=true] { color:rgb(var(--gold-text)); text-decoration:underline; }
-@media(max-width:380px) {
-  .preview-weather:not([open]) { right:.4rem; }
-  .preview-weather:not([open]) summary { padding-inline:8px; font-size:13px; }
-}

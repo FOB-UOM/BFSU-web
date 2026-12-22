@@ -20,14 +20,14 @@ void main() {
     vec3 film = texture(field,uv).rgb;
     vec2 p = (uv-.5)*crop+.5;
     // The paving and nearest piers move more than the distant doors.
-    float distanceToDoor = length((p-vec2(.49,.58))*vec2(1.65,1.));
-    float nearPlane = smoothstep(.07,.62,distanceToDoor);
+    vec2 fromDoor = (p-vec2(.49,.58))*vec2(1.65,1.);
+    float nearPlane = smoothstep(.003,.34,dot(fromDoor,fromDoor));
     p += offset * (.45+.55*nearPlane);
     // The blue channel is fixed micro-condensation. Cleared paths expose
     // the sharp mip level and keep small beads away until the glass fogs up.
     float mist = 1.-film.g;
     float grain = film.b * mist;
-    float focus = mist * (1.43 - .7*nearPlane + .18*sin(p.x*11.+p.y*7.) + .55*grain);
+    float focus = mist * (1.38 - .68*nearPlane + .15*fromDoor.y + .55*grain);
     vec3 c = textureLod(campus,p,focus).rgb;
     vec3 sky = mix(vec3(.7,.81,1.),vec3(1.,.99,.93),daylight);
     c = mix(c,sky,mist*(mix(.015,.037,daylight)+.18*grain));
@@ -38,7 +38,10 @@ void main() {
         vec3 ray = refract(vec3(0.,0.,-1.),n,1./1.333);
         vec2 bent = ray.xy * vec2(.29,.5) * (.43+.58*film.r+.15*nearPlane);
         vec3 lens = textureLod(campus,clamp(p+bent,0.,1.),.28).rgb;
-        float glint = pow(max(0.,dot(n,normalize(vec3(-.3,.68,.68)))),mix(30.,14.,daylight));
+        // Two integer specular lobes for the cool evening and diffuse morning.
+        float g = max(0.,dot(n,vec3(-.298,.675,.675)));
+        g *= g; g *= g; g *= g; g *= g;
+        float glint = mix(g*g,g,daylight);
         float edge = smoothstep(.05,.55,film.r);
         vec3 water = lens * (.55+.53*edge);
         // Warm reflections from the windows are most visible at dusk.
@@ -127,7 +130,7 @@ export function createWindow(canvas, img, onLoss, day = false) {
     const wipe = brush('0,255,0',[[0,1],[.6,.85],[1,0]]);
     const fine = brush('0,0,255',[[0,.9],[.45,.58],[1,0]]);
     let budget = navigator.deviceMemory <= 4 ? 780000 : 1350000;
-    let interval = 15, sampleTime = 0, samples = 0, elapsed = 0;
+    let interval = 15, sampleTime = 0, samples = 0, elapsed = 0, lateFrames = 0;
     let drops = [], w, h, frame, last = 0, visible = false, paused = false;
     let x = 0, y = 0, tx = 0, ty = 0, previous = null;
     // The lip diverts running beads toward the two shoulders of the link.
@@ -149,11 +152,15 @@ export function createWindow(canvas, img, onLoss, day = false) {
         const width = canvas.clientWidth, height = canvas.clientHeight;
         if (!width || !height) return;
         const scale = Math.min(devicePixelRatio,1.35,Math.sqrt(budget/(width*height)));
+        if (w && canvas.width === Math.round(width*scale) && canvas.height === Math.round(height*scale)) {
+            locate();
+            return;
+        }
         canvas.width = Math.round(width*scale);
         canvas.height = Math.round(height*scale);
         const oldW = w, oldH = h;
-        w = dew.width = map.width = fog.width = Math.round(canvas.width*.8);
-        h = dew.height = map.height = fog.height = Math.round(canvas.height*.8);
+        w = dew.width = map.width = fog.width = Math.round(canvas.width*.74);
+        h = dew.height = map.height = fog.height = Math.round(canvas.height*.74);
         renderer.resize(canvas.width,canvas.height,map);
         for (let i=0;i<w*h/105;i++) {
             const size=1.3+random()**2*2.5;
@@ -161,6 +168,10 @@ export function createWindow(canvas, img, onLoss, day = false) {
         }
         if (oldW) {
             for (const d of drops) { d.x*=w/oldW; d.y*=h/oldH; }
+            // Rebalance pinned droplets after a resolution step. Keep moving beads.
+            const keep = Math.min(1,w*h/(oldW*oldH));
+            if (keep<1) drops=drops.filter(d=>d.v || random()<keep);
+            previous=null;
         } else {
             drops = Array.from({length:Math.ceil(w*h/1150)},() =>
                 bead(random()*w,random()*h,1.15+random()**4*3.94));
@@ -254,21 +265,21 @@ export function createWindow(canvas, img, onLoss, day = false) {
             // over a half-second or longer and ignore one-off tab stalls.
             if (delta > 0 && delta < 250) {
                 sampleTime += delta;
-                samples++;
-                if (samples >= 18) {
+                if (delta > (interval === 15 ? 23 : 38)) lateFrames++;
+                if (++samples >= 20) {
                     const pixels = canvas.width*canvas.height;
                     const mean = sampleTime/samples;
-                    const late = mean > (interval === 15 ? 23 : 36);
-                    if (mean > 24) interval = 31;
-                    if (late && pixels > 570000) {
-                        budget = Math.max(520000,Math.floor(pixels*(mean > 30 ? .64 : .8)));
+                    const pressure = lateFrames/samples;
+                    const slow = pressure > .22 || mean > (interval === 15 ? 21 : 36);
+                    if (interval === 15 && (mean > 27 || (slow && pixels <= 690000))) interval = 31;
+                    sampleTime=samples=lateFrames=0;
+                    if (slow && pixels > 460000) {
+                        budget = Math.max(430000,Math.floor(pixels*(mean > 30 ? .60 : .78)));
                         resize();
                         last=now;
-                        sampleTime=samples=0;
                         frame=requestAnimationFrame(tick);
                         return;
                     }
-                    sampleTime=samples=0;
                 }
             }
             paint(Math.min(.065,delta/1000));
@@ -278,12 +289,12 @@ export function createWindow(canvas, img, onLoss, day = false) {
     }
     function schedule() {
         cancelAnimationFrame(frame);
-        last=sampleTime=samples=0;
+        last=sampleTime=samples=lateFrames=0;
         if (visible && !paused && !document.hidden) frame=requestAnimationFrame(tick);
     }
     const parent=canvas.parentElement;
     function pointer(e) {
-        if (paused || !w || !visible) return;
+        if (paused || !w || !visible || document.hidden) return;
         const rect=canvas.getBoundingClientRect();
         const px=(e.clientX-rect.left)*w/rect.width;
         const py=(e.clientY-rect.top)*h/rect.height;
@@ -295,9 +306,13 @@ export function createWindow(canvas, img, onLoss, day = false) {
         for (let i=1;i<=steps;i++) {
             const cx=a+(px-a)*i/steps, cy=b+(py-b)*i/steps;
             trail.drawImage(wipe,cx-radius,cy-radius,2*radius,2*radius);
-            for (const d of drops) {
-                if ((d.x-cx)**2+(d.y-cy)**2 < (radius*.66)**2) d.r=0;
-            }
+        }
+        // One swept disk clears the entire path without re-scanning every bead
+        // at each interpolated brush position.
+        const dx=px-a, dy=py-b, span=dx*dx+dy*dy || 1;
+        for (const d of drops) {
+            const u=Math.max(0,Math.min(1,((d.x-a)*dx+(d.y-b)*dy)/span));
+            if ((d.x-a-u*dx)**2+(d.y-b-u*dy)**2 < (radius*.66)**2) d.r=0;
         }
         previous=[px,py];
     }

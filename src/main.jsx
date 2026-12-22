@@ -7,6 +7,7 @@ import './window.css';
 import './motion.css';
 import './choices.css';
 import './weather.css';
+import './entrance.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
     <React.StrictMode>

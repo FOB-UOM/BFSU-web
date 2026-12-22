@@ -1,3 +1,4 @@
+import { SeasonExplorer } from './SeasonExplorer';
 import { Snow } from './Snow';
 import { useSeason } from '../context/SeasonContext';
 import React from 'react';
@@ -65,6 +66,7 @@ export const Footer = () => {
                     )}
                 </div>
             </div>
+            <SeasonExplorer />
             <div className="imprint">
                 <p>{siteConfig.disclaimer}</p>
                 <p>© {new Date().getFullYear()} {siteConfig.shortName}. All rights reserved.</p>

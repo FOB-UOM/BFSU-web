@@ -1,3 +1,4 @@
+import { HeroTitle } from '../components/HeroTitle';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { labels } from '../data/seasons';
 import { useSeason } from '../context/SeasonContext';
@@ -122,7 +123,7 @@ export const HeroSection = () => {
             <Lens />
             <div className="window-copy">
                 <p>{siteConfig.university}</p>
-                <h1>{siteConfig.hero.titleLine1} <em>{siteConfig.hero.titleLine2.replace("'", '’')}</em></h1>
+                <HeroTitle />
                 <Link className="discover liquid" {...glassEvents} to="/about">Explore our union <ArrowRight size={19} aria-hidden="true" /></Link>
             </div>
             <div className="window-foot">

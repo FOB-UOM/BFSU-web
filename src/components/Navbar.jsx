@@ -2,7 +2,7 @@ import { useSeason } from '../context/SeasonContext';
 import { glassEvents } from '../utils/glass';
 import React, { useLayoutEffect, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ArrowUpRight, ChevronDown, Check, Menu, X, CloudRain, Snowflake, Wind, Play, Pause } from 'lucide-react';
+import { ChevronDown, Check, Menu, X, CloudRain, Snowflake, Wind, Play, Pause } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 import { navLinks, moreLinks, contactLink } from '../data/linksData';
 import { siteConfig } from '../data/siteConfig';
@@ -109,7 +109,7 @@ export const Navbar = () => {
                         <span>BFSU</span>
                     </Link>
 
-                    <div className="hidden items-center gap-6 xl:gap-8 lg:flex">
+                    <div className="main-links hidden items-center lg:flex">
                         {navLinks.map((link) => (
                             <NavLink key={link.to} to={link.to} end={link.end} className={desktopLink}>
                                 {({ isActive }) => (
@@ -140,7 +140,7 @@ export const Navbar = () => {
                                 <ul onClick={(e) => { if (e.target.closest('a')) setMoreOpen(false); }} id="more-menu" className="dropdown absolute right-0 top-full mt-4 w-64 animate-drawer rounded-2xl p-2 shadow-lift">
                                     {moreLinks.map((l) => (
                                         <li key={l.to}>
-                                            <NavLink to={l.to} className={({ isActive }) => `block rounded-xl px-4 py-3 text-sm font-medium transition-colors ${isActive ? 'bg-bfsu-subtle text-bfsu-gold-text' : 'text-bfsu-ink hover:bg-bfsu-subtle'}`}>
+                                            <NavLink to={l.to} className={({ isActive }) => `block rounded-xl px-4 py-3 text-sm font-medium transition-colors ${isActive ? 'text-bfsu-gold-text' : 'text-bfsu-ink hover:bg-bfsu-subtle'}`}>
                                                 {l.name}{pathname === l.to && <Check aria-hidden size={16} />}
                                             </NavLink>
                                         </li>
@@ -148,21 +148,19 @@ export const Navbar = () => {
                                 </ul>
                             )}
                         </div>
+                        <NavLink className={desktopLink} to={contactLink.to}>{contactLink.name}</NavLink>
                     </div>
 
-                    <div className="flex items-center gap-2 sm:gap-3">
-                        <button className="effects-toggle liquid" {...glassEvents} type="button" aria-label={action} title={action} onClick={toggleEffects}>
+                    <div className="utilities">
+                        <button className="effects-toggle utility liquid" {...glassEvents} type="button" aria-label={action} title={action} onClick={toggleEffects}>
                             <Icon size={19} aria-hidden="true" />
                             {paused ? <Play size={10} /> : <Pause size={10} />}
                         </button>
-                        <ThemeToggle className="liquid" />
-                        <div className="hidden lg:block">
-                            <Link className="contact-link liquid" {...glassEvents} to={contactLink.to}>{contactLink.name}<ArrowUpRight size={16} /></Link>
-                        </div>
+                        <ThemeToggle />
                         <button
                             ref={buttonRef}
                             type="button"
-                            className="flex h-10 w-10 items-center justify-center rounded-full text-bfsu-ink transition-colors hover:bg-bfsu-subtle lg:hidden"
+                            className="utility liquid menu-switch lg:hidden" {...glassEvents}
                             onClick={() => setIsOpen((v) => !v)}
                             aria-label={isOpen ? 'Close menu' : 'Open menu'}
                             aria-expanded={isOpen}
@@ -197,7 +195,8 @@ export const Navbar = () => {
                                 <NavLink key={to} to={to} className="block rounded-xl py-3 pl-9 font-semibold text-bfsu-ink hover:bg-bfsu-subtle">{name}</NavLink>
                             ))}
                         </details>
-                        <Link className="contact-link" to={contactLink.to}>{contactLink.name}<ArrowUpRight size={16} /></Link>
+                        <NavLink className={({ isActive }) => 'px-4 py-3 ' + (isActive ? 'text-bfsu-gold-text' : 'text-bfsu-ink hover:bg-bfsu-subtle')}
+                            to={contactLink.to}>{contactLink.name}</NavLink>
                     </div>
                 </div>
             )}
