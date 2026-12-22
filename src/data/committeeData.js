@@ -1,6 +1,16 @@
 // Transcribed left to right from BFSU's 6 October 2026 incoming artwork.
 // Keep the published Sinhala spellings. Announcement date is not a term boundary.
 // BFSU authorized web publication of the poster and its 11 crops with member consent.
+// These English spellings were supplied for local review only. Move each
+// confirmed value into its member record before publishing.
+const previewEnglish = import.meta.env?.DEV || import.meta.env?.MODE === 'review' ? {
+    'treasurer': 'Nithila Silva',
+    'assistant-secretary': 'Kalhara Rathnayake',
+    'samarawithana': 'Reshan Samarawithana',
+    'navodya': 'Tharushi Navodya',
+    'kavindya': 'Ridmi Kavindya',
+} : {};
+
 export const committeeData = {
     show: true,
     current: {
@@ -11,17 +21,17 @@ export const committeeData = {
         height: 1000,
         alt: 'October 2026 committee announcement in Sinhala',
         members: [
-            { name: 'ලක්ෂාන් කෝසල', role: 'President', portrait: 'president' },
-            { name: 'හර්ෂ ජයවීර', role: 'Vice President', portrait: 'vice-president' },
-            { name: 'සෙනුර නිදුක්', role: 'Secretary', portrait: 'secretary' },
-            { name: 'පූර්ණ ලක්ෂාන්', role: 'Editor', portrait: 'editor' },
-            { name: 'නිතිල සිල්වා', role: 'Junior Treasurer', portrait: 'treasurer' },
-            { name: 'කල්හාර රත්නායක', role: 'Assistant Secretary', portrait: 'assistant-secretary' },
-            { name: 'දිනුක හිමිසර', role: 'Co-editor', portrait: 'co-editor' },
-            { name: 'උත්පලා වෙල්ගම', role: 'Committee member', portrait: 'welgama' },
-            { name: 'රෙෂාන් සමරවිතාන', role: 'Committee member', portrait: 'samarawithana' },
-            { name: 'තරුෂි නවෝද්‍යා', role: 'Committee member', portrait: 'navodya' },
-            { name: 'රිද්මි කාවින්ද්‍යා', role: 'Committee member', portrait: 'kavindya' },
+            { english: 'Lakshan Kosala', name: 'ලක්ෂාන් කෝසල', role: 'President', portrait: 'president' },
+            { english: 'Harsha Jayaweera', name: 'හර්ෂ ජයවීර', role: 'Vice President', portrait: 'vice-president' },
+            { english: 'Senura Niduk', name: 'සෙනුර නිදුක්', role: 'Secretary', portrait: 'secretary' },
+            { english: 'Poorna Lakshan', name: 'පූර්ණ ලක්ෂාන්', role: 'Editor', portrait: 'editor' },
+            { english: previewEnglish['treasurer'], name: 'නිතිල සිල්වා', role: 'Junior Treasurer', portrait: 'treasurer' },
+            { english: previewEnglish['assistant-secretary'], name: 'කල්හාර රත්නායක', role: 'Assistant Secretary', portrait: 'assistant-secretary' },
+            { english: 'Dinuka Himsara', name: 'දිනුක හිමිසර', role: 'Co-editor', portrait: 'co-editor' },
+            { english: 'Uthpala Welgama', name: 'උත්පලා වෙල්ගම', role: 'Committee member', portrait: 'welgama' },
+            { english: previewEnglish['samarawithana'], name: 'රෙෂාන් සමරවිතාන', role: 'Committee member', portrait: 'samarawithana' },
+            { english: previewEnglish['navodya'], name: 'තරුෂි නවෝද්‍යා', role: 'Committee member', portrait: 'navodya' },
+            { english: previewEnglish['kavindya'], name: 'රිද්මි කාවින්ද්‍යා', role: 'Committee member', portrait: 'kavindya' },
         ],
         announced: '6 October 2026',
         announcement: 'https://www.facebook.com/BfacMora/posts/pfbid0bdpshfDkbuVnDzdsNiQ2trZECwY6Hp9PhNhZVa84EfD57WDPYcFTmDjisKxtmuwKl',

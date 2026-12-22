@@ -10,7 +10,10 @@ with sync_playwright() as p:
     b=p.chromium.launch(); ctx=b.new_context(viewport={'width':1366,'height':850},permissions=['clipboard-read','clipboard-write'])
     pg=ctx.new_page()
     def count(): 
-        pg.wait_for_timeout(500); t=pg.locator('[role=status]').first.inner_text(); return int(re.search(r'(\d+) open',t).group(1)), t
+        status = pg.locator('#open-vacancies [role=status]').filter(has_text=re.compile(r'\d+ open'))
+        status.wait_for()
+        t = status.inner_text()
+        return int(re.search(r'(\d+) open', t).group(1)), t
     # --- expiry at several Sri Lanka instants
     cases=[('2026-12-07T05:00:00Z',24),('2026-12-10T18:29:00Z',None),('2026-12-10T18:31:00Z',None),('2027-01-05T05:00:00Z',None)]
     prev=None
@@ -66,7 +69,13 @@ with sync_playwright() as p:
     pg.goto(B+'/'); pg.get_by_role('button',name=re.compile('More')).focus(); pg.keyboard.press('Enter'); ok(pg.locator('#more-menu').is_visible(),'More opens via keyboard')
     pg.keyboard.press('Escape'); ok(not pg.locator('#more-menu').is_visible(),'Escape closes More')
     # --- theme persistence
-    pg.get_by_role('radio',name='Dark theme').first.click(); pg.reload(); ok(pg.evaluate("document.documentElement.classList.contains('dark')"),'dark theme persists')
+    if pg.locator('html').get_attribute('data-theme')=='dark':
+        pg.locator('.theme-switch').click()
+        pg.wait_for_selector('html[data-theme=light]')
+        pg.wait_for_timeout(660)
+    pg.get_by_role('button',name='Switch to dark mode').click()
+    pg.wait_for_selector('html[data-theme=dark]')
+    pg.reload(); ok(pg.evaluate("document.documentElement.classList.contains('dark')"),'dark theme persists')
     # --- committee archive (outdated poster never presented as current)
     pg.goto(B+'/about'); pg.locator('#committee').wait_for()
     ok('6 October 2026' in pg.locator('main').inner_text() and pg.locator('a[href*="1525222412742261"]').count()==1,'October announcement links the incoming artwork')
@@ -82,7 +91,7 @@ with sync_playwright() as p:
     pg.keyboard.press('Escape')
     pg.locator('details summary',has_text='Archive').click(); pg.wait_for_timeout(400)
     img=pg.locator('details img[src*="committee/poster"]'); img.scroll_into_view_if_needed(); pg.wait_for_timeout(400)
-    ok(img.evaluate('i=>i.naturalWidth')>0,'archived committee poster renders inside archive'); ok(pg.locator('#committee .roster [lang=si]').count()==11,'eleven named committee members')
+    ok(img.evaluate('i=>i.naturalWidth')>0,'archived committee poster renders inside archive'); ok(pg.locator('#committee .roster .member-name').count()==11,'eleven named committee members')
     ok(pg.locator('main img[src*="fob-students"]').count()==0,'incorrect introductory photo absent')
     pg.locator('details .zoom').click()
     ok(pg.get_by_role('dialog').is_visible(),'archived poster enlarges')

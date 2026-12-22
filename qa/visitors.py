@@ -6,6 +6,7 @@ base = os.getenv('BFSU_URL', 'http://127.0.0.1:4181')
 with sync_playwright() as p:
     browser = p.chromium.launch(args=['--enable-unsafe-swiftshader'])
     page = browser.new_page(viewport={'width': 1280, 'height': 800})
+    page.clock.set_fixed_time("2027-01-03T00:00:00Z")  # Exercise ordinary rain in any month.
     page.goto(base + '/')
     page.locator('.welcome-overlay').wait_for(state='detached')
     page.locator('.glass.active').wait_for()
@@ -52,7 +53,7 @@ with sync_playwright() as p:
         page.keyboard.press(key)
         viewer.locator('img').evaluate('img=>img.decode()')
         assert viewer.locator('img').get_attribute('src') == portraits.nth(i).locator('img').get_attribute('src')
-        for selector in ['[lang=si]', '.office']:
+        for selector in ['.member-name', '.office']:
             assert viewer.locator(selector).inner_text() == portraits.nth(i).locator(selector).inner_text()
     page.keyboard.press('Escape')
     assert portraits.first.evaluate('el=>document.activeElement===el')
@@ -93,11 +94,13 @@ with sync_playwright() as p:
     print('PASS representatives, archive, support, article history, Faculty pathways and More')
     page.close()
     mobile = browser.new_page(is_mobile=True, has_touch=True, viewport={'width': 375, 'height': 820})
+    mobile.clock.set_fixed_time("2027-01-03T00:00:00Z")
     mobile.goto(base + '/')
     mobile.locator('.welcome-overlay').wait_for(state='detached')
     mobile.touchscreen.tap(70, 190)
     mobile.locator('.touch-glass.clear').wait_for(state='attached')
-    mobile.get_by_role('radio', name='Dark theme').tap()
+    mobile.get_by_role('button', name='Switch to light mode').tap()
+    mobile.wait_for_selector('html[data-theme=light]')
     mobile.get_by_role('button', name='Open menu').tap()
     mobile.locator('#mobile-menu summary').tap()
     mobile.locator('#mobile-menu a[href="/gallery"]').tap()

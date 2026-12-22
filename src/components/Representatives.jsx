@@ -4,6 +4,12 @@ import './representatives.css';
 
 const portraitUrl = member => `/committee/${member.portrait}.webp`;
 
+function Name({ member }) {
+    return <span className="member-name" lang={member.english ? 'en' : 'si'}>
+        {member.english || member.name}
+    </span>;
+}
+
 export function Representatives({ members }) {
     const dialog = useRef(null);
     const [index, setIndex] = useState(null);
@@ -24,7 +30,7 @@ export function Representatives({ members }) {
                             <span className="portrait-window">
                                 <img loading="lazy" width="116" height="128" alt="" src={portraitUrl(member)} />
                             </span>
-                            <span lang="si">{member.name}</span>
+                            <Name member={member} />
                             <span className="office">{member.role}</span>
                         </button>
                     </li>
@@ -55,7 +61,7 @@ export function Representatives({ members }) {
                         {current && <figure key={current.portrait}>
                             <img src={portraitUrl(current)} alt="" width="116" height="128" />
                             <figcaption>
-                                <span lang="si">{current.name}</span>
+                                <Name member={current} />
                                 <span className="office">{current.role}</span>
                             </figcaption>
                         </figure>}

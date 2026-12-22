@@ -1,3 +1,4 @@
+import { Snow } from '../components/Snow';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { Representatives } from '../components/Representatives';
@@ -33,6 +34,7 @@ export const AboutUs = () => {
     return (
         <>
             <section className="page-title">
+            <Snow />
                 <Container>
                     <Typography variant="h1" className="animate-rise">Our Union</Typography>
                     <Reveal className="union-story">

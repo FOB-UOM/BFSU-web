@@ -41,7 +41,7 @@
     background: rgb(var(--bg));
 }
 .portrait-window img { width: 100%; height: auto; }
-#committee .roster [lang=si] {
+#committee .roster .member-name {
     padding-inline: .25rem;
     line-height: 1.63;
     font-size: clamp(1rem, 1.29vw, 1.17rem);
@@ -70,7 +70,7 @@
 .portrait-stage figure { touch-action: pan-y pinch-zoom; }
 .portrait-stage figure img { width: clamp(100px, 25svh, 164px); margin: auto; }
 .portrait-stage figcaption { display: grid; gap: .15rem; padding: 1.4rem 0 1rem; }
-.portrait-stage [lang=si] { font-size: clamp(1.35rem, 5.6vw, 1.7rem); line-height: 1.6; }
+.portrait-stage .member-name { font-size: clamp(1.35rem, 5.6vw, 1.7rem); line-height: 1.6; }
 .portrait-stage .office { font-size: 1.08rem; }
 .portrait-controls { display: flex; align-items: center; justify-content: center; gap: 1.3rem; }
 .portrait-controls span { font-variant-numeric: tabular-nums; color: rgb(var(--muted)); min-width: 4rem; }
@@ -80,7 +80,7 @@
 }
 @media (1024px <= width <= 1120px) {
     .roster { margin-inline: -1.7vw; }
-    #committee .roster [lang=si] { font-size: .97rem; }
+    #committee .roster .member-name { font-size: .97rem; }
     .office { font-size: .92rem; }
 }
 @media (780px < width < 1024px) {
@@ -105,6 +105,7 @@
     .roster { grid-template-columns: repeat(4, minmax(0,1fr)); row-gap: 1.7rem; margin-block: 1.8rem; }
     .roster li:last-child:nth-child(odd) { grid-column: 2 / span 2; }
     .portrait-window { width: min(26vw, 106px); margin-bottom: .65rem; }
+    #committee .roster .member-name:lang(en) { font-size:clamp(.94rem,3.8vw,1rem); }
     .office { font-size: .9rem; }
     .committee-title h2.type-h2 { font-size: clamp(2.3rem, 10.7vw, 3rem); }
     .committee-sources { gap: .6rem 1rem; }
@@ -112,7 +113,7 @@
 }
 @media (max-width: 359px) {
     .roster { margin-inline: -2vw; }
-    #committee .roster [lang=si] { font-size: .94rem; }
+    #committee .roster .member-name { font-size: .94rem; }
     .office { font-size: .875rem; }
 }
 @media (prefers-reduced-motion: no-preference) {

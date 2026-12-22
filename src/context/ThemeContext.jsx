@@ -10,8 +10,9 @@ import {
 
 const ThemeContext = createContext(null);
 
-const getInitialTheme = () =>
-    typeof window !== 'undefined' ? readAndMigrateTheme(window.localStorage) : DEFAULT_THEME;
+function getInitialTheme() {
+    try { return readAndMigrateTheme(window.localStorage); } catch { return DEFAULT_THEME; }
+}
 
 export const ThemeProvider = ({ children }) => {
     const [theme, setThemeState] = useState(getInitialTheme);

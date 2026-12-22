@@ -1,10 +1,20 @@
+import { HeroTitle } from '../components/HeroTitle';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { labels } from '../data/seasons';
+import { useSeason } from '../context/SeasonContext';
+import { Snow } from '../components/Snow';
+import { Lens, glassEvents } from '../utils/glass';
 import { useTheme } from '../context/ThemeContext';
-import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowRight, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { siteConfig } from '../data/siteConfig';
 
-import { useRainPaused } from '../utils/rainPreference';
+import { useEffectsPaused } from '../utils/effects';
+
+const Lanterns = lazy(() => import('../components/Lanterns').catch(() => {
+    window.dispatchEvent(new Event('seasonerror'));
+    return { default: () => null };
+}));
 
 const localTime = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Colombo', hour: '2-digit', minute: '2-digit',
@@ -27,14 +37,18 @@ function CampusTime() {
 export const HeroSection = () => {
     const { theme } = useTheme();
     const day = theme === 'light';
-    const scene = '/images/campus/faculty-' + theme;
-    const still = scene + '-rain';
+    const season = useSeason();
+    const seasonal = season !== 'rain';
+    const scene = (season === 'rain' ? '/images/campus/faculty-' : season === 'christmas'
+        ? '/images/campus/christmas-' : '/images/seasons/' + season + '-') + theme;
+    const still = seasonal ? scene : scene + '-rain';
     const image = useRef(null);
     const surface = useRef(null);
-    const paused = useRainPaused();
+    const paused = useEffectsPaused();
     const [ready, setReady] = useState(false);
     const control = useRef(null);
     useEffect(() => {
+        if (seasonal) return;
         const media = matchMedia('(min-width: 760px) and (hover: hover) and (prefers-reduced-motion: no-preference)');
         let generation = 0;
         function reset() {
@@ -59,7 +73,7 @@ export const HeroSection = () => {
         connect();
         media.addEventListener('change', connect);
         return () => { media.removeEventListener('change', connect); reset(); };
-    }, [day]);
+    }, [day, seasonal]);
     useEffect(() => { control.current?.pause(paused); }, [paused, ready, day]);
 
     // Touch and narrow screens keep the static pane. Reveal a patch of the
@@ -67,7 +81,7 @@ export const HeroSection = () => {
     const clear = useRef(null);
     useEffect(() => {
         const pane = clear.current;
-        if (paused || ready || navigator.connection?.saveData) return;
+        if (seasonal || paused || ready || navigator.connection?.saveData) return;
         const parent = pane.parentElement;
         let timer;
         function touch(e) {
@@ -92,21 +106,25 @@ export const HeroSection = () => {
 
     return (
         <section className={day ? 'window morning' : 'window evening'} id="home">
-            <picture key={theme}>
-                <source media={portrait} type="image/avif" srcSet={still + '-portrait.avif'} />
-                <source media={portrait} srcSet={still + '-portrait.webp'} />
+            <picture key={scene}>
+                <source media={seasonal ? "(orientation: portrait)" : portrait} type="image/avif" srcSet={still + '-portrait.avif'} />
+                <source media={seasonal ? "(orientation: portrait)" : portrait} srcSet={still + '-portrait.webp'} />
                 <source media={staticPane} type="image/avif" srcSet={still + '.avif'} />
                 <source media={staticPane} srcSet={still + '.webp'} />
                 <source type="image/avif" srcSet={scene + '.avif'} />
                 <img className="campus" ref={image} src={scene + '.webp'} width="1480" height="833"
-                    alt="AI-adapted view along the rain-wet walkway to the Faculty of Business entrance." fetchPriority="high" />
+                    onError={seasonal ? () => window.dispatchEvent(new Event("seasonerror")) : undefined}
+                    alt={seasonal ? "AI-adapted " + labels[season] + " scene at the Faculty of Business entrance." : "AI-adapted view along the rain-wet walkway to the Faculty of Business entrance."} fetchPriority="high" />
             </picture>
-            <canvas aria-hidden="true" ref={surface} className={ready ? 'glass active' : 'glass'} />
+            <Snow area="hero" />
+            {season === 'vesak' && <Suspense fallback={null}><Lanterns /></Suspense>}
+            {!seasonal && <canvas aria-hidden="true" ref={surface} className={ready ? 'glass active' : 'glass'} />}
             <div ref={clear} aria-hidden="true" className="touch-glass" />
+            <Lens />
             <div className="window-copy">
                 <p>{siteConfig.university}</p>
-                <h1>{siteConfig.hero.titleLine1} <em>{siteConfig.hero.titleLine2.replace("'", '’')}</em></h1>
-                <Link className="discover" to="/about">Explore our union <ArrowRight size={19} aria-hidden="true" /></Link>
+                <HeroTitle />
+                <Link className="discover liquid" {...glassEvents} to="/about">Explore our union <ArrowRight size={19} aria-hidden="true" /></Link>
             </div>
             <div className="window-foot">
                 <CampusTime />

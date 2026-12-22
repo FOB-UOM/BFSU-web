@@ -1,3 +1,4 @@
+import { Snow } from '../components/Snow';
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Briefcase, Mail } from 'lucide-react';
@@ -56,6 +57,7 @@ export const DepartmentPage = () => {
     return (
         <>
             <header className="department page-title">
+            <Snow />
                 <Container>
                     <Link
                         to="/academics"

@@ -1,0 +1,168 @@
+/* The snow sits between the photograph and the text. Only a narrow strip
+   at the top of an article gets atmosphere. */
+.snow {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:-1;
+}
+.snow-footer { opacity:.91; mask-image:linear-gradient(transparent,#000 32%,#000 66%,transparent); }
+[data-season=christmas] :is(.page-title,.story) { position:relative; isolation:isolate; }
+.snow-header {
+  height:min(100%,360px); opacity:.68;
+  mask-image:linear-gradient(black 45%,transparent);
+  background:radial-gradient(ellipse at 82% 0%, #e1b87825,transparent 62%);
+}
+:root:not(.dark) .snow-header { filter:drop-shadow(0 1px 1px #57492d8c); }
+[data-season=christmas] .anniversary-stage {
+  background-image:radial-gradient(ellipse at 53% 34%,#eebc5c10,transparent 63%);
+}
+[data-season=christmas] .gateway::before {
+  content:""; position:absolute; inset:0; z-index:-2;
+  background:radial-gradient(ellipse 32% 55% at 29% 56%,#ffbe5e32,transparent),
+             radial-gradient(ellipse 27% 41% at 90% 47%,#f8c87e26,transparent);
+  mix-blend-mode:screen;
+}
+[data-season=christmas] .evening::before {
+  background:linear-gradient(#020912a8,transparent 26%,transparent 68%,#030b14bf),
+             radial-gradient(ellipse 53% 36% at center,#04111ed1,#03111e75 59%,transparent);
+}
+[data-season=christmas] .evening h1 { text-shadow:0 2px 16px #040b12db,0 1px 3px #060b0f87; }
+[data-season=christmas] .morning {
+  --sky:linear-gradient(#fffdf5b8,#fcf9ef85 59px,transparent 162px);
+}
+[data-season=christmas] .morning::before {
+  background:var(--sky),radial-gradient(ellipse 58% 40% at 50% 47%, #fffef2dd,#fffdf2a8 47%,transparent 89%),
+             linear-gradient(0deg,#141e17dc,transparent 17%);
+}
+@media(max-width:1023px) {
+  [data-season=christmas] .morning::before { background:var(--sky),radial-gradient(ellipse 92% 30% at center,#fffdf5e5,#fffdf5a6 49%,transparent),linear-gradient(0deg,#111915db,transparent 18%); }
+  [data-season=christmas] .evening::before { background:linear-gradient(#030c19bd,transparent 27%,transparent 72%,#040911c9),radial-gradient(ellipse 85% 36%,#021224cc,#07142788 53%,transparent); }
+}
+@media(orientation:portrait) and (max-width:600px) {
+  [data-season=christmas] .campus { object-position:17% 50%; }
+}
+@media(prefers-reduced-motion:reduce) { .snow {display:none} }
+
+@media(orientation:portrait) and (max-width:600px) {
+  :is([data-season=halloween],[data-season=valentines],[data-season=poson]) .campus { object-position:12% 50%; }
+  [data-season=new-year] .campus { object-position:87% 50%; }
+}
+
+/* Keep the canopy visible through the masthead. Shade only the area of
+   the links, feathering away well before the centre of the photograph. */
+.masthead.over-window::after {
+  content:""; position:absolute; inset:0 0 -68px; z-index:-1; pointer-events:none;
+  opacity:calc(1 - var(--frost,0));
+  background:linear-gradient(#050b1096,#050b108c 38%,transparent);
+}
+:root:not(.dark) .masthead.over-window::after {
+  background:linear-gradient(#fff9e936,#fffbee6b 34%,transparent 96%);
+}
+:root:not(.dark) .masthead.over-window { color:#111c15; text-shadow:0 1px 4px #fffff5ba; }
+:root:not(.dark) .over-window .signature img { filter:drop-shadow(0 1px 3px #fffbeb); }
+.evening::before {
+  background:linear-gradient(#04090d65,transparent 27%,transparent 66%,#04090dcc),
+             radial-gradient(ellipse 53% 38% at center,#050d14ba,#040d1470 55%,transparent);
+}
+@media(max-width:1023px) {
+  .evening::before {
+    background:linear-gradient(#04090d65,transparent 29%,transparent 66%,#04090dcc),
+               radial-gradient(ellipse 87% 34% at center,#050d14b8,#040d1478 55%,transparent);
+  }
+}
+
+/* A shallow pool with a tight meniscus. Displace the backdrop only.
+   The centre stays still, even while the perimeter follows the pointer. */
+.liquid {
+  --flash:#fff8de48;
+  --rim:#f9f3d985;
+  --pool:#101b247a;
+  position:relative; isolation:isolate;
+  border-radius:10px;
+  transition:background-color .24s,color .24s,box-shadow .28s;
+}
+.liquid::before,.liquid::after { content:''; position:absolute; pointer-events:none; }
+.liquid::before {
+  inset:0; z-index:-1; border-radius:inherit;
+  background:radial-gradient(90px 32px at var(--shine,22% 0%),var(--flash),transparent),
+             linear-gradient(156deg,#fff2,transparent 25% 79%,#fff1),var(--pool);
+  box-shadow:inset 0 1px 1px var(--rim),inset -1px -1px 1px #fff5,
+             inset 1px 0 3px #ffffff40,inset 0 -3px 4px #040b1429,0 2px 7px #10180e15;
+  backdrop-filter:blur(3px) saturate(1.15);
+  transition:transform .54s cubic-bezier(.2,1.65,.34,1),box-shadow .26s;
+}
+.liquid::after {
+  inset:0; opacity:0; border-radius:inherit;
+  background:radial-gradient(circle at var(--origin,center),transparent calc(var(--wave) - 9px),#fffbdd78 var(--wave),transparent calc(var(--wave) + 5px));
+}
+@property --wave { syntax:"<length>"; inherits:false; initial-value:0px; }
+.liquid:focus-visible { outline:3px solid currentColor; outline-offset:4px; }
+:root:not(.dark) .liquid { --rim:#fffffff2; --flash:#fff9; }
+.window .discover.liquid {
+  color:#fffbef; background:transparent; border:0; border-radius:11px;
+  text-shadow:0 1px 4px #1018209c;
+}
+.window .discover.liquid::before {
+  backdrop-filter:blur(2px) saturate(1.22);
+  box-shadow:inset 0 1px 1px var(--rim),inset 0 -1px 2px #fff7,
+             inset 1px 0 4px #fffaea59,inset 0 -4px 5px #030b1729,0 3px 9px #10180e26;
+}
+@media(max-width:760px) {
+  .evening .discover.liquid { --pool:#0b16259e; }
+}
+@supports(backdrop-filter:url(#rim)) {
+  .window:has(#rim) .discover.liquid::before { backdrop-filter:url(#rim) blur(.85px) saturate(1.22); }
+}
+.window.morning .discover.liquid { color:#101b16; --pool:#fffceb73; text-shadow:0 1px 4px #fff8; }
+[data-season=christmas] .liquid { --flash:#ffdf9b78; --rim:#fffde9cf; }
+[data-season=christmas] .discover.liquid::before {
+  box-shadow:inset 0 2px 2px #fffde1ae,inset 0 -1px 2px #fcd88891,inset 0 0 9px #fff3,0 2px 7px #1112;
+}
+@media(prefers-reduced-motion:no-preference) {
+  [data-effects=on] .liquid:hover::before {
+    transform:translate(var(--pull-x,0),var(--pull-y,0)) scale(1.012,1.025);
+    transition:transform .15s ease-out;
+  }
+  [data-effects=on] .liquid:active::before {
+    transform:scale(.977,.94); transition-duration:.09s;
+  }
+}
+@media(max-width:360px) {
+  .mast-inner .signature img { width:31px; }
+  .mast-inner .liquid { margin:0; }
+}
+@media(forced-colors:active) {
+  .liquid { border:1px solid ButtonText; }
+  .liquid::before,.liquid::after,.snow { display:none; }
+}
+
+.lanterns { position:absolute; inset:0; z-index:-1; pointer-events:none; }
+.pendant { position:absolute; width:5.5vw; transform-origin:50% -12%; }
+.pendant::before {
+  content:""; position:absolute; left:50%; bottom:98%; width:1px; height:14vh;
+  background:linear-gradient(transparent,#766246);
+}
+.pendant::after {
+  content:""; position:absolute; z-index:-1; inset:-30% -84% 15%;
+  background:radial-gradient(#ffbb5b75,transparent 69%);
+}
+.pendant svg { width:100%; overflow:visible; transform-origin:50% -3%; }
+.pendant:nth-of-type(1) { top:23%; left:10%; width:6.5vw; }
+.pendant:nth-of-type(2) { top:31%; left:20%; width:3.4vw; --delay:-1.9s; }
+.pendant:nth-of-type(3) { top:21%; right:9%; --delay:-3s; }
+.pendant:nth-of-type(4) { top:28%; right:17%; width:3vw; --delay:-1s; }
+.pendant:nth-of-type(5) { top:32%; right:22%; width:1.9vw; --delay:-2.4s; }
+.morning .pendant { filter:saturate(.65); }
+@media(max-width:1023px) {
+  .pendant:nth-of-type(1) { left:6%; width:min(11vw,86px); top:20%; }
+  .pendant:nth-of-type(3) { right:6%; width:min(9vw,72px); top:22%; }
+  .pendant:nth-of-type(2),.pendant:nth-of-type(n+4) { display:none; }
+}
+@media(min-width:540px) and (max-width:1023px) {
+  .pendant:nth-of-type(1) { left:4%; width:7.5vw; }
+  .pendant:nth-of-type(3) { right:4%; width:6.5vw; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  [data-effects=on] .in-view .pendant { rotate:var(--breeze,0deg); transition:rotate 1.3s ease-out; }
+  [data-effects=on] .in-view .pendant svg { animation:sway 4.9s ease-in-out var(--delay,0s) infinite alternate; }
+  [data-effects=on] .in-view .fringe { transform-origin:50% 42%; animation:sway 2.2s ease-in-out var(--delay,0s) infinite alternate-reverse; }
+}
+@keyframes sway { from { transform:rotate(-3deg); } to { transform:rotate(4deg); } }
