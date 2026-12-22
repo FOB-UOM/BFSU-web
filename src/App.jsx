@@ -25,11 +25,11 @@ const ResourcesPage = page(() => import('./pages/ResourcesPage'), 'ResourcesPage
 const TenYearsPage = page(() => import('./pages/TenYearsPage'), 'TenYearsPage');
 const NotFoundPage = page(() => import('./pages/NotFoundPage'), 'NotFoundPage');
 
-function App() {
+function App({ study }) {
     return (
-        <ThemeProvider>
-          <SeasonProvider>
-            <WelcomeIntro />
+        <ThemeProvider preview={study?.theme}>
+          <SeasonProvider preview={study?.scene}>
+            {!study && <WelcomeIntro />}
             <Router>
                 <div className="flex min-h-screen flex-col font-sans text-bfsu-ink">
                     <a

@@ -9,7 +9,7 @@ export const AboutSection = () => (
     <section id="about" className="union-lead">
         <Container>
             <Reveal>
-                <Typography variant="h2">Your representatives</Typography>
+                <Typography variant="h2"><span className="section-line">Your</span>{' '}<span className="section-line">representatives</span></Typography>
             </Reveal>
             <Reveal delay={70}>
                 <Typography variant="lead">{siteConfig.union.description}</Typography>

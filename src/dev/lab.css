@@ -1,0 +1,32 @@
+@font-face { font-family:Slanted; src:url('./type/newsreader-italic.woff2'); font-style:italic; font-weight:460; }
+@font-face { font-family:Source; src:url('./type/source-serif-4-italic.woff2'); font-style:italic; font-weight:540; }
+@font-face { font-family:Fraunces; src:url('./type/fraunces-normal.woff2'); font-weight:470; }
+[data-study=B] .title-line:first-child { font-size:.88em; }
+[data-study=B] .title-line:last-child { font:italic 460 1.08em/1.04 Slanted,serif; letter-spacing:-.046em; }
+[data-study=C] .title-line:first-child { font:400 .59em/1.35 Outfit,sans-serif; letter-spacing:-.03em; }
+[data-study=C] .title-line:last-child { font:italic 540 1.12em/1.13 Source,serif; letter-spacing:-.04em; }
+[data-study=D] .title-line { font:470 .96em/1.09 Fraunces,serif; letter-spacing:-.052em; }
+[data-study=D] .title-line:first-child { translate:-.48em; }
+[data-study=D] .title-line:last-child { translate:.45em; }
+.type-lab { height:100dvh; display:grid; grid-template-rows:auto minmax(0,1fr) auto; background:#101412; color:#f5f0e4; font:400 .95rem Outfit,sans-serif; color-scheme:dark; }
+.type-lab :is(header,footer,[role=group]) { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.25rem; }
+.type-lab :is(header,footer) { padding:.75rem 1.2rem; gap:2rem; }
+.type-lab h1 { font:400 1.6rem Newsreader,serif; }
+.type-lab :is(button,a,select) { padding:.6rem .8rem; min-height:42px; border-radius:4px; }
+.type-lab button { color:#c6c9c2; }
+.type-lab :is(button,a):hover { background:#252b27; color:white; }
+.type-lab button[aria-pressed=true] { color:#141916; background:#efdebc; }
+.type-lab select { background:#252b27; margin-left:.5rem; }
+.type-lab a { color:#efdebc; }
+.type-lab .proof { display:grid; grid-template-columns:100%; grid-template-rows:100%; place-items:center; overflow:hidden; }
+.type-lab iframe { max-width:none; flex:none; border:0; }
+@media(max-width:1180px) {
+ .type-lab h1 { display:none; }
+ .type-lab :is(header,footer) { padding:.4rem; gap:.35rem; }
+ .type-lab :is(button,a,select) { font-size:.82rem; padding: .42rem; }
+ .type-lab header [role=group] { display:grid; grid-template-columns:repeat(2,1fr); }
+}
+
+.type-lab header { column-gap:2.75rem; }
+.type-lab [role=group] button[aria-pressed] { padding-inline:.65rem; }
+@media(max-width:600px){ .type-lab [role=group] button[aria-pressed] { font-size:.78rem; padding:.28rem; min-height:44px; } }

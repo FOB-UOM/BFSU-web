@@ -8,7 +8,7 @@
 .masthead.over-window { background:transparent; border-color:transparent; }
 .over-window::before {
   content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  background:rgb(var(--bg)/.91); opacity:var(--frost,0); backdrop-filter:blur(calc(14px * var(--frost,0)));
+  background:rgb(var(--bg)/.91); opacity:var(--frost,0); backdrop-filter:blur(9px);
 }
 .effects-toggle { display:flex; align-items:center; justify-content:center; gap:3px; min-height:44px; min-width:44px; }
 .effects-toggle svg+svg { fill:currentColor; }
@@ -127,10 +127,3 @@ body:has(.mobile-sheet) { overflow:hidden; }
   opacity:0; transition:opacity 2.4s;
 }
 .touch-glass.clear { opacity:1; transition-duration:.1s; }
-
-@media(prefers-reduced-motion:no-preference) {
-  @supports(animation-timeline:view()) {
-    .window picture,.window .glass,.touch-glass { animation:campus-depth linear both; animation-timeline:view(); animation-range:exit 0% exit 100%; }
-  }
-}
-@keyframes campus-depth { to { translate:0 8%; } }

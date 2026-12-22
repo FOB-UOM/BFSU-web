@@ -46,7 +46,7 @@ export const Navbar = () => {
     }, []);
 
     // Close the drawer on route change
-    useEffect(() => { setIsOpen(false); setMoreOpen(false); }, [pathname]);
+    useLayoutEffect(() => { setIsOpen(false); setMoreOpen(false); }, [pathname]);
 
     // "More" menu: Escape and outside click close it
     useEffect(() => {

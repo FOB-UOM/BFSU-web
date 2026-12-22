@@ -49,7 +49,7 @@ export const AnniversarySection = () => {
                             id="anniversary-heading"
                             className="font-serif text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl"
                         >
-                            10 years of the Faculty of Business
+                            <span className="section-line">10 years of the</span>{' '}<span className="section-line">Faculty of Business</span>
                         </h2>
                         <p className="mt-5 text-base font-medium text-bfsu-gold-text sm:text-lg">
                             {statutoryLine}

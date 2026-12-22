@@ -8,12 +8,19 @@ export default function Lanterns() {
         const group=ref.current;
         const parent=group.parentElement;
         const media=matchMedia('(prefers-reduced-motion: reduce)');
+        let intersecting = false;
+        function sync() {
+            group.classList.toggle('in-view',intersecting && !document.hidden);
+            if (!intersecting || document.hidden) calm();
+        }
+        document.addEventListener('visibilitychange',sync);
         const visible=new IntersectionObserver(([entry])=>{
-            group.classList.toggle('in-view',entry.isIntersecting);
+            intersecting = entry.isIntersecting;
+            sync();
         });
         visible.observe(group);
         function breeze(e) {
-            if (media.matches || group.closest('[data-effects=paused]')) return;
+            if (!intersecting || document.hidden || media.matches || group.closest('[data-effects=paused]')) return;
             const box=group.getBoundingClientRect();
             const x=(e.clientX-box.left)/box.width;
             group.style.setProperty('--breeze',(x-.5)*(e.type==='pointerdown'?12:5)+'deg');
@@ -24,6 +31,7 @@ export default function Lanterns() {
         parent.addEventListener('pointerleave',calm);
         return ()=>{
             visible.disconnect();
+            document.removeEventListener('visibilitychange',sync);
             parent.removeEventListener('pointermove',breeze);
             parent.removeEventListener('pointerdown',breeze);
             parent.removeEventListener('pointerleave',calm);

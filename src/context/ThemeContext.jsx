@@ -14,11 +14,12 @@ function getInitialTheme() {
     try { return readAndMigrateTheme(window.localStorage); } catch { return DEFAULT_THEME; }
 }
 
-export const ThemeProvider = ({ children }) => {
-    const [theme, setThemeState] = useState(getInitialTheme);
+export const ThemeProvider = ({ children, preview }) => {
+    const [theme, setThemeState] = useState(preview || getInitialTheme);
 
     // Keep other open tabs in sync (also normalizing any legacy 'system' value to 'light')
     useEffect(() => {
+        if (preview) return;
         const onStorage = (e) => {
             if (e.key === THEME_STORAGE_KEY) {
                 setThemeState(normalizeTheme(e.newValue));
@@ -26,7 +27,7 @@ export const ThemeProvider = ({ children }) => {
         };
         window.addEventListener('storage', onStorage);
         return () => window.removeEventListener('storage', onStorage);
-    }, []);
+    }, [preview]);
 
     // Apply to <html>
     useLayoutEffect(() => {
@@ -52,12 +53,13 @@ export const ThemeProvider = ({ children }) => {
         } else {
             setThemeState(value);
         }
+        if (preview) return;
         try {
             window.localStorage.setItem(THEME_STORAGE_KEY, value);
         } catch {
             /* storage unavailable: the choice still applies for this visit */
         }
-    }, []);
+    }, [preview]);
 
     const value = useMemo(
         () => ({ theme, resolved: theme, setTheme, themes: THEMES }),

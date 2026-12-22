@@ -255,14 +255,16 @@
 }
 
 .anniversary-ring-outer {
-  stroke-dasharray: 1144;
-  stroke-dashoffset: 1144;
+  --circumference: 1144;
+  stroke-dasharray: var(--circumference);
+  stroke-dashoffset: var(--circumference);
   transition: stroke-dashoffset 1.6s var(--ease);
 }
 
 .anniversary-ring-medallion {
-  stroke-dasharray: 742;
-  stroke-dashoffset: 742;
+  --circumference: 742;
+  stroke-dasharray: var(--circumference);
+  stroke-dashoffset: var(--circumference);
   transition: stroke-dashoffset 1.4s var(--ease) 180ms;
 }
 

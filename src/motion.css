@@ -65,7 +65,7 @@
 @media(prefers-reduced-motion:no-preference) {
   /* Only page titles and section openings have a masked entrance. */
   main :is(.page-title,.department,.story) h1,
-  .reveal.is-visible :is(h2.type-h2,#anniversary-heading) {
+  .reveal.is-visible h2.type-h2:not(:has(.section-line)) {
     animation:read-in .58s var(--ease) backwards;
   }
   @keyframes read-in {
@@ -94,18 +94,118 @@
       from { background-position:100% 0; transform:scaleX(.03); }
       to { background-position:0 0; transform:scaleX(1); }
     }
-    .role-grid figure img,.feature>div:first-child img,.reveal>img {
-      animation:uncover linear backwards; animation-timeline:view(); animation-range:entry 0% entry 80%;
-    }
-    #anniversary .anniversary-stage { animation:dial-arrival linear backwards; animation-timeline:view(); animation-range:entry 0% entry 75%; }
-    @keyframes dial-arrival { from { scale:.96; } to { scale:1; } }
   }
 }
 
-/* Ease the change from the last reading section into the gate. */
+/* The same paper tone runs through the lower edge of the window and the
+   upper edge of the gate, even though the footer has its own dark palette. */
+#root { --paper:rgb(var(--bg)); }
+.window::after {
+  content:""; position:absolute; inset:auto 0 -1px; height:clamp(100px,29svh,320px);
+  z-index:-1; pointer-events:none;
+  background:linear-gradient(transparent, rgb(var(--bg)/.12) 22%,rgb(var(--bg)/.8) 74%,var(--paper) 99%);
+  opacity:0;
+}
+.union-lead { padding-block:clamp(2rem,4.6vw,5rem) clamp(3rem,6vw,6.5rem); }
+.union-lead .frame { gap:clamp(1.5rem,5vw,5rem); }
+.union-lead .type-lead { max-width:52ch; }
+.section-line { display:block; }
+.union-lead h2 { font-size:min(4.7vw,5rem); }
+@media(max-width:850px) {
+  .union-lead .frame { gap:1.15rem; }
+  .union-lead h2 { font-size:clamp(2rem,9.6vw,3.75rem); }
+  .union-lead .section-line { display:inline; }
+}
+#quick-links { padding-bottom:clamp(2rem,4vw,4rem); }
+.home-end .gateway::after {
+  background:linear-gradient(var(--paper) 0%,transparent 32%,transparent 57%,#090f0d66 78%,#090f0d 99%);
+}
+.home-end .gateway .frame { padding-top:clamp(6rem,12vw,13rem); }
+@media(max-width:650px) {
+  .home-end .gateway { height:clamp(250px,74vw,420px); }
+  .home-end .gateway img:not(.wet-pane) {
+    height:100%; bottom:0; left:-12%;
+    mask-image:linear-gradient(black 73%,transparent 100%);
+  }
+  .home-end .gateway .frame { padding-top:clamp(4.6rem,19vw,6.5rem); }
+  .home-end .gateway::after { background:linear-gradient(var(--paper),transparent 24%,transparent 76%,#090f0d); }
+}
+
 @media(prefers-reduced-motion:no-preference) {
+  .reveal.is-visible .section-line { animation:line-in .72s var(--ease) backwards; }
+  .reveal.is-visible .section-line + .section-line { animation-delay:85ms; }
+  @keyframes line-in {
+    from { clip-path:inset(-12% -5% 95%); translate:0 .4em; }
+    to { clip-path:inset(-12% -5% -22%); translate:0; }
+  }
   @supports(animation-timeline:view()) {
-    .home-end .gateway { animation:gate-arrival linear backwards; animation-timeline:view(); animation-range:entry 0% entry 37%; }
-    @keyframes gate-arrival { from { opacity:.45; } }
+    /* One timeline keeps the photograph, weather and paper in register.
+       The anchored controls keep their original hit areas. */
+    .window { view-timeline:--entrance; }
+    .window picture,.window .glass,.window .touch-glass {
+      animation:campus-depth linear both; animation-timeline:--entrance; animation-range:exit 0% exit 100%;
+    }
+    @keyframes campus-depth { to { translate:0 8%; scale:1.06; } }
+    .window::after {
+      animation:turn-page ease-out both; animation-timeline:--entrance; animation-range:exit 0% exit 23%;
+    }
+    @keyframes turn-page { to { opacity:1; } }
+    .window :is(.snow-hero,.lanterns),.window-foot > * {
+      animation:quiet linear both; animation-timeline:--entrance; animation-range:exit 7% exit 74%;
+    }
+    .window-foot > * { animation-range:exit 0% exit 12%; }
+    .scroll-cue { animation-name:retire; }
+    @keyframes retire { to { opacity:0; pointer-events:none; } }
+    .window-foot:focus-within .scroll-cue { background:#151d19; color:ivory; }
+    .window-foot:focus-within > * { animation:none; }
+    @keyframes quiet { to { opacity:0; } }
+    .union-lead .frame { view-timeline:--union; }
+    .union-lead .reveal.is-visible .section-line {
+      animation:line-in linear backwards; animation-timeline:--union; animation-range:entry 0% cover 13%;
+    }
+    .union-lead .reveal.is-visible .section-line + .section-line { animation-range:entry 10% cover 18%; }
+    @media(max-width:850px) {
+      .union-lead .reveal.is-visible h2 {
+        animation:line-in linear backwards; animation-timeline:--union; animation-range:entry 0% cover 12%;
+      }
+      .union-lead .reveal.is-visible h2 .section-line { animation:none; }
+    }
+    /* Open the anniversary from the text margins into a full-width spread. */
+    #anniversary:not(:focus-within) {
+      animation:open-spread ease-out backwards; animation-timeline:view(); animation-range:entry 0% entry 43%;
+    }
+    @keyframes open-spread { from { clip-path:inset(0 var(--gutter)); } to { clip-path:inset(0); } }
+    .union-lead .type-lead,.news-intro p,.story-row p,.event-row .event-date {
+      animation:resolve-copy linear backwards; animation-timeline:view(); animation-range:entry 0% cover 16%;
+    }
+    @keyframes resolve-copy { from { opacity:.55; } }
+    .event-row img,.gallery-spread figure img,.story .zoom img,.role-grid figure img,.feature>div:first-child img,.reveal>img {
+      animation:uncover linear backwards; animation-timeline:view(); animation-range:entry 0% entry 73%;
+    }
+    @keyframes uncover {
+      from { clip-path:inset(0 3% 15% 3%); translate:0 2%; }
+      to { clip-path:inset(0); translate:0; }
+    }
+    .gallery-spread figure:nth-child(even) img { animation-range:entry 8% entry 82%; }
+    .zoom:focus-visible img { animation:none; }
+    /* Separate the scroll-driven assembly from the pointer-driven layers. */
+    .anniversary-stage { view-timeline:--dial; }
+    .anniversary-stage :is(.anniversary-ring-outer,.anniversary-ring-medallion,.anniversary-numeral) {
+      transition:none; animation:trace linear both; animation-timeline:--dial;
+      animation-range:entry 0% entry 55%;
+    }
+    .anniversary-stage .anniversary-ring-medallion { animation-range:entry 10% entry 60%; }
+    .anniversary-stage .anniversary-numeral {
+      animation-name:engrave; animation-range:entry 15% entry 56%;
+    }
+    @keyframes trace { from { stroke-dashoffset:var(--circumference); } to { stroke-dashoffset:0; } }
+    @keyframes engrave {
+      from { opacity:0; transform:scale(.78); clip-path:inset(0 50%); }
+      to { opacity:1; transform:none; clip-path:inset(-30%); }
+    }
+    .gateway .frame {
+      animation:sign-off linear backwards; animation-timeline:view(); animation-range:entry 16% entry 88%;
+    }
+    @keyframes sign-off { from { opacity:0; translate:0 .16em; } }
   }
 }
