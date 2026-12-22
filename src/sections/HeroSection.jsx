@@ -1,3 +1,4 @@
+import { trackEntrance } from '../utils/trackEntrance';
 import { FacebookIcon, LinkedInIcon } from '../components/ui/SocialIcons';
 import { HeroTitle } from '../components/HeroTitle';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
@@ -98,6 +99,11 @@ export const HeroSection = () => {
         return () => { media.removeEventListener('change', connect); reset(); };
     }, [day, seasonal]);
     useEffect(() => { control.current?.pause(paused); }, [paused, ready, day]);
+
+    useEffect(() => {
+        if (paused || (!seasonal && ready)) return;
+        return trackEntrance(image.current);
+    }, [scene, paused, seasonal, ready]);
 
     // Touch and narrow screens keep the static pane. Reveal a patch of the
     // matching photograph on contact without cancelling native pan or zoom.

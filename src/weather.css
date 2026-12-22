@@ -1,3 +1,9 @@
+/* Reserve a sliver of overscan at rest. Pointer tracking lives on the
+   image while scroll depth stays on its picture parent. */
+@media(any-pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .window .campus { transform:scale(1.032); }
+}
+
 /* The snow sits between the photograph and the text. Only a narrow strip
    at the top of an article gets atmosphere. */
 .snow {
@@ -36,8 +42,9 @@
   [data-season=christmas] .morning::before { background:var(--sky),radial-gradient(ellipse 92% 30% at center,#fffdf5e5,#fffdf5a6 49%,transparent),linear-gradient(0deg,#111915db,transparent 18%); }
   [data-season=christmas] .evening::before { background:linear-gradient(#030c19bd,transparent 27%,transparent 72%,#040911c9),radial-gradient(ellipse 85% 36%,#021224cc,#07142788 53%,transparent); }
 }
-@media(orientation:portrait) and (max-width:600px) {
-  [data-season=christmas] .campus { object-position:17% 50%; }
+[data-season=christmas] .campus { object-position:26% 64%; }
+@media(orientation:portrait) {
+  [data-season=christmas] .campus { object-position:17% 62%; }
 }
 @media(prefers-reduced-motion:reduce) { .snow {display:none} }
 
