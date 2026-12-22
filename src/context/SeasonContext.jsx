@@ -15,9 +15,9 @@ function sessionChoice() {
     } catch { return null; }
 }
 
-export function SeasonProvider({ children }) {
+export function SeasonProvider({ children, preview }) {
     const [current, setCurrent] = useState(() => seasonAt().active);
-    const [override, setOverride] = useState(sessionChoice);
+    const [override, setOverride] = useState(preview || sessionChoice);
     const [failed, setFailed] = useState(false);
     const paused = useEffectsPaused();
     const scene = failed ? 'rain' : override || current;
@@ -46,6 +46,7 @@ export function SeasonProvider({ children }) {
     function choose(id) {
         setFailed(false);
         setOverride(id);
+        if (preview) return;
         try {
             if (id) sessionStorage.setItem(sessionKey,id);
             else sessionStorage.removeItem(sessionKey);

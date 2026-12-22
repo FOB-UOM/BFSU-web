@@ -18,21 +18,21 @@ with sync_playwright() as pw:
     word = title.locator('.title-word').last
     bounds = title.bounding_box()
     box = word.bounding_box()
-    before = word.evaluate('w=>getComputedStyle(w).fontVariationSettings')
+    before = word.evaluate('w=>getComputedStyle(w).color')
     word.hover()
     p.wait_for_timeout(500)
-    assert before != word.evaluate('w=>getComputedStyle(w).fontVariationSettings')
+    assert before != word.evaluate('w=>getComputedStyle(w).color')
     assert bounds == title.bounding_box()
     assert box == word.bounding_box()
     p.mouse.move(5,150)
     p.wait_for_timeout(540)
-    assert before == word.evaluate('w=>getComputedStyle(w).fontVariationSettings')
+    assert before == word.evaluate('w=>getComputedStyle(w).color')
     text = title.evaluate("""n=>{ const selection=getSelection();selection.selectAllChildren(n);
         const text=selection.toString();selection.removeAllRanges();return text; }""")
     assert ' '.join(text.split())=='Business Faculty Students’ Union'
     p.emulate_media(reduced_motion='reduce')
     word.hover()
-    assert before == word.evaluate('w=>getComputedStyle(w).fontVariationSettings')
+    assert before == word.evaluate('w=>getComputedStyle(w).color')
     for width in (320,360,390,600,768,820,1023,1024,1100,1280,1440,1920):
         p.set_viewport_size({'width':width,'height':850})
         assert title.evaluate("""n=>{
@@ -63,4 +63,4 @@ with sync_playwright() as pw:
     fresh.close()
     p.close()
     b.close()
-    print('PASS selectable type, optical response, stable layout, reduced motion and tab-scoped season')
+    print('PASS selectable type, hover illumination, stable layout, reduced motion and tab-scoped season')

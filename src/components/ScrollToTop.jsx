@@ -26,7 +26,11 @@ export const ScrollToTop = () => {
         } else if (changed && action !== 'POP') {
             window.scrollTo({ top:0, behavior:'instant' });
         }
-        if (changed && action !== 'POP') document.getElementById('main')?.focus({ preventScroll:true });
+        // A lazy route may finish after the visitor has opened a new menu.
+        // Moving focus out of that disclosure would dismiss it mid-selection.
+        if (changed && action !== 'POP' && !document.querySelector('.masthead [aria-expanded="true"]')) {
+            document.getElementById('main')?.focus({ preventScroll:true });
+        }
         const remember = () => saved.set(key, window.scrollY);
         if (saved.size > 100) saved.delete(saved.keys().next().value);
         remember();

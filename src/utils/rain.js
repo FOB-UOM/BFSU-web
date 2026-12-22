@@ -273,8 +273,8 @@ export function createWindow(canvas, img, onLoss, day = false) {
                     const slow = pressure > .22 || mean > (interval === 15 ? 21 : 36);
                     if (interval === 15 && (mean > 27 || (slow && pixels <= 690000))) interval = 31;
                     sampleTime=samples=lateFrames=0;
-                    if (slow && pixels > 460000) {
-                        budget = Math.max(430000,Math.floor(pixels*(mean > 30 ? .60 : .78)));
+                    if (slow && pixels > 396000) {
+                        budget = Math.max(380000,Math.floor(pixels*(mean > 30 ? .60 : .78)));
                         resize();
                         last=now;
                         frame=requestAnimationFrame(tick);
@@ -318,7 +318,7 @@ export function createWindow(canvas, img, onLoss, day = false) {
     }
     function leave(){ tx=ty=0; previous=null; }
     const bounds=new ResizeObserver(resize);
-    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting; schedule();});
+    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting && entry.intersectionRatio > .09; schedule();},{threshold:[0,.09]});
     bounds.observe(canvas);
     lip?.addEventListener('animationend', locate);
     observer.observe(canvas);

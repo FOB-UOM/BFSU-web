@@ -9,8 +9,9 @@ import './choices.css';
 import './weather.css';
 import './entrance.css';
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-    <React.StrictMode>
-        <App />
-    </React.StrictMode>
-);
+const root = ReactDOM.createRoot(document.getElementById('root'));
+if (import.meta.env.DEV && (location.pathname === '/type-lab' || location.search.includes('study='))) {
+    import('./dev/TypeLab').then(({ TypeLab }) => root.render(<TypeLab />));
+} else {
+    root.render(<React.StrictMode><App /></React.StrictMode>);
+}

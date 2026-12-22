@@ -48,9 +48,9 @@ export function Snow({ area = 'header' }) {
             }
         }
         const observer = new IntersectionObserver(([entry]) => {
-            visible = entry.isIntersecting;
+            visible = entry.isIntersecting && (area !== 'hero' || entry.intersectionRatio > .24);
             update();
-        });
+        }, { threshold: [0,.24] });
         observer.observe(node);
         reduced.addEventListener('change', update);
         document.addEventListener('visibilitychange', update);

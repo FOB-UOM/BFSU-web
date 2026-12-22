@@ -1,3 +1,4 @@
+import { FacebookIcon, LinkedInIcon } from '../components/ui/SocialIcons';
 import { HeroTitle } from '../components/HeroTitle';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { labels } from '../data/seasons';
@@ -22,6 +23,28 @@ const localTime = new Intl.DateTimeFormat('en-GB', {
 
 const portrait = '(orientation: portrait) and (max-width: 759px), (orientation: portrait) and (hover: none), (orientation: portrait) and (prefers-reduced-motion: reduce)';
 const staticPane = '(prefers-reduced-motion: reduce), (hover: none), (max-width: 759px)';
+
+// Offset within the link, so the target and focus outline never move.
+function attract(event) {
+    if (event.pointerType !== 'mouse') return;
+    const link = event.currentTarget;
+    link.style.setProperty('--x', (event.nativeEvent.offsetX - 23) * .15 + 'px');
+    link.style.setProperty('--y', (event.nativeEvent.offsetY - 23) * .15 + 'px');
+}
+
+function UnionProfiles() {
+    const { facebook, linkedin } = siteConfig.social;
+    return (
+        <div className="hero-socials">
+            {[[facebook, FacebookIcon], [linkedin, LinkedInIcon]].map(([account, Icon]) => (
+                <a key={account.url} href={account.url} target="_blank" rel="noopener noreferrer"
+                    aria-label={`BFSU on ${account.label} (opens in a new tab)`} onPointerMove={attract}>
+                    <Icon size={29} />
+                </a>
+            ))}
+        </div>
+    );
+}
 
 function CampusTime() {
     const [time, setTime] = useState(() => localTime.format(Date.now()));
@@ -125,6 +148,7 @@ export const HeroSection = () => {
                 <p>{siteConfig.university}</p>
                 <HeroTitle />
                 <Link className="discover liquid" {...glassEvents} to="/about">Explore our union <ArrowRight size={19} aria-hidden="true" /></Link>
+                <UnionProfiles />
             </div>
             <div className="window-foot">
                 <CampusTime />

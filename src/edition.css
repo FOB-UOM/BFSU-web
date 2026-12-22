@@ -20,8 +20,7 @@ main p { text-wrap:pretty; }
 .action { border-radius:3px; font-size:.96rem; line-height:1.3; min-height:46px; height:auto; padding:.9rem 1.45rem; }
 .action-ghost { border-radius:0; padding:.6rem 0; border-bottom:1px solid currentColor; min-height:42px; }
 .action-ghost:hover { transform:none; }
-.union-lead { padding-block:var(--space); }
-.union-lead .frame { display:grid; grid-template-columns:1fr 1.35fr; align-items:start; gap:7vw; }
+.union-lead .frame { display:grid; grid-template-columns:1fr 1.35fr; align-items:start; }
 .union-lead .type-lead { margin:0; }
 figcaption { margin-top:.9rem; font-size:.85rem; color:rgb(var(--muted)); }
 #anniversary { background:#181f1b; }
@@ -31,7 +30,7 @@ figcaption { margin-top:.9rem; font-size:.85rem; color:rgb(var(--muted)); }
 .welcome-overlay--exiting { transform:translateY(-100%); opacity:1; }
 .welcome-overlay { transition:transform .4s cubic-bezier(.7,0,.25,1); }
 @media(max-width:850px) {
-  .union-lead .frame { grid-template-columns:1fr; gap:3rem; }
+  .union-lead .frame { grid-template-columns:1fr; }
   .page-title .type-h1 { font-size:clamp(2.4rem,10.5vw,4.75rem); }
 }
 
@@ -152,12 +151,10 @@ body:has(dialog[open]) { overflow:hidden; }
 @media(prefers-reduced-motion:no-preference) {
   .viewer[open] { animation:rise .28s var(--ease); }
   @supports (animation-timeline: view()) {
-    .gallery-spread figure img,.story .zoom img { animation:uncover linear backwards; animation-timeline:view(); animation-range:entry 0% entry 90%; }
     .story::before { content:''; position:fixed; z-index:51; inset:0 0 auto; height:3px; background:rgb(var(--gold-text)); transform-origin:left; animation:reading linear both; animation-timeline:scroll(); }
   }
 }
 @keyframes reading { from { transform:scaleX(0) } to { transform:scaleX(1) } }
-@keyframes uncover { from { clip-path:inset(0 0 9%); translate:0 2%; } to { clip-path:inset(0); } }
 /* Site directory */
 .colophon { background:#151d19; color:rgb(var(--ink)); padding-block:clamp(3rem,6vw,7rem) 2rem; }
 .footer-title,.imprint { display:flex; align-items:center; justify-content:space-between; gap:2rem; }
