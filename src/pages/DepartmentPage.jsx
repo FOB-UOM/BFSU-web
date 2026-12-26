@@ -225,7 +225,7 @@ export const DepartmentPage = () => {
                                     Career pathways
                                 </p>
                                 <p className="mt-2 text-sm text-bfsu-muted">
-                                    Explore typical graduate roles and current vacancies for {d.specialization.name} ({d.specialization.code}) students.
+                                    Explore common roles, practical skills and further study for {d.specialization.name} ({d.specialization.code}) students.
                                 </p>
                                 <div className="mt-4">
                                     <Button to={`/careers?track=${d.specialization.code}`} variant="secondary" size="sm" arrow>

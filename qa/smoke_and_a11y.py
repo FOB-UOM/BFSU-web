@@ -47,7 +47,7 @@ with sync_playwright() as p:
                 pg.goto(BASE + r)
                 pg.locator('main h1').first.wait_for()
                 assert pg.evaluate("document.documentElement.classList.contains('dark')") == (theme == 'dark')
-                if r in ('/news', '/events', '/careers', '/resources'):
+                if r in ('/news', '/events', '/resources'):
                     pg.locator('.choice-trigger[aria-busy]').first.wait_for(state='detached')
                 if r != '/nope':
                     assert 'Error 404' not in pg.locator('main').inner_text(), r

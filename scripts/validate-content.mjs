@@ -26,7 +26,7 @@ const { resources, intakeOptions, departmentOptions, groupLabels } = await load(
 const { timeline, faculty } = await load('src/data/facultyData.js');
 const { committeeData } = await load('src/data/committeeData.js');
 const { siteConfig } = await load('src/data/siteConfig.js');
-const careers = JSON.parse(fs.readFileSync(path.join(root, 'src/data/careerOpportunities.json'), 'utf8'));
+const { careerPathways } = await load('src/data/careerPathwaysData.js');
 
 const DEPTS = ['Faculty-wide', 'DS', 'IM', 'MOT'];
 const slugs = { news: new Set(), events: new Set() };
@@ -93,28 +93,13 @@ for (const r of resources) {
 }
 
 // ── careers ──
-const ids = new Set();
-const trackCodes = new Set(careers.tracks.map((t) => t.code));
-const TYPES = ['Internship', 'Management Trainee', 'Graduate / Entry-Level'];
-for (const [list, label] of [[careers.fixedDeadlineOpportunities, 'fixed'], [careers.rollingOpportunities, 'rolling'], [careers.scholarshipsAndFellowships, 'scholarship']]) {
-    for (const o of list) {
-        const id = `career:${o.id}`;
-        if (ids.has(o.id)) err(`${id} duplicate id`);
-        ids.add(o.id);
-        if (!o.title) err(`${id} missing title`);
-        if (!https(o.applicationUrl)) err(`${id} applicationUrl must be https`);
-        if (o.officialPortalUrl && !https(o.officialPortalUrl)) err(`${id} officialPortalUrl must be https`);
-        if (!isDay(o.verifiedDate)) err(`${id} verifiedDate must be YYYY-MM-DD`);
-        if (o.closingDate != null && !isDay(o.closingDate)) err(`${id} closingDate must be YYYY-MM-DD or null`);
-        if (label === 'fixed' && !o.closingDate) err(`${id} fixed listing needs a closingDate`);
-        for (const t of o.tracks || []) if (!trackCodes.has(t)) err(`${id} unknown track ${t}`);
-        if (label !== 'scholarship' && !TYPES.includes(o.type)) err(`${id} type must be one of ${TYPES.join(' | ')}`);
-        if (/lecturer|professor|academic staff|non-academic/i.test(o.title)) err(`${id} looks like university staff recruitment (not allowed in Career Hub)`);
-        if (o.closingDate && o.verifiedDate && o.closingDate < o.verifiedDate) warn(`${id} already closed when verified`);
-    }
+for (const d of departments) {
+    const paths = careerPathways.filter(p => p.deptSlug === d.slug && p.code === d.specialization.code);
+    if (paths.length !== 1 || !d.postgraduate?.length) err('Missing or duplicate career guidance for ' + d.slug);
 }
-for (const r of careers.permanentCareerResources) if (!https(r.url)) err(`career resource "${r.name}": URL must be https`);
-if (!isDay(careers.lastVerifiedDate)) err('careers.lastVerifiedDate invalid');
+for (const p of careerPathways) {
+    if (!p.skills || !p.qualification || !p.project || !p.roles.length || !p.sectors.length) err('Incomplete guidance for ' + p.code);
+}
 
 // ── committee / config / prohibited assets ──
 if (committeeData.current?.poster && !fileOk(committeeData.current.poster)) err('current committee poster file not found');
@@ -131,4 +116,4 @@ if (fs.existsSync(path.join(root, 'public/images/faculty.webp'))) err('public/im
 
 if (warnings.length) console.warn('⚠ Items to confirm:\n - ' + warnings.join('\n - ') + '\n');
 if (errors.length) { console.error('✗ Content problems:\n - ' + errors.join('\n - ')); process.exit(1); }
-console.log(`✓ Content OK (${newsData.length} news, ${eventsData.length} events, ${departments.length} departments, ${societies.length} societies, ${resources.length} resources, ${careers.fixedDeadlineOpportunities.length + careers.rollingOpportunities.length} career listings)`);
+console.log(`✓ Content OK (${newsData.length} news, ${eventsData.length} events, ${departments.length} departments, ${societies.length} societies, ${resources.length} resources, ${careerPathways.length} career pathways)`);

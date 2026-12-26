@@ -11,7 +11,7 @@ with sync_playwright() as p:
         page = browser.new_page(viewport=dict(width=width, height=height), has_touch=width < 900,
                                 color_scheme=theme, reduced_motion="reduce")
         page.add_init_script(f"localStorage.setItem('bfsu-theme','{theme}')")
-        for route, count in [("/news", 4), ("/events", 4), ("/resources", 3), ("/careers", 1)]:
+        for route, count in [("/news", 4), ("/events", 4), ("/resources", 3)]:
             page.goto(base + route)
             controls = page.get_by_role("combobox")
             controls.nth(count - 1).wait_for()

@@ -10,7 +10,7 @@ All content is plain files in `src/data/`. After any edit run **`npm run validat
 | Department details (heads, minors, PG programmes, links) | `departmentsData.js` |
 | Societies, logos, social links, partner clubs | `societiesData.js` |
 | Handbooks, curricula, tools, counsellors | `resourcesData.js` |
-| Jobs, internships, scholarships, employer portals | `careerOpportunities.json` |
+| Graduate pathways, skills and professional qualifications | `careerPathwaysData.js` |
 | Committee poster | `committeeData.js` |
 | Nav / footer / quick links | `linksData.js` |
 
@@ -33,19 +33,8 @@ Have the second reader check the wording, source, consent and image licence. Mar
 ## 3. Anniversary
 `siteConfig.anniversary`. The verified date (8 Feb 2027) already drives the countdown. When the celebration date is official, set `celebrationDate: "14 March 2027"` (free text). `enabled: false` hides the band, pill and footer chip.
 
-## 4. Career Hub (weekly, 10 minutes)
-Each listing has a `closingDate` (`YYYY-MM-DD`, Sri Lanka calendar day) and `verifiedDate`. **You do not need to remove expired jobs**: they hide themselves the day after closing. To add one, copy a listing in `fixedDeadlineOpportunities`:
-```json
-{ "id": "company-role-2026-12", "title": "Intern – Data Analytics", "employer": "Company PLC",
-  "type": "Internship", "tracks": ["BA"], "location": "Colombo", "workMode": "On-site",
-  "eligibility": "One line copied from the advert", "closingDate": "2026-12-30",
-  "applicationUrl": "https://…", "sourcePortal": "Company careers", "verifiedDate": "2026-12-10" }
-```
-- `type` must be `Internship`, `Management Trainee` or `Graduate / Entry-Level`; `tracks` any of `BA`, `BPM`, `FSM`.
-- Open the advert, check it is live and the closing date, **then** write `verifiedDate`. Never list an advert you could not open.
-- No fixed deadline? Put it in `rollingOpportunities` with `closingDate: null`. It hides itself 14 days after `verifiedDate`, so re-check weekly and update the date.
-- Scholarships go in `scholarshipsAndFellowships`; permanent employer portals in `permanentCareerResources` (always visible).
-- Remove very old entries every month to keep the file tidy.
+## 4. Career guidance
+Use lasting examples of graduate work. Keep study options in the corresponding department record. Do not add recruitment advertisements, applications or employer portals. Historical workshops and fairs belong in events.
 
 ## 5. Resources
 Add an entry to `resources` with `group`, `departments` (`["all"]` or `["ds"]`…) and `intakes` (`["all"]`, `["2025+"]`…). When the faculty publishes a new curriculum or handbook, **add** a new entry and keep the old one for older intakes.

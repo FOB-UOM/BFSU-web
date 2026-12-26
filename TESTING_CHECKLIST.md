@@ -12,10 +12,8 @@
 - [ ] Hero text and navbar readable over the photo in Light mode
 
 ## Careers
-- [ ] Each Apply link opens the employer page in a new tab
-- [ ] Temporarily set a `closingDate` to yesterday: listing disappears after reload
-- [ ] Track and type filters change the count; Clear filters works; URL keeps the filter
-- [ ] With every dated listing expired, the empty state and permanent portals remain
+- [ ] BA, BPM and FSM links show the corresponding roles, skills and study options.
+- [ ] Careers and the homepage contain no recruitment or application links.
 
 ## News / events / resources
 - [ ] Department, society, category and year filters combine correctly and announce the result count
