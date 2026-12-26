@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { lifeFrames } from '../src/data/life.js';
 import { societies } from '../src/data/societiesData.js';
 import { leadership } from '../src/data/leadership.js';
+import { siteConfig } from '../src/data/siteConfig.js';
 import { getEvents, getEventBySlug } from '../src/utils/content.js';
 
 test('the twelve reserved prints stay within the composition and reference published events', () => {
@@ -41,4 +42,32 @@ test('Abhimanthra keeps the original slug and the supplied external viewing link
     const event = getEventBySlug('abhimantra-2026');
     assert.equal(event.society, 'BPMSS');
     assert.equal(event.aftermovie, 'https://drive.google.com/file/d/1KxsYzYqMDcMbpw8Tqw0nTifkP2F2PUtc/view?usp=sharing');
+});
+
+test('2026 society appointments use the separate board and member announcements', () => {
+    for (const [id, expected] of Object.entries({ soba: 12, fss: 14, bpmss: 8 })) {
+        const record = leadership[id].find(term => term.label.includes('2026') && !term.label.includes('2025'));
+        assert.equal(new Set(record.members.map(m => m.name)).size, expected);
+        for (const role of ['President', 'Vice President', 'Secretary', 'Assistant Secretary']) {
+            assert.equal(record.members.filter(member => member.role === role).length, 1);
+        }
+        assert.ok(record.members.some(member => member.role.includes('Treasurer')));
+    }
+});
+
+test('SOBHA has both verified recordings and each recording has a descriptive source', () => {
+    const sobha = getEventBySlug('sobha-26');
+    assert.equal(sobha.society, 'SOBA');
+    assert.deepEqual(sobha.youtubeIds, ['NnEjv0584XM', 'xS_JkaRCdCg']);
+    for (const event of getEvents()) {
+        for (const id of event.youtubeIds || []) {
+            assert.ok(event.sources.some(s => s.url === 'https://www.youtube.com/watch?v=' + id && s.label));
+        }
+    }
+});
+
+test('the contribution notice has a single switch, the approved form and both poster sizes', () => {
+    assert.equal(typeof siteConfig.developmentNotice, 'boolean');
+    assert.equal(siteConfig.contributionForm, 'https://forms.gle/BWoWNeE9YsjeSkKM9');
+    for (const size of ['', '-small']) assert.ok(existsSync('public/images/contribute' + size + '.webp'));
 });

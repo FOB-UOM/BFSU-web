@@ -9,8 +9,8 @@ export function Atmosphere() {
         if (paused) return;
         const el = layer.current;
         let frame = 0;
-        function move({ clientX, clientY, pointerType }) {
-            if (!pointer.matches || frame || pointerType === 'touch') return;
+        function move({ clientX, clientY, pointerType, target }) {
+            if (!pointer.matches || frame || pointerType === 'touch' || target.closest?.('.window, .life')) return;
             frame = requestAnimationFrame(() => {
                 frame = 0;
                 el.style.transform = 'translate(' + (clientX / innerWidth - .5) * 16 + '%, ' + (clientY / innerHeight - .5) * 10 + '%)';

@@ -43,7 +43,8 @@ export const AnniversaryArtwork = () => {
         const sync = () => { el.dataset.playing = String(visible && !document.hidden); };
         const io = new IntersectionObserver(
             ([entry]) => {
-                visible = entry.isIntersecting;
+                // Stop the orbits when only the edge remains above the touch gallery.
+                visible = entry.isIntersecting && entry.intersectionRatio >= .2;
                 sync();
                 // Draw the crest once. Only pause the continuous orbits on exit.
                 if (entry.intersectionRatio >= .2) setInView(true);

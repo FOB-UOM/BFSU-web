@@ -10,7 +10,7 @@
 .life-heading { flex-wrap:wrap; gap:.35rem 1rem; margin-bottom:clamp(1rem,3vh,2.75rem); }
 main .life h2 { font-size:clamp(2.6rem,6.1vw,6.8rem); line-height:1; letter-spacing:-.055em; }
 .life-link { min-height:44px; gap:1rem; border-bottom:1px solid currentColor; color:rgb(var(--gold-text)); }
-.life-window { overflow-x:auto; scroll-padding-inline:var(--edge); scrollbar-width:thin; scrollbar-color:rgb(var(--muted)) transparent; }
+.life-window { contain:layout paint; overflow-x:auto; scroll-padding-inline:var(--edge); scrollbar-width:thin; scrollbar-color:rgb(var(--muted)) transparent; }
 .life-window:focus-visible { outline-offset:-3px; }
 .life-track {
   position:relative;
@@ -79,10 +79,14 @@ button.life-print { cursor:zoom-in; }
     .life-stage {
       position:sticky; top:0; height:100svh; display:flex; flex-direction:column;
       justify-content:center; padding-block:clamp(70px,10svh,110px) 1rem;
+      /* Give the sticky spread an opaque backing. The compositor can skip
+         the full-window illumination while the photographs cross it. */
+      contain:paint;
+      background:rgb(var(--bg));
     }
     main .life h2 { font-size:min(6.1vw,9svh); }
     .life-heading { margin-bottom:1svh; }
-    .life-window { overflow:clip; flex:none; contain:layout paint; }
+    .life-window { overflow:clip; flex:none; }
     .life-track { animation:life-travel linear both; }
     .life-print:nth-child(3n+2), .life-print:nth-child(4n) { animation:life-depth linear both; }
     .life-paper .life-wide { inset-inline:-5%; animation:life-pan linear both; }
