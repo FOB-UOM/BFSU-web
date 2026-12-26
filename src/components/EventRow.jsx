@@ -1,3 +1,4 @@
+import { SocietyLink } from './SocietyLink';
 import React from 'react';
 import { ArchiveImage } from './ArchiveImage';
 import { Link } from 'react-router-dom';
@@ -37,10 +38,10 @@ export const EventRow = ({ event, deferCover = false }) => {
                         {upcoming ? 'Upcoming' : event.status === 'archive' ? 'Archive' : 'Completed'}
                     </span>
                     {dateText && <span className="text-bfsu-muted">{dateText}</span>}
-                    {event.society && <span className="text-bfsu-muted">{event.society}</span>}
+                    {event.society && <SocietyLink code={event.society} />}
                 </div>
                 <h3 lang={langOf(event.title)} className="text-xl font-semibold leading-snug text-bfsu-ink sm:text-2xl">
-                    <Link to={`/events/${event.slug}`} className="after:absolute after:inset-0 after:content-['']">
+                    <Link to={`/events/${event.slug}`} className="after:absolute after:inset-0 after:z-[1] after:content-['']">
                         {event.title}
                     </Link>
                 </h3>

@@ -8,7 +8,7 @@
   --btn: 34 30 23;
 }
 .dark, .scope-dark {
-  --bg: 10 10 9;
+  --bg: 8 8 7;
   --bg-subtle: 19 18 16;
   --surface-solid: 28 26 23;
   --ink: 249 246 237;
@@ -22,15 +22,23 @@
 #root { isolation:isolate; }
 .atmosphere {
   position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
-  background:linear-gradient(118deg,rgb(var(--radiance)/.045),transparent 48%,rgb(var(--radiance)/.022));
+  background:
+    radial-gradient(ellipse 72% 66% at 96% -9%,rgb(var(--radiance)/.17),transparent),
+    radial-gradient(ellipse 52% 76% at -12% 91%,rgb(var(--radiance)/.13),transparent),
+    linear-gradient(127deg,transparent 30%,rgb(var(--radiance)/.03) 59%,transparent 81%);
 }
+/* Two overlapping reflections, feathered to zero before every edge.
+   Cursor movement transforms the painted surface. Scroll uses translate
+   independently, so it never restarts the pointer transition. */
 .atmosphere div {
-  position:absolute; inset:-20%;
-  background:radial-gradient(ellipse 48% 50% at 75% 15%,rgb(var(--radiance)/.115),transparent 98%),
-             radial-gradient(ellipse 38% 54% at 12% 87%,rgb(var(--radiance)/.065),transparent 98%);
+  position:absolute; inset:0;
+  transform:translate3d(18%,-16%,0);
+  background:
+    radial-gradient(ellipse 40% 32% at 56% 43%,rgb(var(--radiance)/.146),rgb(var(--radiance)/.065) 46%,transparent),
+    radial-gradient(ellipse 36% 35% at 38% 61%,rgb(var(--radiance)/.082),transparent);
 }
 .atmosphere::after {
-  content:''; position:absolute; inset:0; opacity:.028;
+  content:''; position:absolute; inset:0; opacity:.042;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0h144v144H0z' filter='url(%23n)' opacity='.88'/%3E%3C/svg%3E");
 }
 /* On touch screens let light travel with the paper. This avoids a separate
@@ -38,16 +46,21 @@
 @media (pointer:coarse) {
   .atmosphere { display:none; }
   main {
-    background-image:radial-gradient(ellipse 85% 42% at 95% 46%,rgb(var(--radiance)/.105),transparent),
-                     radial-gradient(ellipse 90% 28% at 0% 65%,rgb(var(--radiance)/.065),transparent);
+    background-image:radial-gradient(ellipse 85% 42% at 95% 46%,rgb(var(--radiance)/.18),transparent),
+                     radial-gradient(ellipse 90% 28% at 0% 65%,rgb(var(--radiance)/.11),transparent);
     background-size:100% 160svh;
   }
 }
 @media (prefers-reduced-motion:no-preference) and (pointer:fine) {
-  .atmosphere[data-static=false] div { transition:transform 1.7s ease-out; }
+  .atmosphere[data-static=false] div { transition:transform .85s cubic-bezier(.2,.55,.25,1); }
   @supports (animation-timeline:scroll()) {
     .atmosphere[data-static=false] div { animation:daylight linear both; animation-timeline:scroll(root); }
-    @keyframes daylight { from { translate:-4% 0; } to { translate:5% 12%; } }
+    @keyframes daylight {
+      from { translate:0 10%; }
+      32% { translate:-10% -13%; }
+      69% { translate:5% 14%; }
+      to { translate:-6% -10%; }
+    }
   }
 }
 .masthead.over-window.past-hero-top::before { background:rgb(var(--bg)); backdrop-filter:none; }
@@ -56,7 +69,7 @@
 #anniversary {
   background:linear-gradient(108deg,#15130f 0%,#0d0c09 78%,#100f0d);
 }
-.dark #anniversary { background:linear-gradient(175deg,#15130eaa,transparent 96%); }
+.dark #anniversary { background:linear-gradient(180deg,#0d0c09,transparent 38%); }
 .life { border-color:var(--line); }
 .life .cedar { --wash:89 110 102; }
 .life .honey { --wash:177 140 82; }

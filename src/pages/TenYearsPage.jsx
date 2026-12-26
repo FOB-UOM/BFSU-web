@@ -62,7 +62,7 @@ export const TenYearsPage = () => {
                 </Container>
             </section>
 
-            <section className="border-t border-bfsu-line bg-bfsu-subtle/50 py-16 sm:py-24">
+            <section className="border-t border-bfsu-line py-16 sm:py-24">
                 <Container>
                     <Reveal className="mb-8"><Typography variant="h2">Four Deans in ten years</Typography></Reveal>
                     <ol className="border-t border-bfsu-line">

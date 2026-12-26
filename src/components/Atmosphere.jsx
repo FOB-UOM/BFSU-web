@@ -9,11 +9,15 @@ export function Atmosphere() {
         if (paused) return;
         const el = layer.current;
         let frame = 0;
+        let x, y;
         function move({ clientX, clientY, pointerType, target }) {
-            if (!pointer.matches || frame || pointerType === 'touch' || target.closest?.('.window, .life')) return;
+            if (!pointer.matches || pointerType === 'touch' || target.closest?.('.window, .colophon, dialog')) return;
+            x = clientX;
+            y = clientY;
+            if (frame) return;
             frame = requestAnimationFrame(() => {
                 frame = 0;
-                el.style.transform = 'translate(' + (clientX / innerWidth - .5) * 16 + '%, ' + (clientY / innerHeight - .5) * 10 + '%)';
+                el.style.transform = `translate3d(${(x / innerWidth - .5) * 80}%, ${(y / innerHeight - .5) * 64}%, 0)`;
             });
         }
         window.addEventListener('pointermove', move, { passive: true });

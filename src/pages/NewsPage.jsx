@@ -1,3 +1,4 @@
+import { SocietyLink } from '../components/SocietyLink';
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Container } from '../components/ui/Container';
@@ -20,10 +21,11 @@ const Featured = ({ item }) => (
         <div className="flex flex-col justify-center p-6 sm:p-10">
             <div className="mb-3 flex flex-wrap items-center gap-3 text-xs font-semibold">
                 <span className="text-bfsu-gold-text">{item.category}</span>
+                {item.society && <SocietyLink code={item.society} />}
                 {(item.dateLabel || newsDate(item)) && <span className="text-bfsu-muted">{item.dateLabel || formatDate(newsDate(item))}</span>}
             </div>
             <h2 lang={langOf(item.title)} className="text-2xl font-bold leading-tight text-bfsu-ink sm:text-3xl">
-                <Link to={`/news/${item.slug}`} className="after:absolute after:inset-0 after:content-['']">{item.title}</Link>
+                <Link to={`/news/${item.slug}`} className="after:absolute after:inset-0 after:z-[1] after:content-['']">{item.title}</Link>
             </h2>
             <p className="mt-4 text-bfsu-muted">{item.summary}</p>
             <span aria-hidden="true" className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-bfsu-gold-text">Read full notice</span>

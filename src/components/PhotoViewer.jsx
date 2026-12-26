@@ -4,6 +4,7 @@ import { photos } from '../data/galleryData';
 
 /** Native modal traps focus and restores it to the thumbnail on Escape. */
 export function PhotoViewer({ images, title, children, details }) {
+    const touch = useRef(null);
     const dialog = useRef(null);
     const [index, setIndex] = useState(null);
     const selected = index === null ? null : images[index];
@@ -28,7 +29,18 @@ export function PhotoViewer({ images, title, children, details }) {
                 }}>
                 <button type="button" aria-label="Close viewer" onClick={() => dialog.current.close()}><X /></button>
                 {selected && <>
-                    <img key={src} src={src} alt={current?.alt || title} />
+                    <img key={src} src={src} alt={current?.alt || title}
+                        className={current?.portrait ? 'viewer-portrait' : undefined}
+                        onTouchStart={e => { touch.current = e.touches.length === 1 ? e.touches[0] : null; }}
+                        onTouchCancel={() => { touch.current = null; }}
+                        onTouchEnd={e => {
+                            const start = touch.current;
+                            touch.current = null;
+                            if (!start || images.length < 2) return;
+                            const end = e.changedTouches[0];
+                            const dx = end.clientX - start.clientX;
+                            if (Math.abs(dx) > Math.max(48, Math.abs(end.clientY - start.clientY) * 1.5)) move(dx < 0 ? 1 : -1);
+                        }} />
                     <div className="viewer-controls">
                         {images.length > 1 && <button type="button" aria-label="Previous image" onClick={() => move(-1)}><ArrowLeft /></button>}
                         <p aria-live="polite">{index+1} / {images.length}, {current?.caption || current?.credit || title}</p>

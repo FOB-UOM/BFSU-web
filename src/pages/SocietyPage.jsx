@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowLeft, ChevronDown } from 'lucide-react';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Container } from '../components/ui/Container';
 import { OrgMark } from '../components/ui/OrgMark';
@@ -30,6 +31,17 @@ const union = [{
     ],
 }];
 
+function Channels({ org }) {
+    const [expanded, setExpanded] = useState(false);
+    return <div className="society-channels">
+        <button type="button" aria-expanded={expanded} aria-controls="official-links"
+            onClick={() => setExpanded(!expanded)}>
+            Official links <ChevronDown size={16} aria-hidden />
+        </button>
+        <div id="official-links"><Links org={org} /></div>
+    </div>;
+}
+
 function Profile({ org }) {
     usePageMeta({ title: org.name, description: org.description });
     const events = getEvents().filter(event => event.society === org.shortName);
@@ -45,10 +57,12 @@ function Profile({ org }) {
         posters: review[term.label]?.posters || term.posters,
     })) : terms;
     return <>
-        <PageHeader title={org.name} lead={org.description}
-            media={<OrgMark name={org.name} short={org.shortName} logo={org.logo} size="lg" className="mt-7 min-[950px]:mx-auto min-[950px]:mt-0" />}>
+        <PageHeader mediaFirst className="society-intro" title={org.name} lead={org.description}
+            media={<Link className="society-entry" to={'/societies/' + org.id + '#leadership'} aria-label={'Meet the ' + org.shortName + ' committee'}>
+                <OrgMark name={org.name} short={org.shortName} logo={org.logo} size="lg" />
+            </Link>}>
             {(org.website || org.contactEmail || Object.values(org.socials).some(Boolean)) &&
-                <div className="mt-6"><Links org={org} /></div>}
+                <Channels key={org.id} org={org} />}
         </PageHeader>
         <Container className="pb-24">
             {records?.length > 0 && <Leadership records={records} review={Boolean(review)} />}

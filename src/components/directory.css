@@ -1,0 +1,41 @@
+/* Shared by About and society profiles. Keep incomplete rows centred. */
+.directory {
+  display:flex; flex-wrap:wrap; justify-content:center;
+  row-gap:clamp(1.2rem,2.8svh,2.5rem);
+}
+.directory li {
+  flex:0 0 calc(100% / var(--columns,6) - .01px);
+  min-width:0; padding-inline:.35rem; text-align:center;
+}
+.directory button {
+  display:flex; align-items:center; flex-direction:column;
+  width:100%; text-align:center; cursor:zoom-in;
+}
+.directory :is(.office-photo,.portrait-window) {
+  display:block; aspect-ratio:116/128; overflow:hidden; border-radius:3px;
+  width:min(92%,clamp(5.5rem,12.5svh,7.25rem));
+  background:rgb(var(--bg-subtle)); margin-bottom:.65rem;
+}
+.directory img { width:100%; height:100%; object-fit:cover; }
+.directory :is(strong,.member-name) {
+  display:block; font:450 clamp(1.05rem,1.32vw,1.25rem)/1.17 var(--display);
+  overflow-wrap:anywhere; text-wrap:balance;
+}
+.directory :is(strong,.member-name)[lang=si] { font:400 1rem/1.6 'Noto Sans Sinhala',sans-serif; }
+.directory :is(small,.office) {
+  display:block; margin-top:.22rem; color:rgb(var(--gold-text));
+  font-size:clamp(.875rem,1vw,.96rem); line-height:1.3; text-wrap:balance;
+}
+.viewer img.viewer-portrait { width:min(46vw,12rem); }
+.viewer img { touch-action:pan-y pinch-zoom; }
+@media (prefers-reduced-motion:no-preference) {
+  .directory img { transition:transform .48s var(--ease); }
+  .directory button:is(:hover,:focus-visible) img { transform:scale(1.055); }
+}
+@media (max-width:1150px) { .directory li { --columns:4; } }
+@media (max-width:760px) { .directory li { --columns:3; } }
+@media (max-width:560px) {
+  .directory li { --columns:2; }
+  .directory { margin-inline:-.4rem; row-gap:1.6rem; }
+  .directory :is(.office-photo,.portrait-window) { width:min(25vw,6.3rem); }
+}

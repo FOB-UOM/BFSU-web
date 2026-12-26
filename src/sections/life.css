@@ -82,7 +82,9 @@ button.life-print { cursor:zoom-in; }
       /* Give the sticky spread an opaque backing. The compositor can skip
          the full-window illumination while the photographs cross it. */
       contain:paint;
-      background:rgb(var(--bg));
+      background:radial-gradient(ellipse 68% 61% at 86% 29%,rgb(var(--radiance)/.12),transparent),
+                 radial-gradient(ellipse 66% 70% at 4% 89%,rgb(var(--radiance)/.085),transparent),
+                 rgb(var(--bg));
     }
     main .life h2 { font-size:min(6.1vw,9svh); }
     .life-heading { margin-bottom:1svh; }

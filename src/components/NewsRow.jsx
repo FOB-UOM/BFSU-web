@@ -1,3 +1,4 @@
+import { SocietyLink } from './SocietyLink';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { formatDate, langOf } from '../utils/format';
@@ -11,12 +12,12 @@ export const NewsRow = ({ item, compact = false }) => {
                 <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold">
                     <span className=" text-bfsu-gold-text">{item.category}</span>
                     {date && <span className="text-bfsu-muted">{date}</span>}
-                    {item.society && <span className="text-bfsu-muted">{item.society}</span>}
+                    {item.society && <SocietyLink code={item.society} />}
                 </div>
                 <h3 lang={langOf(item.title)} className={`font-semibold leading-snug text-bfsu-ink ${compact ? 'text-lg' : 'text-xl sm:text-2xl'}`}>
                     <Link
                         to={`/news/${item.slug}`}
-                        className="after:absolute after:inset-0 after:content-[''] focus-visible:after:rounded-lg"
+                        className="after:absolute after:inset-0 after:z-[1] after:content-[''] focus-visible:after:rounded-lg"
                     >
                         {item.title}
                     </Link>

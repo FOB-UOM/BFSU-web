@@ -71,7 +71,7 @@ function focusPrint(e) {
 
 export function LifeSection() {
     return (
-        <section className="life" aria-labelledby="life-title">
+        <section id="life" className="life" aria-labelledby="life-title">
             <div className="life-stage">
                 <div className="frame life-heading">
                     <h2 id="life-title"><em>Life</em> at BFSU</h2>

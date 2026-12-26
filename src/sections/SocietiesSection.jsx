@@ -7,13 +7,13 @@ import { OrgMark } from '../components/ui/OrgMark';
 import { societies } from '../data/societiesData';
 
 export const SocietiesSection = () => (
-    <section aria-labelledby="soc-heading" className="border-y border-bfsu-line bg-bfsu-subtle/50 py-16 sm:py-24">
+    <section aria-labelledby="soc-heading" className="border-y border-bfsu-line py-16 sm:py-24">
         <Container>
             <SectionHead id="soc-heading" title="Student societies" lead="Each department has a student society. Find out what they organise and how to get involved." to="/societies" linkLabel="Meet the societies" />
             <div className="grid gap-x-10 gap-y-2 md:grid-cols-2">
                 {societies.map((s, i) => (
                     <Reveal key={s.id} delay={(i % 2) * 70}>
-                        <Link to={`/societies/${s.id}`} className="group flex items-start gap-5 border-b border-bfsu-line py-6 max-sm:flex-col">
+                        <Link to={`/societies/${s.id}`} className="society-entry group flex items-start gap-5 border-b border-bfsu-line py-6 max-sm:flex-col">
                             <OrgMark name={s.name} short={s.shortName} logo={s.logo} />
                             <span className="min-w-0">
                                 <span className="block text-lg font-semibold text-bfsu-ink group-hover:text-bfsu-gold-text">{s.name} <span className="font-normal text-bfsu-muted">({s.shortName})</span></span>

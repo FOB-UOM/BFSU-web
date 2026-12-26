@@ -5,14 +5,15 @@ import './leadership.css';
 function Term({ record }) {
     const { members, note, posters = [], source, sourceLabel } = record;
     const portraits = members.filter(person => person.portrait).map(person => ({
-        src: person.portrait, alt: person.name, caption: person.name + ', ' + person.role + ' · ' + record.label,
+        portrait: true, src: person.portrait, alt: person.name, caption: person.name + ', ' + person.role + ' · ' + record.label,
     }));
     const images = [...portraits, ...posters];
     return (
         <PhotoViewer images={images} title={record.label}>
             {open => <>
                 {note && <p className="mt-4 max-w-xl text-bfsu-muted">{note}</p>}
-                <ul className="office-list" aria-label={record.label}>
+                <ul className={portraits.length ? 'office-list directory' : 'office-list register'}
+                    style={{ '--columns': Math.max(4, Math.min(7, Math.ceil(members.length / 2))) }} aria-label={record.label}>
                     {members.map(member => {
                         const { name, role, portrait, focal, lang } = member;
                         const content = <>
@@ -45,11 +46,11 @@ function Term({ record }) {
 export function Leadership({ records, review }) {
     const [latest, ...archive] = records;
     return (
-        <section aria-label="Student leadership" className="leaders">
-            <div>
+        <section aria-label="Student leadership" id="leadership" className="leaders">
+            <div className="term-heading">
                 <h2 className="type-h2">Student <em>leadership</em></h2>
-                <p className="mt-3 text-bfsu-gold-text">{latest.label}</p>
-                {review && <p className="mt-4 text-sm text-bfsu-muted">Private preview · Photographs pending publication approval</p>}
+                <p className="text-bfsu-gold-text">{latest.label}</p>
+                {review && <p className="text-sm text-bfsu-muted">Private preview · Photographs pending publication approval</p>}
             </div>
             <div>
                 <Term record={latest} />

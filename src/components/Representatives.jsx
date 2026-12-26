@@ -23,7 +23,7 @@ export function Representatives({ members }) {
 
     return (
         <>
-            <ul className="roster">
+            <ul className="roster directory">
                 {members.map((member, i) => (
                     <li key={member.portrait}>
                         <button type="button" aria-haspopup="dialog" onClick={() => open(i)}>
