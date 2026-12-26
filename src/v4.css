@@ -254,6 +254,9 @@ main article[id].border-t {
   color: #12100a;
   border-color: transparent;
 }
+.recordings.media-showcase a.media-card .media-play svg {
+  color: currentColor;
+}
 @media (prefers-reduced-motion: no-preference) {
   .media-card:is(:hover, :focus-visible) .media-frame img {
     transform: scale(1.035);
