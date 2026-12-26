@@ -184,8 +184,8 @@ export const Navbar = () => {
                                 to={link.to}
                                 end={link.end}
                                 className={({ isActive }) =>
-                                    `rounded-2xl px-4 py-3 text-base font-medium transition-colors ${
-                                        isActive ? 'bg-bfsu-subtle text-bfsu-gold-text' : 'text-bfsu-ink hover:bg-bfsu-subtle'
+                                    `px-4 py-3 text-base font-medium transition-colors ${
+                                        isActive ? 'text-bfsu-gold-text' : 'text-bfsu-ink hover:text-bfsu-gold-text'
                                     }`
                                 }
                             >
@@ -195,10 +195,10 @@ export const Navbar = () => {
                         <details>
                             <summary className="flex cursor-pointer items-center justify-between px-4 py-3 font-medium">More <ChevronDown aria-hidden size={18} /></summary>
                             {moreLinks.map(({ name, to }) => (
-                                <NavLink key={to} to={to} className="block rounded-xl py-3 pl-9 font-semibold text-bfsu-ink hover:bg-bfsu-subtle">{name}</NavLink>
+                                <NavLink key={to} to={to} className={({ isActive }) => `block py-2.5 pl-8 font-medium transition-colors ${isActive ? 'text-bfsu-gold-text' : 'text-bfsu-ink hover:text-bfsu-gold-text'}`}>{name}</NavLink>
                             ))}
                         </details>
-                        <NavLink className={({ isActive }) => 'px-4 py-3 ' + (isActive ? 'text-bfsu-gold-text' : 'text-bfsu-ink hover:bg-bfsu-subtle')}
+                        <NavLink className={({ isActive }) => 'px-4 py-3 ' + (isActive ? 'text-bfsu-gold-text' : 'text-bfsu-ink hover:text-bfsu-gold-text')}
                             to={contactLink.to}>{contactLink.name}</NavLink>
                     </div>
                 </div>

@@ -42,6 +42,23 @@ function Channels({ org }) {
     </div>;
 }
 
+function SocietySwitcher({ currentId }) {
+    return (
+        <nav aria-label="Switch society" className="society-switcher">
+            {societies.map(item => (
+                <Link
+                    key={item.id}
+                    to={'/societies/' + item.id}
+                    aria-current={item.id === currentId ? 'page' : undefined}
+                    className={item.id === currentId ? 'is-current' : undefined}
+                >
+                    {item.shortName}
+                </Link>
+            ))}
+        </nav>
+    );
+}
+
 function Profile({ org }) {
     usePageMeta({ title: org.name, description: org.description });
     const events = getEvents().filter(event => event.society === org.shortName);
@@ -65,7 +82,13 @@ function Profile({ org }) {
                 <Channels key={org.id} org={org} />}
         </PageHeader>
         <Container className="pb-24">
-            {records?.length > 0 && <Leadership records={records} review={Boolean(review)} />}
+            {records?.length > 0 && (
+                <Leadership
+                    records={records}
+                    review={Boolean(review)}
+                    switcher={<SocietySwitcher currentId={org.id} />}
+                />
+            )}
             <section className="society-spread">
                 <h2 className="type-h2">Signature <em>initiatives</em></h2>
                 <ul>{org.flagshipInitiatives.map(name => <li key={name}>{name}</li>)}</ul>

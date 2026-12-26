@@ -11,7 +11,7 @@ import { isExternal } from '../../utils/format';
  *   to      : internal route  -> <Link>
  *   href    : external URL    -> <a target="_blank" rel="noopener noreferrer"> (automatic)
  *   neither -> <button>
- * On the always-dark hero/anniversary regions wrap in `.scope-dark` and the tokens flip automatically.
+ * V4.0 adds direction-aware pointer entry illumination (--bx, --by) and crisp 0.96 press feedback.
  */
 const VARIANTS = {
     primary:
@@ -26,6 +26,15 @@ const SIZES = {
     lg: 'h-14 px-9 text-sm',
 };
 
+function trackEntry(e) {
+    if (e.pointerType === 'touch') return;
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    el.style.setProperty('--bx', `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
+    el.style.setProperty('--by', `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
+}
+
 export const Button = ({
     variant = 'primary',
     size = 'md',
@@ -35,6 +44,8 @@ export const Button = ({
     href,
     className = '',
     children,
+    onPointerEnter,
+    onPointerMove,
     ...props
 }) => {
     const external = href ? isExternal(href) : false;
@@ -42,12 +53,17 @@ export const Button = ({
         'group action inline-flex select-none items-center justify-center gap-4 font-semibold',
         'action-' + variant,
         'transition-[background-color,color,box-shadow,transform,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
-        'hover:-translate-y-px active:translate-y-0 active:scale-[0.98]',
+        'hover:-translate-y-px active:translate-y-0 active:scale-[0.96]',
         'disabled:pointer-events-none disabled:opacity-60',
         VARIANTS[variant],
         variant === 'ghost' ? 'h-auto py-1 text-xs' : SIZES[size],
         className,
     ].join(' ');
+
+    const pointerHandlers = variant === 'ghost' ? { onPointerEnter, onPointerMove } : {
+        onPointerEnter: (e) => { trackEntry(e); onPointerEnter?.(e); },
+        onPointerMove: (e) => { trackEntry(e); onPointerMove?.(e); },
+    };
 
     const content = (
         <>
@@ -56,13 +72,14 @@ export const Button = ({
         </>
     );
 
-    if (to) return <Link to={to} className={classes} {...props}>{content}</Link>;
+    if (to) return <Link to={to} className={classes} {...pointerHandlers} {...props}>{content}</Link>;
     if (href) {
         return (
             <a
                 href={href}
                 className={classes}
                 {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                {...pointerHandlers}
                 {...props}
             >
                 {content}
@@ -71,7 +88,7 @@ export const Button = ({
         );
     }
     return (
-        <button type="button" className={classes} disabled={loading || props.disabled} {...props}>
+        <button type="button" className={classes} disabled={loading || props.disabled} {...pointerHandlers} {...props}>
             {content}
         </button>
     );

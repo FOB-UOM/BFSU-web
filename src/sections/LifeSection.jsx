@@ -70,6 +70,50 @@ function focusPrint(e) {
 }
 
 export function LifeSection() {
+    const railRef = useRef(null);
+
+    // Optional mouse drag-to-pan only when native horizontal scroll mode is active
+    // (short desktop windows or browsers without CSS view timelines). Never intercepts wheel or touch.
+    useEffect(() => {
+        const rail = railRef.current;
+        if (!rail) return undefined;
+        let dragging = false;
+        let startX = 0;
+        let startScroll = 0;
+
+        const onDown = (e) => {
+            if (e.pointerType !== 'mouse' || e.button !== 0) return;
+            if (getComputedStyle(rail).overflowX === 'clip') return;
+            if (e.target.closest('button, a')) return;
+            dragging = true;
+            startX = e.clientX;
+            startScroll = rail.scrollLeft;
+            rail.classList.add('is-dragging');
+            rail.setPointerCapture?.(e.pointerId);
+        };
+        const onMove = (e) => {
+            if (!dragging) return;
+            rail.scrollLeft = startScroll - (e.clientX - startX);
+        };
+        const onUp = (e) => {
+            if (!dragging) return;
+            dragging = false;
+            rail.classList.remove('is-dragging');
+            rail.releasePointerCapture?.(e.pointerId);
+        };
+
+        rail.addEventListener('pointerdown', onDown);
+        rail.addEventListener('pointermove', onMove);
+        rail.addEventListener('pointerup', onUp);
+        rail.addEventListener('pointercancel', onUp);
+        return () => {
+            rail.removeEventListener('pointerdown', onDown);
+            rail.removeEventListener('pointermove', onMove);
+            rail.removeEventListener('pointerup', onUp);
+            rail.removeEventListener('pointercancel', onUp);
+        };
+    }, []);
+
     return (
         <section id="life" className="life" aria-labelledby="life-title">
             <div className="life-stage">
@@ -78,16 +122,17 @@ export function LifeSection() {
                     <Link to="/gallery" className="life-link">Full gallery</Link>
                 </div>
                 <PhotoViewer images={photos} title="Life at BFSU" details={details}>
-                    {open => <div className="life-window" role="region" aria-label={photos.length ? 'Photographic collection' : 'Planned photographs'} tabIndex={0}>
+                    {open => <div ref={railRef} className="life-window" role="region" aria-label={photos.length ? 'Photographic collection' : 'Planned photographs'} tabIndex={0}>
                         <div className="life-track">
-                            {lifeFrames.map(({ box: [x,y,w,h], label, photo, tone }, i) => {
+                            {lifeFrames.map(({ box: [x, y, w, h], label, photo, tone }, i) => {
                                 const Tag = photo ? 'button' : 'div';
-                                return <Tag className={`life-print ${tone}`} key={label}
-                                    style={{ '--x': x, '--y': y, '--w': w, '--h': h, '--drift': w < 20 ? '5%' : '-3%' }}
+                                const depthClass = i % 4 === 1 ? ' life-depth-a' : i % 4 === 3 ? ' life-depth-b' : '';
+                                return <Tag className={`life-print ${tone}${depthClass}`} key={label}
+                                    style={{ '--x': x, '--y': y, '--w': w, '--h': h, '--drift': w < 20 ? '4.2%' : '-2.8%' }}
                                     {...(photo ? { type: 'button', 'aria-haspopup': 'dialog', onFocus: focusPrint,
                                         onClick: () => open(photos.indexOf(photo)) } : {})}>
                                     <span className="life-paper">
-                                        {photo ? <Print photo={photo} width={w} /> : <i aria-hidden>{number(i)}</i>}
+                                        {photo ? <Print photo={photo} width={w} /> : <i aria-hidden="true">{number(i)}</i>}
                                     </span>
                                     <span className="life-caption">
                                         <span>{photo?.caption || label}</span>

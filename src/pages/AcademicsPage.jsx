@@ -33,10 +33,10 @@ export const AcademicsPage = () => {
                             <Typography variant="p" className="mt-4">
                                 The Faculty was established on 8 February 2017 by Gazette Extraordinary No. 2005/12. Its current Dean is {faculty.currentDean.name}, who took office on 15 September 2026.
                             </Typography>
-                            <div className="mt-7 flex flex-wrap gap-3">
+                            <div className="mt-7 flex flex-wrap items-center gap-4">
                                 <Button to="/resources?group=curriculum" arrow>Curricula</Button>
+                                <Button href={faculty.officialUrl} variant="secondary" arrow>Official faculty site</Button>
                                 <Button to="/resources?group=handbook" variant="ghost" arrow>Handbooks</Button>
-                                <Button href={faculty.officialUrl} variant="secondary">Official faculty site</Button>
                             </div>
                         </Reveal>
                         <Reveal delay={90} className="lg:col-span-5">

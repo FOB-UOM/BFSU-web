@@ -2,7 +2,7 @@ import { ArrowUpRight, Maximize2 } from 'lucide-react';
 import { PhotoViewer } from './PhotoViewer';
 import './leadership.css';
 
-function Term({ record }) {
+function Term({ record, eager = false }) {
     const { members, note, posters = [], source, sourceLabel } = record;
     const portraits = members.filter(person => person.portrait).map(person => ({
         portrait: true, src: person.portrait, alt: person.name, caption: person.name + ', ' + person.role + ' · ' + record.label,
@@ -18,7 +18,8 @@ function Term({ record }) {
                         const { name, role, portrait, focal, lang } = member;
                         const content = <>
                             {portrait && <span className="office-photo"><img src={portrait} alt=""
-                                loading="lazy" width="116" height="128" style={{ objectPosition: focal }} /></span>}
+                                loading={eager ? 'eager' : 'lazy'} decoding="async" width="116" height="128"
+                                style={{ objectPosition: focal || '50% 20%' }} /></span>}
                             <span><strong lang={lang}>{name}</strong><small>{role}</small></span>
                         </>;
                         return <li key={name}>
@@ -43,17 +44,18 @@ function Term({ record }) {
     );
 }
 
-export function Leadership({ records, review }) {
+export function Leadership({ records, review, switcher }) {
     const [latest, ...archive] = records;
     return (
         <section aria-label="Student leadership" id="leadership" className="leaders">
             <div className="term-heading">
                 <h2 className="type-h2">Student <em>leadership</em></h2>
                 <p className="text-bfsu-gold-text">{latest.label}</p>
-                {review && <p className="text-sm text-bfsu-muted">Private preview · Photographs pending publication approval</p>}
+                {switcher}
             </div>
             <div>
-                <Term record={latest} />
+                <Term record={latest} eager />
+                {review && <p className="mt-4 text-xs text-bfsu-muted">Private preview · Photographs pending publication approval</p>}
                 {archive.map(record => <details key={record.label} className="mt-9 border-t border-bfsu-line">
                     <summary className="cursor-pointer py-5 text-lg">{record.label}</summary>
                     <Term record={record} />
