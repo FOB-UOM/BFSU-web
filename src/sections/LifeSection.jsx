@@ -21,12 +21,12 @@ function Print({ photo, width }) {
                 setReady(true);
                 observer.disconnect();
             }
-        }, { rootMargin: '400px' });
+        }, { rootMargin: '400px', scrollMargin: '0px 320px' });
         observer.observe(holder.current);
         return () => observer.disconnect();
     }, []);
     const sizes = `(max-width: 899px) ${width * 1.8}vw, ${width}vw`;
-    return <picture ref={holder}>
+    return <picture ref={holder} className={width >= 29 ? 'life-wide' : undefined}>
         {ready && <>
             {photo.avif && <source type="image/avif" srcSet={photo.avif} sizes={sizes} />}
             <img src={photo.src} srcSet={photo.webp} alt={photo.alt} sizes={sizes}
@@ -39,6 +39,7 @@ function Print({ photo, width }) {
 function details(photo) {
     const event = photo.event && getEventBySlug(photo.event);
     return <>
+        {photo.date && <time className="block text-sm" dateTime={photo.date}>{formatDate(photo.date)}</time>}
         {event && <Link to={`/events/${event.slug}`}>{event.title} <ArrowRight size={16} /></Link>}
         {photo.href && <a href={photo.href}>More about this photograph</a>}
     </>;
@@ -67,7 +68,7 @@ export function LifeSection() {
                     <Link to="/gallery" className="life-link">Full gallery <ArrowRight aria-hidden size={19} /></Link>
                 </div>
                 <PhotoViewer images={photos} title="Life at BFSU" details={details}>
-                    {open => <div className="life-window" role="region" aria-label="Photographic collection" tabIndex={0}>
+                    {open => <div className="life-window" role="region" aria-label={photos.length ? 'Photographic collection' : 'Planned photographs'} tabIndex={0}>
                         <div className="life-track">
                             {lifeFrames.map(({ box: [x,y,w,h], label, photo, tone }, i) => {
                                 const Tag = photo ? 'button' : 'div';
@@ -79,7 +80,7 @@ export function LifeSection() {
                                         {photo ? <Print photo={photo} width={w} /> : <i aria-hidden>{number(i)}</i>}
                                     </span>
                                     <span className="life-caption">
-                                        {photo?.caption || label}
+                                        <span>{photo?.caption || label}</span>
                                         {photo?.date && <time dateTime={photo.date}>{formatDate(photo.date)}</time>}
                                     </span>
                                 </Tag>;

@@ -8,7 +8,8 @@ os.makedirs('qa/shots', exist_ok=True)
 
 routes = [
     '/', '/academics', '/academics/ds', '/academics/im', '/academics/mot',
-    '/societies', '/news', '/news/colours-award-winners-2025',
+    '/societies', '/societies/bfsu', '/societies/soba', '/societies/fss', '/societies/bpmss',
+    '/news', '/news/colours-award-winners-2025',
     '/news/prof-gayithri-kuruppu-appointed-4th-dean', '/events',
     '/events/sobha-26', '/events/capital-market-video-series-2026',
     '/events/hanthana-trip-batch-24', '/careers', '/resources',

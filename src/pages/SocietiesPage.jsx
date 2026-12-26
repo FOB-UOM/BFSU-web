@@ -15,7 +15,7 @@ import { usePageMeta } from '../utils/usePageMeta';
 const ext = 'link-underline inline-flex items-center gap-1.5 font-semibold text-bfsu-ink hover:text-bfsu-gold-text';
 const LABELS = { facebook: 'Facebook', linkedin: 'LinkedIn', instagram: 'Instagram', youtube: 'YouTube', cbaForumFacebook: 'CBA Forum on Facebook', cbaForumLinkedin: 'CBA Forum on LinkedIn' };
 
-const Links = ({ org }) => {
+export const Links = ({ org }) => {
     const socials = Object.entries(org.socials || {}).filter(([, u]) => u);
     const items = [
         ...(org.website ? [['Website', org.website]] : []),
@@ -48,6 +48,9 @@ const OrgEntry = ({ org }) => {
                     <h2 className="text-2xl font-bold text-bfsu-ink sm:text-3xl">{org.name}</h2>
                     <p className="mt-1 text-sm font-semibold text-bfsu-gold-text">{org.shortName}, {org.type}</p>
                     <p className="mt-2 text-sm text-bfsu-muted">{org.department}</p>
+                    {org.description && <Link className={`${ext} mt-6`} to={`/societies/${org.id}`}>
+                        {org.shortName} leadership and activities <ArrowUpRight size={16} aria-hidden />
+                    </Link>}
                     {org.inaugurated && <p className="mt-1 text-sm text-bfsu-muted">Inaugurated {org.inaugurated}</p>}
                     {org.legalBasis && <p className="mt-3 text-xs leading-relaxed text-bfsu-muted">{org.legalBasis}</p>}
                 </div>

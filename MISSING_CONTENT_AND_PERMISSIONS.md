@@ -1,18 +1,18 @@
 # Missing Content, Open Questions and Image Permissions
 
-Nothing below blocks development or the preview deployment. Items are hidden or shown neutrally until resolved.
+For V3.5 use the [local review checklist](docs/V3.5.md) and [society evidence](docs/V3.5_SOCIETIES.md). This older register also includes historical leads and assets no longer used by the site.
 
 ## A. Needs the owner / admins
 | # | Item | Current behaviour | Who can resolve |
 |---|---|---|---|
 | 1 | Confirm `bfsu.uom@gmail.com` as the public address | Published on `/contact` | BFSU committee |
-| 2 | **New committee poster** (2026 poster is outdated per owner) | Old poster shown with "new poster coming" note; no names stored | BFSU committee |
+| 2 | Confirm five English spellings and term dates | Approved 6 October 2026 poster and 11 consented portraits shown | BFSU committee |
 | 3 | 10th-anniversary **celebration** dates | "Celebration details coming soon"; only the statutory 8 Feb 2027 date and countdown shown | Dean's Office / BFSU |
-| 4 | Date and photos of Abhimantra 2026 | Shown as "Late 2026 · exact date to be confirmed" | BPMSS Batch 23 / Dr. Amali Wijekoon |
+| 4 | Publication rights for Abhimanthra photographs | Event dated 12 October 2026 with a separate external aftermovie action | BPMSS and photographers |
 | 5 | CBA Forum 2026 photos and posters (cbaforum.lk returned HTTP 500 on 7 Dec 2026) | Text-only entry with links | SOBA, info@cbaforum.lk |
 | 6 | **FinQuest**: no public record found | **Not shown anywhere** | FSS, info@finnovatesummit.lk |
-| 7 | SOBA and BPMSS official logos | Lettered marks (SO / BP) | SOBA, BPMSS |
-| 8 | SOBA, FSS, BPMSS Facebook / LinkedIn / Instagram URLs | Not shown (only verified YouTube / forum / site links) | Each society |
+| 7 | Departmental committee portraits and permissions | Logos in place. FSS artwork is private. SOBA and BPMSS portraits are outstanding. | SOBA, FSS, BPMSS |
+| 8 | Confirm outstanding departmental society accounts | SOBA LinkedIn and YouTube are listed. Event accounts are labelled separately. | Each society |
 | 9 | SOBA Senior Advisor full name (handbook truncated "Dr. I...") | Hidden | SOBA |
 | 10 | Director of Undergraduate Studies: uom.lk lists two different people | No name published; note on `/resources` | UGS Office, L-Block 2nd floor |
 | 11 | Assistant Registrar (seen only on the unverified dev site) | Not published | Dean's Office |

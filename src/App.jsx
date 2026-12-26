@@ -20,6 +20,7 @@ const ContactPage = page(() => import('./pages/ContactPage'), 'ContactPage');
 const AcademicsPage = page(() => import('./pages/AcademicsPage'), 'AcademicsPage');
 const DepartmentPage = page(() => import('./pages/DepartmentPage'), 'DepartmentPage');
 const SocietiesPage = page(() => import('./pages/SocietiesPage'), 'SocietiesPage');
+const SocietyPage = page(() => import('./pages/SocietyPage'), 'SocietyPage');
 const CareersPage = page(() => import('./pages/CareersPage'), 'CareersPage');
 const ResourcesPage = page(() => import('./pages/ResourcesPage'), 'ResourcesPage');
 const TenYearsPage = page(() => import('./pages/TenYearsPage'), 'TenYearsPage');
@@ -53,6 +54,7 @@ function App({ study }) {
                                 <Route path="/academics" element={<AcademicsPage />} />
                                 <Route path="/academics/:dept" element={<DepartmentPage />} />
                                 <Route path="/societies" element={<SocietiesPage />} />
+                                <Route path="/societies/:id" element={<SocietyPage />} />
                                 <Route path="/careers" element={<CareersPage />} />
                                 <Route path="/support" element={<SupportPage />} />
                                 <Route path="/gallery" element={<GalleryPage />} />

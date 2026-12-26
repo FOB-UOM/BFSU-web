@@ -1,6 +1,7 @@
 /* Native pan is also the fallback for browsers without view timelines. */
 .life {
-  --unit:clamp(9px,1.8vw,15px);
+  --unit:min(1.65vw,15px);
+  --row:max(11px,var(--unit));
   --edge:max(var(--gutter), (100vw - 1280px)/2);
   border-top:1px solid var(--line);
 }
@@ -14,12 +15,12 @@ main .life h2 { font-size:clamp(2.6rem,6.1vw,6.8rem); line-height:1; letter-spac
 .life-track {
   position:relative;
   width:calc(300 * var(--unit) + 2 * var(--edge));
-  height:calc(38 * var(--unit) + 3.75rem);
+  height:calc(38 * var(--row) + 3.75rem);
 }
 .life-print {
   position:absolute;
   left:calc(var(--edge) + var(--x) * var(--unit));
-  top:calc(1rem + var(--y) * var(--unit));
+  top:calc(1rem + var(--y) * var(--row));
   width:calc(var(--w) * var(--unit));
   text-align:left;
 }
@@ -29,7 +30,7 @@ main .life h2 { font-size:clamp(2.6rem,6.1vw,6.8rem); line-height:1; letter-spac
 .life-print.slate { --wash:86 110 126; }
 .life-paper {
   display:grid; place-items:center; overflow:hidden; position:relative;
-  height:calc(var(--h) * var(--unit));
+  height:calc(var(--h) * var(--row));
   background:linear-gradient(145deg,rgb(var(--wash)/.22),rgb(var(--wash)/.46)),rgb(var(--bg-subtle));
   box-shadow:inset 0 0 0 1px var(--line);
 }
@@ -43,13 +44,25 @@ main .life h2 { font-size:clamp(2.6rem,6.1vw,6.8rem); line-height:1; letter-spac
   margin-top:.55rem; color:rgb(var(--muted)); font-size:clamp(.78rem,1vw,.96rem);
   white-space:nowrap; overflow:hidden;
 }
-.life-caption time { font-size:.84em; }
-.life-paper picture { position:absolute; inset:0 -5%; }
+.life-caption span { overflow:hidden; text-overflow:ellipsis; }
+.life-caption time { font-size:.84em; flex:none; }
+.life-print:has(.life-caption time) { container-type:inline-size; }
+@container (max-width:280px) { .life-caption time { display:none; } }
+.life-paper picture { position:absolute; inset:0; }
 .life-paper img { width:100%; height:100%; object-fit:cover; }
 button.life-print { cursor:zoom-in; }
 .life-index { display:none; }
 @media (min-width:900px) {
-  .life { --unit:min(1vw,1.56svh); }
+  .life { --unit:clamp(9px,min(1vw,1.56svh),20px); --row:var(--unit); }
+}
+@media (max-width:650px) {
+  .life { --row:clamp(9px,2.5vw,12px); }
+  .life-stage { padding-block:3rem; }
+  .life-heading { margin-bottom:.5rem; }
+  .life-link { font-size:.88rem; gap:.4rem; }
+  main .life h2 { font-size:clamp(2rem,10vw,3.3rem); }
+  .life-print:nth-child(2) .life-caption,.life-print:nth-child(6) .life-caption { width:145%; }
+  .life-print:nth-child(8) .life-caption { width:120%; }
 }
 @media (prefers-reduced-motion:no-preference) {
   .life-paper img { opacity:0; transition:opacity .55s,scale .9s var(--ease); }
@@ -74,11 +87,11 @@ button.life-print { cursor:zoom-in; }
     .life-window { overflow:clip; flex:none; }
     .life-track { animation:life-travel linear both; }
     .life-print { animation:life-depth linear both; }
-    .life-paper picture { animation:life-pan linear both; }
+    .life-paper .life-wide { inset-inline:-5%; animation:life-pan linear both; }
     .life-index { display:flex; gap:1.25rem; color:rgb(var(--muted)); font-variant-numeric:tabular-nums; font-size:.8rem; margin-top:1svh; }
     .life-index span { height:1px; background:var(--line); flex:1; }
     .life-index span::before { content:''; display:block; height:100%; background:rgb(var(--gold-text)); transform-origin:left; animation:life-progress linear both; }
-    .life-track,.life-print,.life-paper picture,.life-index span::before {
+    .life-track,.life-print,.life-paper .life-wide,.life-index span::before {
       animation-timeline:--life; animation-range:contain 0% contain 100%;
     }
   }

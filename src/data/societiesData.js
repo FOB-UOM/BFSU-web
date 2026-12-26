@@ -10,6 +10,7 @@
 export const societies = [
     {
         "id": "bfsu",
+        "description": "The Union represents students across the Faculty of Business. Its elected committee brings student concerns to the Faculty and organises outreach, sport and cultural events.",
         "shortName": "BFSU",
         "name": "Business Faculty Students' Union",
         "type": "Statutory Faculty Union",
@@ -40,6 +41,7 @@ export const societies = [
     },
     {
         "id": "soba",
+        "description": "Business Analytics students bring researchers and industry speakers together at the Colombo Business Analytics Forum. They also organise SOBHA, an evening of live performances.",
         "shortName": "SOBA",
         "name": "Society of Business Analytics",
         "type": "Departmental Student Society",
@@ -66,6 +68,7 @@ export const societies = [
     },
     {
         "id": "fss",
+        "description": "Financial Services Management students organise the Finnovate Summit, introduce students to capital markets and give undergraduates a platform to present research through FinChron.",
         "shortName": "FSS",
         "name": "Finance Students' Society",
         "type": "Departmental Student Society",
@@ -92,6 +95,7 @@ export const societies = [
     },
     {
         "id": "bpmss",
+        "description": "Business Process Management students organise sessions on enterprise software and industry practice. Their annual Abhimanthra showcase brings performers from the department to the stage.",
         "shortName": "BPMSS",
         "name": "BPM Students' Society",
         "type": "Departmental Student Society",
