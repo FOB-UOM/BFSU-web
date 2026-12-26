@@ -53,6 +53,7 @@ with sync_playwright() as pw:
             if name not in os.getenv('BFSU_SEASONS', ' '.join(DATES)).split():
                 continue
             page = browser.new_page(viewport=viewport, has_touch=small, is_mobile=small)
+            page.add_init_script("sessionStorage.setItem('bfsu-notice-seen','1')")
             # Override only the calendar constructor. Playwright's simulated
             # clock would also replace performance timing and animation frames.
             page.add_init_script("""

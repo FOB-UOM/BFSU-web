@@ -10,6 +10,7 @@ with sync_playwright() as p:
     for width, height, theme in [(1280, 768, "light"), (360, 680, "dark"), (820, 540, "light")]:
         page = browser.new_page(viewport=dict(width=width, height=height), has_touch=width < 900,
                                 color_scheme=theme, reduced_motion="reduce")
+        page.add_init_script("sessionStorage.setItem('bfsu-notice-seen','1')")
         page.add_init_script(f"localStorage.setItem('bfsu-theme','{theme}')")
         for route, count in [("/news", 4), ("/events", 4), ("/resources", 3)]:
             page.goto(base + route)

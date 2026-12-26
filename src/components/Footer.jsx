@@ -39,7 +39,7 @@ export const Footer = () => {
                 <div>
                     <h2>{siteConfig.university}</h2>
                     <p>{siteConfig.footerBlurb}</p>
-                    {siteConfig.anniversary.enabled && <Link to="/10-years">{siteConfig.anniversary.pill} <ArrowUpRight size={16} /></Link>}
+                    {siteConfig.anniversary.enabled && <Link to="/10-years">{siteConfig.anniversary.pill}</Link>}
                 </div>
                 <nav aria-label="Site">
                     <h2>Explore</h2>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Container } from '../components/ui/Container';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Reveal } from '../components/ui/Reveal';
@@ -94,10 +94,10 @@ export const AcademicsPage = () => {
                     <ul className="border-t border-bfsu-line">
                         {departments.map((d) => (
                             <li key={d.slug} className="border-b border-bfsu-line">
-                                <Link to={`/academics/${d.slug}`} className="group grid items-center gap-4 py-8 sm:grid-cols-[18rem_1fr_auto]">
+                                <Link to={`/academics/${d.slug}`} className="group grid items-center gap-4 py-8 sm:grid-cols-[18rem_1fr] hover:text-bfsu-gold-text">
                                     <img src={d.logo} alt={`${d.name} logo`} width="575" height="72" loading="lazy" className="h-10 w-auto max-w-full rounded bg-white object-contain p-1" />
                                     <span className="text-bfsu-muted">Head: {d.head.name}, {d.specialization.name}</span>
-                                    <ArrowRight aria-hidden="true" size={18} className="text-bfsu-gold-text transition-transform duration-300 group-hover:translate-x-1.5" />
+
                                 </Link>
                             </li>
                         ))}

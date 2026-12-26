@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { formatDate, langOf } from '../utils/format';
 
 /** Editorial list row for a news item (used on Home and /news). */
@@ -26,7 +25,7 @@ export const NewsRow = ({ item, compact = false }) => {
                     {item.summary}
                 </p>
             </div>
-            <ArrowRight aria-hidden="true" className="story-arrow" strokeWidth={1.35} />
+
         </article>
     );
 };

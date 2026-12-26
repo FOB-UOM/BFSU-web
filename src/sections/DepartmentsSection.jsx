@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { Container } from '../components/ui/Container';
 import { Reveal } from '../components/ui/Reveal';
 import { SectionHead } from '../components/ui/SectionHead';
@@ -22,7 +21,7 @@ export const DepartmentsSection = () => (
                                 <span className="mt-3 block text-sm text-bfsu-muted">{d.specialization.focusAreas.slice(0, 2).join(', ')}</span>
                             </span>
                             <span className="inline-flex items-center gap-2 text-xs font-semibold text-bfsu-gold-text">
-                                Explore <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1.5" />
+                                Explore
                             </span>
                         </Link>
                     </Reveal>

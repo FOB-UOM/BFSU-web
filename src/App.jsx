@@ -5,6 +5,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ScrollToTop } from './components/ScrollToTop';
+import { Atmosphere } from './components/Atmosphere';
 import { WelcomeIntro } from './components/WelcomeIntro';
 import { Home } from './pages/Home';
 
@@ -30,6 +31,7 @@ function App({ study }) {
     return (
         <ThemeProvider preview={study?.theme}>
           <SeasonProvider preview={study?.scene}>
+            <Atmosphere />
             {!study && <WelcomeIntro />}
             <Router>
                 <div className="flex min-h-screen flex-col font-sans text-bfsu-ink">

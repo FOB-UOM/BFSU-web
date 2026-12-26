@@ -8,6 +8,7 @@ import './motion.css';
 import './choices.css';
 import './weather.css';
 import './entrance.css';
+import './refinement.css';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 if (import.meta.env.DEV && (location.pathname === '/type-lab' || location.search.includes('study='))) {

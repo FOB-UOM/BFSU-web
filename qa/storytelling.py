@@ -9,6 +9,7 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch()
     for theme in ("dark", "light"):
         page = browser.new_page(viewport={"width": 1366, "height": 850})
+        page.add_init_script("sessionStorage.setItem('bfsu-notice-seen','1')")
         page.add_init_script(f"""sessionStorage.setItem('bfsu-welcome-shown','1');
             localStorage.setItem('bfsu-theme','{theme}')""")
         external = []
@@ -38,7 +39,10 @@ with sync_playwright() as pw:
         for width in (320, 390, 820, 1024, 1440):
             page.set_viewport_size({"width": width, "height": 820})
             assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
-        for route in ("/societies#bpmss", "/societies/bpmss", "/events/abhimantra-2026"):
+        page.goto(base + "/societies")
+        page.locator("#bpmss").wait_for()
+        assert not page.locator('a[href*="drive.google.com"]').count()
+        for route in ("/societies/bpmss", "/events/abhimantra-2026"):
             page.goto(base + route)
             link = page.get_by_role("link", name="Watch aftermovie", exact=False)
             link.wait_for()
@@ -55,6 +59,7 @@ with sync_playwright() as pw:
         page.close()
         print("PASS", theme, "scroll, reverse, reduced motion, resize, links and committee archive")
     touch = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    touch.add_init_script("sessionStorage.setItem('bfsu-notice-seen','1')")
     touch.goto(base)
     touch.locator(".welcome-overlay").wait_for(state="detached")
     rail = touch.locator(".life-window")

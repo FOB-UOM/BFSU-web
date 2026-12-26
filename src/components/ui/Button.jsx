@@ -1,13 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, LoaderCircle } from 'lucide-react';
+import { ArrowUpRight, LoaderCircle } from 'lucide-react';
 import { isExternal } from '../../utils/format';
 
 /**
  * One button for the whole site.
- *   variant : primary (filled) | secondary (outlined) | ghost (text link style)
+ *   variant : primary (filled) | secondary (tinted) | ghost (text link style)
  *   size    : sm | md | lg
- *   arrow   : true  -> "arrow shift" micro-interaction (the arrow slides out, a second one slides in)
+ *   arrow   : direction marker for external destinations
  *   to      : internal route  -> <Link>
  *   href    : external URL    -> <a target="_blank" rel="noopener noreferrer"> (automatic)
  *   neither -> <button>
@@ -15,27 +15,15 @@ import { isExternal } from '../../utils/format';
  */
 const VARIANTS = {
     primary:
-        'bg-bfsu-btn text-bfsu-btn-fg shadow-soft hover:bg-bfsu-btn-hover hover:shadow-lift border border-transparent',
+        'bg-bfsu-btn text-bfsu-btn-fg hover:bg-bfsu-btn-hover border border-transparent',
     secondary:
-        'border border-bfsu-line-strong text-bfsu-ink bg-transparent hover:bg-bfsu-btn hover:text-bfsu-btn-fg hover:border-transparent',
+        'text-bfsu-ink hover:text-bfsu-gold-text',
     ghost: 'text-bfsu-gold-text hover:text-bfsu-ink border border-transparent px-0',
 };
 const SIZES = {
     sm: 'h-10 px-5 text-xs',
     md: 'h-12 px-7 text-sm',
     lg: 'h-14 px-9 text-sm',
-};
-
-const ArrowShift = ({ external }) => {
-    const Icon = external ? ArrowUpRight : ArrowRight;
-    const out = external ? 'group-hover:translate-x-full group-hover:-translate-y-full' : 'group-hover:translate-x-full';
-    const inn = external ? '-translate-x-full translate-y-full group-hover:translate-x-0 group-hover:translate-y-0' : '-translate-x-full group-hover:translate-x-0';
-    return (
-        <span aria-hidden="true" className="relative inline-block h-4 w-4 shrink-0 overflow-hidden">
-            <Icon size={16} className={`absolute inset-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${out}`} />
-            <Icon size={16} className={`absolute inset-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${inn}`} />
-        </span>
-    );
 };
 
 export const Button = ({
@@ -64,7 +52,7 @@ export const Button = ({
     const content = (
         <>
             <span>{children}</span>
-            {loading ? <LoaderCircle size={16} className="animate-spin" aria-hidden="true" /> : arrow && <ArrowShift external={external} />}
+            {loading ? <LoaderCircle size={16} className="animate-spin" aria-hidden="true" /> : arrow && external && <ArrowUpRight size={16} aria-hidden />}
         </>
     );
 

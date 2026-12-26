@@ -26,7 +26,7 @@ export const GalleryPage = () => {
                                     <ArchiveImage src={cover} sizes="(min-width: 768px) 50vw, 100vw" />
                                 </button>
                                 <figcaption>
-                                    <h2 lang={langOf(title)}><Link to={`/events/${slug}`}>{title} <ArrowUpRight aria-hidden="true" size={22} /></Link></h2>
+                                    <h2 lang={langOf(title)}><Link to={`/events/${slug}`}>{title}</Link></h2>
                                     <p>{photos[cover].credit}</p>
                                 </figcaption>
                             </Reveal>

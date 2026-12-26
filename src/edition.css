@@ -58,8 +58,6 @@ main a { overflow-wrap:break-word; }
 main a[href^="mailto:"], main a[href^="tel:"], main .references a { overflow-wrap:anywhere; }
 main p { text-wrap:pretty; }
 main .type-h2 { text-wrap:pretty; }
-.story-arrow { width:32px; height:32px; color:rgb(var(--gold-text)); transition:transform .3s var(--ease); }
-.story-row:hover .story-arrow { transform:translateX(6px); }
 .story-row h3,.event-row h3,.pathway h3,.gallery-spread h2,.chronology h3 {
   font-size:clamp(1.6rem,2.35vw,2.55rem); line-height:1.16; transition:color .2s;
 }
@@ -110,7 +108,6 @@ main .bg-bfsu-primary { background-color:#19221e; }
   .pathway { padding-right:0; }
 }
 @media(max-width:639px) {
-  .story-arrow { display:none; }
   .event-row { grid-template-columns:3rem minmax(0,1fr); gap:1rem; }
   .event-row p { font-size:.95rem; }
   .event-row h3 { font-size:1.48rem; }

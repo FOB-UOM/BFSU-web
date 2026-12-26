@@ -1,6 +1,5 @@
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { Container } from '../components/ui/Container';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Reveal } from '../components/ui/Reveal';
@@ -27,7 +26,7 @@ const Featured = ({ item }) => (
                 <Link to={`/news/${item.slug}`} className="after:absolute after:inset-0 after:content-['']">{item.title}</Link>
             </h2>
             <p className="mt-4 text-bfsu-muted">{item.summary}</p>
-            <span aria-hidden="true" className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-bfsu-gold-text">Read full notice <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1.5" /></span>
+            <span aria-hidden="true" className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-bfsu-gold-text">Read full notice</span>
         </div>
     </article>
 );

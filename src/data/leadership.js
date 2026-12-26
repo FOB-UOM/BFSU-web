@@ -3,18 +3,42 @@
 const announcement = 'https://www.linkedin.com/search/results/content/?keywords=';
 export const leadership = {
     soba: [{
-        label: 'CBA Forum, October 2026',
-        note: 'Dinusha Weerawardena described leading the society in the planning and delivery of the 2026 forum.',
-        source: announcement + encodeURIComponent('"Society of Business Analytics" "Executive Committee" "Moratuwa"'),
-        sourceLabel: 'President’s account on LinkedIn',
-        members: [{ name: 'Dinusha Weerawardena', role: 'President' }],
+        label: 'Executive board and committee, 2026',
+        source: announcement + encodeURIComponent('"Society of Business Analytics" "executive board"'),
+        sourceLabel: 'SOBA board announcement on LinkedIn',
+        members: [
+            { name: 'Dinusha Weerawardena', role: 'President' },
+            { name: 'Sasmika Wickramarathna', role: 'Vice President' },
+            { name: 'Shenaya De Mel', role: 'Secretary' },
+            { name: 'Tharusha Gamage', role: 'Assistant Secretary' },
+            { name: 'Keshani Mahanama', role: 'Junior Treasurer' },
+            { name: 'Dinuka Himsara', role: 'Editor' },
+            ...['Rashini Dias', 'Thanurdha', 'Kaveen Abeydeera', 'Anouki Perera',
+                'Senura Sathsara', 'Nisira Koswatta'].map(name => ({ name, role: 'Committee member' })),
+        ],
     }],
     bpmss: [{
-        label: '2025/2026 term',
-        note: 'Punsisi Kanchana reflected on serving as president and working with the executive committee during this term.',
+        label: 'Executive committee, 2026/27',
+        source: 'https://www.facebook.com/photo.php?fbid=122186455148800986',
+        sourceLabel: 'Bpm360 appointment announcement',
+        members: [
+            { name: 'Ihithisham Fazaal', role: 'President' },
+            { name: 'Senun Fernando', role: 'Vice President' },
+            { name: 'Abarna Arunagirinathan', role: 'Secretary' },
+            { name: 'Sanitha Fernando', role: 'Assistant Secretary' },
+            { name: 'Parami Gurusinghe', role: 'Junior Treasurer' },
+            ...['Sandali Rajapaksha', 'Shanmuhi Karunanithy', 'Asith Chandrasekara']
+                .map(name => ({ name, role: 'Committee member' })),
+        ],
+    }, {
+        label: '2025/2026 founding committee',
+        note: 'Two outgoing officers described their roles in the founding committee.',
         source: announcement + encodeURIComponent('"BPM Students" "committee" "Moratuwa"'),
         sourceLabel: 'Term reflection on LinkedIn',
-        members: [{ name: 'Punsisi Kanchana', role: 'President' }],
+        members: [
+            { name: 'Punsisi Kanchana', role: 'President' },
+            { name: 'Sethumya De Silva', role: 'Secretary' },
+        ],
     }],
     fss: [{
         label: 'Executive board and committee, 2026',

@@ -81,7 +81,7 @@ export const societies = [
         "website": "https://finnovatesummit.lk/",
         "contactEmail": "info@finnovatesummit.lk",
         "socials": {
-            "youtube": "https://www.youtube.com/@FinnovateSummit26",
+            "finnovateYoutube": "https://www.youtube.com/@FinnovateSummit26",
             "facebook": null,
             "linkedin": null,
             "instagram": null
@@ -108,7 +108,7 @@ export const societies = [
         "website": null,
         "contactEmail": null,
         "socials": {
-            "facebook": null,
+            "facebook": "https://www.facebook.com/bpm360uom",
             "linkedin": null,
             "instagram": null,
             "youtube": null

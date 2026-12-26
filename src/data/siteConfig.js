@@ -6,6 +6,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const siteConfig = {
+    developmentNotice: true,
     name: "Business Faculty Students' Union",
     shortName: 'BFSU UoM',
     university: 'University of Moratuwa',

@@ -29,7 +29,10 @@ export const Navbar = () => {
         let last;
         const onScroll = () => {
             const frost = Math.max(0, Math.min(1, window.scrollY / 118));
-            if (last !== frost) header.style.setProperty('--frost', String(frost));
+            if (last !== frost) {
+                header.style.setProperty('--frost', String(frost));
+                header.classList.toggle('past-hero-top', frost === 1);
+            }
             last = frost;
         };
         onScroll();

@@ -1,15 +1,15 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Container } from '../components/ui/Container';
 import { OrgMark } from '../components/ui/OrgMark';
 import { Leadership } from '../components/Leadership';
-import { Aftermovie } from '../components/Aftermovie';
+import { Recordings } from '../components/Recordings';
 import { societies } from '../data/societiesData';
 import { leadership } from '../data/leadership';
 import { committeeData } from '../data/committeeData';
 import { usePageMeta } from '../utils/usePageMeta';
-import { getEvents } from '../utils/content';
+import { getEvents, getNews } from '../utils/content';
 import { Links } from './SocietiesPage';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -33,7 +33,17 @@ const union = [{
 function Profile({ org }) {
     usePageMeta({ title: org.name, description: org.description });
     const events = getEvents().filter(event => event.society === org.shortName);
-    const records = org.id === 'bfsu' ? union : leadership[org.id];
+    const news = getNews().filter(item => item.society === org.shortName);
+    const terms = org.id === 'bfsu' ? union : leadership[org.id];
+    const review = import.meta.env.MODE === 'review' && window.__leadershipReview?.[org.id];
+    const records = review ? terms.map(term => ({
+        ...term,
+        members: term.members.map(member => ({
+            ...member,
+            portrait: review[term.label]?.portraits?.[member.name] || member.portrait,
+        })),
+        posters: review[term.label]?.posters || term.posters,
+    })) : terms;
     return <>
         <PageHeader title={org.name} lead={org.description}
             media={<OrgMark name={org.name} short={org.shortName} logo={org.logo} size="lg" className="mt-7 min-[950px]:mx-auto min-[950px]:mt-0" />}>
@@ -41,17 +51,21 @@ function Profile({ org }) {
                 <div className="mt-6"><Links org={org} /></div>}
         </PageHeader>
         <Container className="pb-24">
-            {records?.length > 0 && <Leadership records={records} />}
-            {events.length > 0 && <section className="py-14" aria-labelledby="activity-title">
-                <h2 id="activity-title" className="type-h2 mb-7">{org.shortName} activities</h2>
-                {events.map(event => <div className="flex flex-wrap items-center justify-between gap-4 border-t border-bfsu-line py-5" key={event.slug}>
-                    <Link className="inline-flex items-center gap-4 text-lg hover:text-bfsu-gold-text" to={'/events/' + event.slug}>
-                        {event.title} <ArrowRight size={18} className="shrink-0" aria-hidden />
-                    </Link>
-                    <Aftermovie event={event} />
-                </div>)}
-            </section>}
-            <Link className="inline-flex items-center gap-3 text-bfsu-gold-text" to={'/societies#' + org.id}>
+            {records?.length > 0 && <Leadership records={records} review={Boolean(review)} />}
+            <section className="society-spread">
+                <h2 className="type-h2">Signature <em>initiatives</em></h2>
+                <ul>{org.flagshipInitiatives.map(name => <li key={name}>{name}</li>)}</ul>
+            </section>
+            {[['events', events, 'Event coverage'], ['news', news, 'Recent news']].map(([path, items, title]) =>
+                items.length > 0 && <section key={path} className="society-spread">
+                    <h2 className="type-h2">{title}</h2>
+                    <ul>{items.map(item => <li key={item.slug}>
+                        <Link className="link-underline" to={'/' + path + '/' + item.slug}>{item.title}</Link>
+                    </li>)}</ul>
+                </section>
+            )}
+            <Recordings events={events} showTitles />
+            <Link className="mt-10 inline-flex items-center gap-3 text-bfsu-gold-text" to={'/societies#' + org.id}>
                 <ArrowLeft size={18} aria-hidden /> All societies
             </Link>
         </Container>

@@ -1,0 +1,117 @@
+/* Paper and light sit behind the site. The moving layer has no blur filter. */
+:root {
+  --radiance: 203 154 73;
+  --bg: 251 248 240;
+  --bg-subtle: 242 237 225;
+  --ink: 34 31 25;
+  --muted: 87 80 70;
+  --btn: 34 30 23;
+}
+.dark, .scope-dark {
+  --bg: 10 10 9;
+  --bg-subtle: 19 18 16;
+  --surface-solid: 28 26 23;
+  --ink: 249 246 237;
+  --muted: 192 187 177;
+  --btn: 231 201 141;
+  --btn-fg: 19 16 10;
+  --gold-text: 231 201 141;
+  --line: rgb(250 237 209 / .15);
+  --radiance: 185 146 74;
+}
+#root { isolation:isolate; }
+.atmosphere {
+  position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
+  background:linear-gradient(118deg,rgb(var(--radiance)/.045),transparent 48%,rgb(var(--radiance)/.022));
+}
+.atmosphere div {
+  position:absolute; inset:-20%;
+  background:radial-gradient(ellipse 48% 50% at 75% 15%,rgb(var(--radiance)/.115),transparent 98%),
+             radial-gradient(ellipse 38% 54% at 12% 87%,rgb(var(--radiance)/.065),transparent 98%);
+}
+.atmosphere::after {
+  content:''; position:absolute; inset:0; opacity:.028;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0h144v144H0z' filter='url(%23n)' opacity='.88'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion:no-preference) {
+  .atmosphere[data-static=false] div { transition:transform 1.7s ease-out; }
+  @supports (animation-timeline:scroll()) {
+    .atmosphere[data-static=false] div { animation:daylight linear both; animation-timeline:scroll(root); }
+    @keyframes daylight { from { translate:-4% 0; } to { translate:5% 12%; } }
+  }
+}
+.masthead.over-window.past-hero-top::before { background:rgb(var(--bg)); backdrop-filter:none; }
+.masthead.over-window.past-hero-top::after { display:none; }
+.colophon, main .bg-bfsu-primary { background:#100f0d; }
+#anniversary {
+  background:linear-gradient(108deg,#15130f 0%,#0d0c09 78%,#100f0d);
+}
+.dark #anniversary { background:linear-gradient(175deg,#15130eaa,transparent 96%); }
+.life { border-color:var(--line); }
+.life .cedar { --wash:89 110 102; }
+.life .honey { --wash:177 140 82; }
+.life .clay { --wash:160 107 88; }
+.life .slate { --wash:92 111 128; }
+.life-window { overscroll-behavior-inline:contain; }
+.life .life-link, .action-ghost { border-bottom:none; }
+.life .life-link,.action-ghost,.society-spread a.link-underline {
+  background:linear-gradient(currentColor,currentColor) no-repeat left calc(100% - .25rem) / 100% 1px;
+}
+.action-secondary { background-color:rgb(var(--radiance)/.11); }
+.action-secondary:hover { background-color:rgb(var(--radiance)/.19); }
+.action:not(.action-ghost) { border-radius:.35rem; }
+.action { gap:.75rem; }
+.window .discover.liquid { border-radius:.52rem; padding-inline:1.8rem; font-weight:500; }
+.hero-socials a { border-radius:.45rem; color:#fffcf3; background:#0909082b; }
+.morning .hero-socials a { color:#191915; background:#fffcf347; }
+.hero-socials a:is(:hover,:focus-visible) { background:#13100973; }
+.morning .hero-socials a:is(:hover,:focus-visible) { background:#fffdf0c9; }
+@media (prefers-reduced-motion:no-preference) {
+  .hero-socials a { transition:background .28s; }
+  .action-ghost:is(:hover,:focus-visible), .life-link:is(:hover,:focus-visible) { animation:ink-line .55s var(--ease); }
+  @keyframes ink-line {
+    0% { background-position-x:right; }
+    45% { background-position-x:right; background-size:0 1px; }
+    46% { background-position-x:left; background-size:0 1px; }
+    100% { background-position-x:left; background-size:100% 1px; }
+  }
+}
+.development {
+  margin:auto; width:min(30rem,calc(100vw - 2rem)); max-height:calc(100dvh - 2rem);
+  padding:clamp(2.3rem,5vw,3.25rem) clamp(1.5rem,5vw,3rem); border-radius:1rem;
+  background:linear-gradient(145deg,rgb(var(--radiance)/.09),transparent 55%),rgb(var(--surface-solid)/.89);
+  color:rgb(var(--ink)); text-align:center; border:1px solid rgb(var(--radiance)/.34);
+  backdrop-filter:blur(22px); box-shadow:0 22px 80px #0003;
+}
+.development::backdrop { background:#09080569; backdrop-filter:blur(5px); }
+html:has(.development[open]) { overflow:hidden; }
+.development img { margin:auto; object-fit:contain; }
+.development h2 { font:400 clamp(2.4rem,6vw,3.35rem)/1 var(--display); letter-spacing:-.04em; margin:1.65rem 0 1rem; }
+.development em { display:block; color:rgb(var(--gold-text)); }
+.development p { color:rgb(var(--muted)); line-height:1.65; text-wrap:pretty; margin-bottom:1.8rem; }
+.development-close { position:absolute; top:.6rem; right:.6rem; display:grid; place-items:center; width:44px; height:44px; }
+.development-close:hover { color:rgb(var(--gold-text)); }
+@media (prefers-reduced-motion:no-preference) {
+  .development[open] { animation:notice-in .38s var(--ease); }
+  .development[open]::backdrop { animation:notice-fade .32s ease; }
+  .development[data-closing=true], .development[data-closing=true]::backdrop { animation:notice-out .2s ease-in both; }
+  @keyframes notice-in { from { opacity:0; transform:translateY(.7rem); } }
+  @keyframes notice-fade { from { opacity:0; } }
+  @keyframes notice-out { to { opacity:0; } }
+}
+.society-spread {
+  display:grid; grid-template-columns:1fr 2fr; align-items:baseline; gap:clamp(2rem,4vw,5rem);
+  padding-block:clamp(2.5rem,5vw,5rem); border-bottom:1px solid var(--line);
+}
+.society-spread li { font-size:clamp(1.1rem,1.5vw,1.4rem); padding-block:.65rem; }
+.society-spread a.link-underline { background-size:0 1px; }
+.society-spread a.link-underline:hover { color:rgb(var(--gold-text)); }
+.recordings a { display:grid; grid-template-columns:auto 1fr auto auto; align-items:center; gap:.9rem; padding-block:1.1rem; border-bottom:1px solid var(--line); font-size:1.1rem; }
+.recordings a:is(:hover,:focus-visible),.recordings svg { color:rgb(var(--gold-text)); }
+.recordings small { color:rgb(var(--muted)); }
+.recordings > div > div+div { margin-top:2.25rem; }
+@media(max-width:950px) { .society-spread { grid-template-columns:minmax(0,1fr); gap:1.2rem; } }
+@media(max-width:540px) {
+  .recordings a { grid-template-columns:auto 1fr auto; gap:.25rem .8rem; }
+  .recordings small { grid-area:2/2; }
+}

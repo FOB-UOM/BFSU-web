@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { lifeFrames } from '../data/life';
 import { PhotoViewer } from '../components/PhotoViewer';
 import { getEventBySlug } from '../utils/content';
@@ -11,19 +10,30 @@ const photos = lifeFrames.flatMap(frame => frame.photo ? [frame.photo] : []);
 const number = i => String(i + 1).padStart(2, '0');
 
 // Keep the network idle until a print approaches the screen horizontally AND vertically.
+const loadPrint = new WeakMap();
+let nearGallery;
 function Print({ photo, width }) {
     const holder = useRef(null);
     const [ready, setReady] = useState(false);
     useEffect(() => {
-        if (!window.IntersectionObserver) return setReady(true);
-        const observer = new IntersectionObserver(([entry]) => {
-            if (entry.isIntersecting) {
-                setReady(true);
-                observer.disconnect();
+        if (!window.IntersectionObserver) {
+            setReady(true);
+            return;
+        }
+        const node = holder.current;
+        nearGallery ??= new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                loadPrint.get(entry.target)?.(true);
+                nearGallery.unobserve(entry.target);
             }
         }, { rootMargin: '400px', scrollMargin: '0px 320px' });
-        observer.observe(holder.current);
-        return () => observer.disconnect();
+        loadPrint.set(node, setReady);
+        nearGallery.observe(node);
+        return () => {
+            nearGallery.unobserve(node);
+            loadPrint.delete(node);
+        };
     }, []);
     const sizes = `(max-width: 899px) ${width * 1.8}vw, ${width}vw`;
     return <picture ref={holder} className={width >= 29 ? 'life-wide' : undefined}>
@@ -40,7 +50,7 @@ function details(photo) {
     const event = photo.event && getEventBySlug(photo.event);
     return <>
         {photo.date && <time className="block text-sm" dateTime={photo.date}>{formatDate(photo.date)}</time>}
-        {event && <Link to={`/events/${event.slug}`}>{event.title} <ArrowRight size={16} /></Link>}
+        {event && <Link to={`/events/${event.slug}`}>{event.title}</Link>}
         {photo.href && <a href={photo.href}>More about this photograph</a>}
     </>;
 }
@@ -65,7 +75,7 @@ export function LifeSection() {
             <div className="life-stage">
                 <div className="frame life-heading">
                     <h2 id="life-title"><em>Life</em> at BFSU</h2>
-                    <Link to="/gallery" className="life-link">Full gallery <ArrowRight aria-hidden size={19} /></Link>
+                    <Link to="/gallery" className="life-link">Full gallery</Link>
                 </div>
                 <PhotoViewer images={photos} title="Life at BFSU" details={details}>
                     {open => <div className="life-window" role="region" aria-label={photos.length ? 'Photographic collection' : 'Planned photographs'} tabIndex={0}>

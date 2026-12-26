@@ -67,8 +67,6 @@ button.life-print { cursor:zoom-in; }
 @media (prefers-reduced-motion:no-preference) {
   .life-paper img { opacity:0; transition:opacity .55s,scale .9s var(--ease); }
   .life-paper img.developed { opacity:1; }
-  .life-link svg { transition:transform .35s var(--ease); }
-  .life-link:hover svg { transform:translateX(4px); }
   button.life-print:is(:hover,:focus-visible) img { scale:1.045; }
 }
 @keyframes life-travel { to { transform:translateX(calc(100vw - 100%)); } }
@@ -77,16 +75,16 @@ button.life-print { cursor:zoom-in; }
 @keyframes life-progress { from { transform:scaleX(.025); } to { transform:scaleX(1); } }
 @supports (animation-timeline:view()) and (animation-range:contain) {
   @media (min-width:900px) and (min-height:640px) and (max-aspect-ratio:3/1) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-    .life { height:290svh; view-timeline:--life block; }
+    .life { height:270svh; view-timeline:--life block; }
     .life-stage {
       position:sticky; top:0; height:100svh; display:flex; flex-direction:column;
       justify-content:center; padding-block:clamp(70px,10svh,110px) 1rem;
     }
     main .life h2 { font-size:min(6.1vw,9svh); }
     .life-heading { margin-bottom:1svh; }
-    .life-window { overflow:clip; flex:none; }
+    .life-window { overflow:clip; flex:none; contain:layout paint; }
     .life-track { animation:life-travel linear both; }
-    .life-print { animation:life-depth linear both; }
+    .life-print:nth-child(3n+2), .life-print:nth-child(4n) { animation:life-depth linear both; }
     .life-paper .life-wide { inset-inline:-5%; animation:life-pan linear both; }
     .life-index { display:flex; gap:1.25rem; color:rgb(var(--muted)); font-variant-numeric:tabular-nums; font-size:.8rem; margin-top:1svh; }
     .life-index span { height:1px; background:var(--line); flex:1; }

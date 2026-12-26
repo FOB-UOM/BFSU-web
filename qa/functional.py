@@ -9,6 +9,7 @@ def ok(condition, message):
 with sync_playwright() as p:
     b=p.chromium.launch(); ctx=b.new_context(viewport={'width':1366,'height':850},permissions=['clipboard-read','clipboard-write'])
     pg=ctx.new_page()
+    pg.add_init_script("sessionStorage.setItem('bfsu-notice-seen','1')")
     for code in ('BA', 'BPM', 'FSM'):
         pg.goto(B+'/careers?track='+code+'&location=Colombo')
         pg.locator('main h2#'+code).wait_for()
@@ -37,12 +38,13 @@ with sync_playwright() as p:
     ok(pg.evaluate('navigator.clipboard.readText()')=='bfsu.uom@gmail.com','copy email puts address on clipboard')
     ok(pg.get_by_role('button',name='Copied').is_visible(),'"Copied" state shown'); ok(pg.locator('a[href="mailto:bfsu.uom@gmail.com"]').count()>=1,'mailto link present')
     ok(pg.locator('form,input,textarea').count()==0,'no form on /contact')
-    # --- youtube facade
-    reqs=[]; pg.on('request',lambda r: reqs.append(r.url))
-    pg.goto(B+'/events/sobha-26'); pg.wait_for_timeout(500)
-    ok(not any('youtube' in u and 'embed' in u for u in reqs),'no YouTube request before click')
-    pg.get_by_role('button',name=re.compile('Play video')).click(); pg.wait_for_timeout(500)
-    ok('youtube-nocookie.com/embed/NnEjv0584XM' in pg.locator('iframe').get_attribute('src'),'privacy embed loads after click')
+    # --- External links only, including the separate drama recording
+    for url in ['/events/sobha-26', '/societies/soba']:
+        pg.goto(B+url)
+        pg.locator('.recordings').wait_for()
+        for video in ['NnEjv0584XM','xS_JkaRCdCg']:
+            ok(pg.locator(f'a[target="_blank"][href$="{video}"]').count()==1,'SOBHA recording '+video)
+        ok(pg.locator('iframe, video').count()==0,'no embedded players')
     # --- More menu keyboard
     pg.goto(B+'/'); pg.get_by_role('button',name=re.compile('More')).focus(); pg.keyboard.press('Enter'); ok(pg.locator('#more-menu').is_visible(),'More opens via keyboard')
     pg.keyboard.press('Escape'); ok(not pg.locator('#more-menu').is_visible(),'Escape closes More')
@@ -75,9 +77,9 @@ with sync_playwright() as p:
     ok(pg.get_by_role('dialog').is_visible(),'archived poster enlarges')
     pg.keyboard.press('Escape')
     # --- external requests only to allowed hosts
-    hosts=set(); pg2=ctx.new_page(); pg2.on('request',lambda r: hosts.add(re.sub(r'https?://([^/]+).*',r'\1',r.url)))
+    hosts=set(); pg2=ctx.new_page(); pg2.add_init_script("sessionStorage.setItem('bfsu-notice-seen','1')"); pg2.on('request',lambda r: hosts.add(re.sub(r'https?://([^/]+).*',r'\1',r.url)))
     for u in ['/','/careers','/societies','/academics/mot','/10-years','/resources']: pg2.goto(B+u); pg2.wait_for_timeout(300)
     print('  hosts contacted:',hosts); ok(hosts<={urlsplit(B).netloc},'no third-party requests on load')
     # --- mobile menu
-    m=b.new_context(viewport={'width':390,'height':844}).new_page(); m.goto(B+'/'); m.get_by_role('button',name='Open menu').click(); m.locator('#mobile-menu summary').click(); res_link=m.locator('#mobile-menu').get_by_role('link',name='Resources'); res_link.scroll_into_view_if_needed(); ok(m.locator('#mobile-menu').get_by_role('link',name='Careers').is_visible() and res_link.is_visible(),'mobile menu lists all sections')
+    m=b.new_context(viewport={'width':390,'height':844}).new_page(); m.add_init_script("sessionStorage.setItem('bfsu-notice-seen','1')"); m.goto(B+'/'); m.get_by_role('button',name='Open menu').click(); m.locator('#mobile-menu summary').click(); res_link=m.locator('#mobile-menu').get_by_role('link',name='Resources'); res_link.scroll_into_view_if_needed(); ok(m.locator('#mobile-menu').get_by_role('link',name='Careers').is_visible() and res_link.is_visible(),'mobile menu lists all sections')
     b.close()

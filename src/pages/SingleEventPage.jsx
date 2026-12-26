@@ -2,7 +2,7 @@ import React from 'react';
 import { useParams } from 'react-router-dom';
 import { Calendar, MapPin } from 'lucide-react';
 import { ArticleLayout } from '../components/ArticleLayout';
-import { Aftermovie } from '../components/Aftermovie';
+import { Recordings, recordingLinks } from '../components/Recordings';
 import { NotFoundPage } from './NotFoundPage';
 import { getEventBySlug } from '../utils/content';
 import { formatDate, formatDateRange } from '../utils/format';
@@ -27,8 +27,7 @@ export const SingleEventPage = () => {
             gallery={event.gallery}
             blocks={event.blocks}
             source={event.source}
-            sources={event.sources}
-            youtubeIds={event.youtubeIds}
+            sources={event.sources?.filter(s => !recordingLinks(event).some(r => r.url === s.url))}
             coverCredit={event.coverCredit}
             published={published}
             meta={
@@ -56,7 +55,7 @@ export const SingleEventPage = () => {
                 </>
             }
         >
-            {event.aftermovie && <div className="mt-7"><Aftermovie event={event} /></div>}
+            <Recordings events={[event]} />
         </ArticleLayout>
     );
 };

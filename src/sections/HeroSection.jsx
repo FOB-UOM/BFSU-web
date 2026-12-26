@@ -7,7 +7,7 @@ import { useSeason } from '../context/SeasonContext';
 import { Snow } from '../components/Snow';
 import { Lens, glassEvents } from '../utils/glass';
 import { useTheme } from '../context/ThemeContext';
-import { ArrowDown, ArrowRight, MapPin } from 'lucide-react';
+import { ArrowDown, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { siteConfig } from '../data/siteConfig';
 
@@ -39,8 +39,8 @@ function UnionProfiles() {
         <div className="hero-socials">
             {[[facebook, FacebookIcon], [linkedin, LinkedInIcon]].map(([account, Icon]) => (
                 <a key={account.url} href={account.url} target="_blank" rel="noopener noreferrer"
-                    aria-label={`BFSU on ${account.label} (opens in a new tab)`} onPointerMove={attract}>
-                    <Icon size={29} />
+                    title={account.label} aria-label={`BFSU on ${account.label} (opens in a new tab)`} onPointerMove={attract}>
+                    <Icon size={account === facebook ? 25 : 23} />
                 </a>
             ))}
         </div>
@@ -153,7 +153,7 @@ export const HeroSection = () => {
             <div className="window-copy">
                 <p>{siteConfig.university}</p>
                 <HeroTitle />
-                <Link className="discover liquid" {...glassEvents} to="/about">Explore our union <ArrowRight size={19} aria-hidden="true" /></Link>
+                <Link className="discover liquid" {...glassEvents} to="/about">Explore our union</Link>
                 <UnionProfiles />
             </div>
             <div className="window-foot">

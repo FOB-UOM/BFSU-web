@@ -20,9 +20,9 @@ export const Home = () => {
             <HeroSection />
             <AboutSection />
             <AnniversarySection />
+            <LifeSection />
             <NewsSection />
             <EventsSection />
-            <LifeSection />
             <CommunitySection />
             <SocietiesSection />
             <DepartmentsSection />
