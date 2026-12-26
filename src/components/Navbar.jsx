@@ -24,16 +24,29 @@ export const Navbar = () => {
 
     const transparent = pathname === '/' && !isOpen;
     useLayoutEffect(() => {
-        if (!transparent) return;
         const header = wrapRef.current;
-        let last;
+        if (!header) return undefined;
+        let lastFrost;
+        let lastScrolled;
         const onScroll = () => {
-            const frost = Math.max(0, Math.min(1, window.scrollY / 118));
-            if (last !== frost) {
-                header.style.setProperty('--frost', String(frost));
-                header.classList.toggle('past-hero-top', frost === 1);
+            const y = window.scrollY;
+            const scrolled = y > 36;
+            if (lastScrolled !== scrolled) {
+                header.classList.toggle('is-scrolled', scrolled);
+                lastScrolled = scrolled;
             }
-            last = frost;
+            if (transparent) {
+                const frost = Math.max(0, Math.min(1, y / 118));
+                if (lastFrost !== frost) {
+                    header.style.setProperty('--frost', String(frost));
+                    header.classList.toggle('past-hero-top', frost === 1);
+                    lastFrost = frost;
+                }
+            } else if (lastFrost !== 1) {
+                header.style.setProperty('--frost', '1');
+                header.classList.remove('past-hero-top');
+                lastFrost = 1;
+            }
         };
         onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
@@ -108,7 +121,7 @@ export const Navbar = () => {
             <nav aria-label="Main">
                 <div className="mast-inner">
                     <Link to="/" className="signature" aria-label={`${siteConfig.shortName}, home`}>
-                        <img src="/images/logo.png" alt="" width="44" height="44" />
+                        <img src="/images/logo.png" alt="" width="34" height="34" />
                         <span>BFSU</span>
                     </Link>
 
@@ -140,7 +153,7 @@ export const Navbar = () => {
                                 More <ChevronDown size={14} aria-hidden="true" className={`transition-transform duration-300 ${moreOpen ? 'rotate-180' : ''}`} />
                             </button>
                             {moreOpen && (
-                                <ul onClick={(e) => { if (e.target.closest('a')) setMoreOpen(false); }} id="more-menu" className="dropdown absolute right-0 top-full mt-4 w-64 animate-drawer rounded-2xl p-2 shadow-lift">
+                                <ul onClick={(e) => { if (e.target.closest('a')) setMoreOpen(false); }} id="more-menu" className="dropdown absolute right-0 top-full mt-2.5 w-64 animate-drawer rounded-2xl p-2 shadow-lift">
                                     {moreLinks.map((l) => (
                                         <li key={l.to}>
                                             <NavLink to={l.to} className={({ isActive }) => `block rounded-xl px-4 py-3 text-sm font-medium transition-colors ${isActive ? 'text-bfsu-gold-text' : 'text-bfsu-ink hover:bg-bfsu-subtle'}`}>
@@ -177,7 +190,7 @@ export const Navbar = () => {
 
             {isOpen && (
                 <div onClick={(e) => { if (e.target.closest('a')) setIsOpen(false); }} id="mobile-menu" className="mobile-sheet animate-drawer lg:hidden">
-                    <div className="flex max-h-[calc(100dvh-76px)] flex-col gap-1 overflow-y-auto px-4 py-4">
+                    <div className="flex max-h-[calc(100dvh-56px)] flex-col gap-1 overflow-y-auto px-4 py-4">
                         {[{ name: 'Home', to: '/', end: true }, ...navLinks].map((link) => (
                             <NavLink
                                 key={link.to}

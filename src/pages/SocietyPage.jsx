@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { useState } from 'react';
 import { ArrowLeft, ChevronDown } from 'lucide-react';
 import { PageHeader } from '../components/ui/PageHeader';
@@ -6,30 +6,12 @@ import { Container } from '../components/ui/Container';
 import { OrgMark } from '../components/ui/OrgMark';
 import { Leadership } from '../components/Leadership';
 import { Recordings } from '../components/Recordings';
-import { societies } from '../data/societiesData';
+import { departmentalSocieties } from '../data/societiesData';
 import { leadership } from '../data/leadership';
-import { committeeData } from '../data/committeeData';
 import { usePageMeta } from '../utils/usePageMeta';
 import { getEvents, getNews } from '../utils/content';
 import { Links } from './SocietiesPage';
 import { NotFoundPage } from './NotFoundPage';
-
-const { current, archive } = committeeData;
-const union = [{
-    label: 'Announced ' + current.announced,
-    source: current.announcement,
-    sourceLabel: 'Union announcement',
-    members: current.members.map(person => ({
-        name: person.english || person.name,
-        lang: person.english ? 'en' : 'si',
-        role: person.role,
-        portrait: '/committee/' + person.portrait + '.webp',
-    })),
-    posters: [
-        { src: current.poster, thumb: current.thumbnail, alt: current.alt, caption: 'Committee poster' },
-        ...archive.map(item => ({ src: item.poster, alt: item.alt, caption: item.label })),
-    ],
-}];
 
 function Channels({ org }) {
     const [expanded, setExpanded] = useState(false);
@@ -44,8 +26,8 @@ function Channels({ org }) {
 
 function SocietySwitcher({ currentId }) {
     return (
-        <nav aria-label="Switch society" className="society-switcher">
-            {societies.map(item => (
+        <nav aria-label="Switch departmental society" className="society-switcher">
+            {departmentalSocieties.map(item => (
                 <Link
                     key={item.id}
                     to={'/societies/' + item.id}
@@ -63,7 +45,7 @@ function Profile({ org }) {
     usePageMeta({ title: org.name, description: org.description });
     const events = getEvents().filter(event => event.society === org.shortName);
     const news = getNews().filter(item => item.society === org.shortName);
-    const terms = org.id === 'bfsu' ? union : leadership[org.id];
+    const terms = leadership[org.id];
     const review = import.meta.env.MODE === 'review' && window.__leadershipReview?.[org.id];
     const records = review ? terms.map(term => ({
         ...term,
@@ -81,7 +63,7 @@ function Profile({ org }) {
             {(org.website || org.contactEmail || Object.values(org.socials).some(Boolean)) &&
                 <Channels key={org.id} org={org} />}
         </PageHeader>
-        <Container className="pb-24">
+        <Container className="pb-20">
             {records?.length > 0 && (
                 <Leadership
                     records={records}
@@ -103,7 +85,7 @@ function Profile({ org }) {
             )}
             <Recordings events={events} showTitles />
             <Link className="mt-10 inline-flex items-center gap-3 text-bfsu-gold-text" to={'/societies#' + org.id}>
-                <ArrowLeft size={18} aria-hidden /> All societies
+                <ArrowLeft size={18} aria-hidden /> All departmental societies
             </Link>
         </Container>
     </>;
@@ -111,6 +93,7 @@ function Profile({ org }) {
 
 export function SocietyPage() {
     const { id } = useParams();
-    const org = societies.find(item => item.id === id);
-    return org ? <Profile org={org} /> : <NotFoundPage what="society" backTo="/societies" backLabel="All societies" />;
+    if (id === 'bfsu') return <Navigate to="/about#committee" replace />;
+    const org = departmentalSocieties.find(item => item.id === id);
+    return org ? <Profile org={org} /> : <NotFoundPage what="society" backTo="/societies" backLabel="All departmental societies" />;
 }

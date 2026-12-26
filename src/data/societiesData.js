@@ -121,6 +121,8 @@ export const societies = [
     }
 ];
 
+export const departmentalSocieties = societies.filter((s) => s.id !== 'bfsu');
+
 export const academicUnits = [
     {
         "id": "bru",

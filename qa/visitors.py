@@ -12,13 +12,18 @@ with sync_playwright() as p:
     page.locator('.welcome-overlay').wait_for(state='detached')
     page.locator('.glass.active').wait_for()
     header = page.locator('.masthead')
-    height = header.bounding_box()['height']
+    hero_height = header.bounding_box()['height']
+    assert 60 <= hero_height <= 68, hero_height
     for y in [0, 55, 125, 0]:
         page.evaluate("y => scrollTo({top:y,behavior:'instant'})", y)
-        page.wait_for_timeout(180)
+        page.wait_for_timeout(340)
         level = float(header.evaluate("n=>getComputedStyle(n,'::before').opacity"))
         assert abs(level - min(1, y/118)) < .02, level
-        assert header.bounding_box()['height'] == height
+        h = header.bounding_box()['height']
+        if y > 36:
+            assert 54 <= h <= 60, (y, h)
+        else:
+            assert 60 <= h <= 68, (y, h)
     page.get_by_role('button', name='Pause rain').click()
     page.reload()
     page.get_by_role('button', name='Resume rain').wait_for()
@@ -36,10 +41,10 @@ with sync_playwright() as p:
             }"""), (width, code.inner_text())
     print('PASS continuous masthead, persistent pause, BA/BPM/FSM and viewport widths')
     page.locator('.scroll-cue').click()
-    page.wait_for_function("Math.abs(document.querySelector('#about').getBoundingClientRect().top-112)<5")
+    page.wait_for_function("Math.abs(document.querySelector('#about').getBoundingClientRect().top-80)<6")
     page.locator('#about a[href="/about#committee"]').click()
     page.locator('#committee').wait_for()
-    page.wait_for_function("Math.abs(document.querySelector('#committee').getBoundingClientRect().top-112)<5")
+    page.wait_for_function("Math.abs(document.querySelector('#committee').getBoundingClientRect().top-80)<6")
     assert page.locator('.roster li').count() == 11
     assert page.locator('.roster img').count() == 11
     page.locator('.roster img').first.evaluate('img=>img.decode()')
