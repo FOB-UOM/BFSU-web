@@ -51,7 +51,7 @@ export const societies = [
             "needsConfirmation": true
         },
         "website": null,
-        "contactEmail": "info@cbaforum.lk",
+        "contactEmail": "societyofba@gmail.com",
         "socials": {
             "linkedin": "https://www.linkedin.com/company/society-of-business-of-business-analytics",
             "youtube": "https://www.youtube.com/@SocietyofBusinessAnalytics",

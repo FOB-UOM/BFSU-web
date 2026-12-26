@@ -64,9 +64,13 @@ const AnimatedDigits = ({ value, className = '' }) => (
 export const AnniversaryCountdown = ({ variant = 'integrated', className = '' }) => {
     const { anniversary } = siteConfig;
     const container = useRef(null);
+    const confirmedIso = !anniversary.celebrationIsHypothetical ? anniversary.celebrationDateIso : null;
     const { days, hours, minutes, seconds, isComplete } = useCelebrationCountdown(
-        anniversary.celebrationDateIso, container
+        confirmedIso, container
     );
+
+    // Never render a public countdown until an official celebration date is confirmed.
+    if (!confirmedIso || !anniversary.celebrationDate) return null;
 
     const units = [
         { label: 'Days', value: String(days) },

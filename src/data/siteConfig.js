@@ -49,10 +49,8 @@ export const siteConfig = {
     // `establishedDate` / `statutoryDate` are VERIFIED: the Faculty of Business was
     // established by Gazette Extraordinary No. 2005/12 on 8 February 2017, so its
     // 10-year statutory milestone falls on 8 February 2027.
-    // The celebration countdown below uses a centralized hypothetical demonstration
-    // date (10 September 2027, 10:00 AM Asia/Colombo). Update `celebrationDate`,
-    // `celebrationDateIso`, and `celebrationIsHypothetical` here once the Dean's
-    // Office / BFSU confirms the official celebration date.
+    // `celebrationDate` / `celebrationDateIso` remain null until the Dean's Office
+    // or BFSU confirms an official celebration date.
     anniversary: {
         enabled: true,
         pill: '10 years (2017–2027)',
@@ -62,12 +60,12 @@ export const siteConfig = {
         body: 'The Faculty of Business was established on 8 February 2017. Dates and details of the anniversary celebrations will be announced here and on our official pages as soon as they are confirmed.',
         establishedDate: '2017-02-08',
         statutoryDate: '2027-02-08',
-        celebrationDate: '10 September 2027, 10:00 AM (Sri Lanka Time)',
-        celebrationDateIso: '2027-09-10T10:00:00+05:30',
+        celebrationDate: null,
+        celebrationDateIso: null,
         celebrationTimeZone: 'Asia/Colombo',
-        celebrationIsHypothetical: true,
+        celebrationIsHypothetical: false,
         celebrationNotice:
-            'Hypothetical date for demonstration purposes. Official celebration date to be announced.',
+            'Official celebration dates and programme will be announced once confirmed.',
     },
 
     social: {

@@ -39,7 +39,18 @@ export const TenYearsPage = () => {
                         </p>
                     </div>
                     <div className="lg:col-span-7">
-                        <AnniversaryCountdown variant="surface" />
+                        {anniversary.celebrationDateIso && !anniversary.celebrationIsHypothetical ? (
+                            <AnniversaryCountdown variant="surface" />
+                        ) : (
+                            <div className="border-y border-bfsu-line py-6">
+                                <p className="text-sm font-semibold text-bfsu-gold-text">
+                                    {anniversary.status}
+                                </p>
+                                <p className="mt-2 max-w-xl text-base leading-relaxed text-bfsu-muted">
+                                    {anniversary.celebrationNotice}
+                                </p>
+                            </div>
+                        )}
                     </div>
                 </div>
             </PageHeader>

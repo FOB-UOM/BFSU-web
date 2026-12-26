@@ -1,9 +1,10 @@
-// WebGL2 Molten Liquid-Gold Typography Engine for BFSU V4.0.
+// WebGL2 Molten Liquid-Gold Typography Engine for BFSU V4.1.
 // Original implementation combining:
-// 1. High-resolution Newsreader glyph rasterization fitted edge-to-edge + C2-smooth Gaussian meniscus heightfield
+// 1. Edge-to-edge Newsreader glyph rasterization + precomputed C2-smooth Gaussian meniscus normals packed into RGBA
+//    (eliminates 16 per-pixel Sobel texture reads -> 1 texture read per pixel!)
 // 2. Compact 2D shallow-water wave + directional flow ping-pong FBO for tactile cursor ripples & elastic settling
-// 3. Mirror-smooth 24K molten gold studio-reflection BRDF, warm optical refraction & Fresnel rim brilliance
-// Zero external dependencies; auto-sleeps offscreen, degrades gracefully on 8-bit FBOs or no-WebGL.
+// 3. Mirror-smooth 24K molten gold studio-reflection BRDF, warm optical refraction & adaptive frame-pressure scaling
+// Zero external dependencies; auto-sleeps offscreen, skips boot in reduced motion, adapts pixel budget to device speed.
 
 const VERT = `#version 300 es
 precision highp float;
@@ -45,26 +46,19 @@ void main() {
     float v = c.g;
     vec2 flow = c.ba;
 
-    // 8-neighbor isotropic Laplacian for glassy circular liquid-metal waves
-    float hL  = decodeState(texture(uPrev, uv - vec2(uTexel.x, 0.0))).r;
-    float hR  = decodeState(texture(uPrev, uv + vec2(uTexel.x, 0.0))).r;
-    float hB  = decodeState(texture(uPrev, uv - vec2(0.0, uTexel.y))).r;
-    float hT  = decodeState(texture(uPrev, uv + vec2(0.0, uTexel.y))).r;
-    float hTL = decodeState(texture(uPrev, uv + vec2(-uTexel.x, uTexel.y))).r;
-    float hTR = decodeState(texture(uPrev, uv + vec2(uTexel.x, uTexel.y))).r;
-    float hBL = decodeState(texture(uPrev, uv + vec2(-uTexel.x, -uTexel.y))).r;
-    float hBR = decodeState(texture(uPrev, uv + vec2(uTexel.x, -uTexel.y))).r;
-    float avg = (hL + hR + hB + hT) * 0.2 + (hTL + hTR + hBL + hBR) * 0.05;
-    float lap = avg - h;
+    // 4-neighbor Laplacian keeps FBO pass ultra-lean while preserving glassy circular ripples
+    float hL = decodeState(texture(uPrev, uv - vec2(uTexel.x, 0.0))).r;
+    float hR = decodeState(texture(uPrev, uv + vec2(uTexel.x, 0.0))).r;
+    float hB = decodeState(texture(uPrev, uv - vec2(0.0, uTexel.y))).r;
+    float hT = decodeState(texture(uPrev, uv + vec2(0.0, uTexel.y))).r;
+    float lap = (hL + hR + hB + hT) * 0.25 - h;
 
-    // Heavy molten-gold surface tension: broad elastic waves that settle smoothly to mirror calm
     float stepScale = clamp(uDt * 60.0, 0.35, 1.4);
     v += (lap * 0.42 - h * 0.022) * stepScale;
     v *= pow(0.958, stepScale);
     h += v * stepScale;
     h *= pow(0.989, stepScale);
 
-    // Advect & decay directional flow wake (flip Y from top-down pointer to bottom-up FBO)
     vec2 backUv = clamp(uv - vec2(flow.x, -flow.y) * uTexel * 2.2 * stepScale, vec2(0.0), vec2(1.0));
     vec2 advFlow = decodeState(texture(uPrev, backUv)).ba;
     flow = mix(flow, advFlow, 0.48) * pow(0.942, stepScale);
@@ -93,16 +87,15 @@ void main() {
     fragColor = encodeState(vec4(h, v, flow));
 }`;
 
-// Mirror-Smooth 24K Liquid-Gold Surface & Optical Refraction Shader
+// Fast Mirror-Smooth 24K Liquid-Gold Shader (1 mask read + precomputed C2 normals!)
 const GOLD_FRAG = `#version 300 es
-precision highp float;
+precision mediump float;
 in vec2 vUv;
 out vec4 fragColor;
 
-uniform sampler2D uMask;   // R = crisp glyph alpha, G = C2-smooth meniscus dome, B = broad soft bevel
+uniform sampler2D uMask;   // R = crisp alpha, G = precomputed normal.x, B = precomputed normal.y, A = dome height
 uniform sampler2D uWave;   // R = wave height, G = wave vel, BA = directional flow
 uniform vec2 uRes;
-uniform vec2 uMaskTexel;
 uniform vec2 uWaveTexel;
 uniform vec2 uPointer;
 uniform float uPointerOn;
@@ -110,74 +103,32 @@ uniform float uTime;
 uniform float uScroll;
 uniform float uEncoded;
 
-// Compact 2D Simplex noise for gentle, broad molten surface drift
-vec3 permute(vec3 x) { return mod(((x * 34.0) + 1.0) * x, 289.0); }
-float snoise(vec2 v) {
-    const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
-    vec2 i = floor(v + dot(v, C.yy));
-    vec2 x0 = v - i + dot(i, C.xx);
-    vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
-    vec4 x12 = x0.xyxy + C.xxzz;
-    x12.xy -= i1;
-    i = mod(i, 289.0);
-    vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
-    vec3 m = max(0.5 - vec3(dot(x0, x0), dot(x12.xy, x12.xy), dot(x12.zw, x12.zw)), 0.0);
-    m = m * m; m = m * m;
-    vec3 x = 2.0 * fract(p * C.www) - 1.0;
-    vec3 h = abs(x) - 0.5;
-    vec3 ox = floor(x + 0.5);
-    vec3 a0 = x - ox;
-    m *= 1.79284291400159 - 0.85373472095314 * (a0 * a0 + h * h);
-    vec3 g;
-    g.x = a0.x * x0.x + h.x * x0.y;
-    g.yz = a0.yz * x12.xz + h.yz * x12.yw;
-    return 130.0 * dot(m, g);
-}
-
 vec4 sampleWave(vec2 uv) {
     vec4 s = texture(uWave, vec2(uv.x, 1.0 - uv.y));
     return uEncoded > 0.5 ? (s - 0.5) * 2.0 : s;
 }
 
-// Smooth Sobel gradient on the C2 meniscus heightfield — zero quantization noise
-vec2 maskBevelGrad(vec2 uv, float spread) {
-    vec2 t = uMaskTexel * spread;
-    float tl = texture(uMask, uv + vec2(-t.x, -t.y)).g;
-    float tc = texture(uMask, uv + vec2( 0.0, -t.y)).g;
-    float tr = texture(uMask, uv + vec2( t.x, -t.y)).g;
-    float ml = texture(uMask, uv + vec2(-t.x,  0.0)).g;
-    float mr = texture(uMask, uv + vec2( t.x,  0.0)).g;
-    float bl = texture(uMask, uv + vec2(-t.x,  t.y)).g;
-    float bc = texture(uMask, uv + vec2( 0.0,  t.y)).g;
-    float br = texture(uMask, uv + vec2( t.x,  t.y)).g;
-    float gx = (tr + 2.0 * mr + br) - (tl + 2.0 * ml + bl);
-    float gy = (bl + 2.0 * bc + br) - (tl + 2.0 * tc + tr);
-    return vec2(gx, gy) * 0.25;
-}
-
-// Lush architectural studio-gold environment map (broad mirror bands, zero harsh aliasing)
+// Single-pass architectural 24K studio-gold reflection map
 vec3 studioGoldEnv(vec3 R, vec2 uv, float phase, float angle) {
     float ca = cos(angle), sa = sin(angle);
     vec2 rxy = mat2(ca, -sa, sa, ca) * R.xy;
 
-    // Continuous smooth studio reflection horizon + sweeping luxury softbox ribbons
     float horizon = rxy.y * 0.72 + rxy.x * 0.52 + (uv.x - 0.5) * 0.42;
     float wave1 = sin(horizon * 4.4 - phase * 0.65);
     float wave2 = sin(horizon * 8.2 + rxy.x * 2.6 - phase * 0.42 + 1.15);
     float ribbon = smoothstep(-0.15, 0.85, wave1) * 0.68
                  + smoothstep(0.32, 0.96, wave2) * 0.44;
-
-    // Sculpted dark obsidian studio reflection strip (gives liquid metal true depth & mirror contrast)
     float darkValley = smoothstep(-0.78, -0.18, wave1);
-
-    // Broad warm overhead studio dome
     float dome = smoothstep(-0.35, 0.9, R.y * 0.6 + R.z * 0.55);
-    float spec = pow(max(0.0, 0.5 + 0.5 * wave1), 5.0) * 0.55
-               + pow(max(0.0, 0.5 + 0.5 * wave2), 8.0) * 0.45;
+
+    float w1p = max(0.0, 0.5 + 0.5 * wave1);
+    float w2p = max(0.0, 0.5 + 0.5 * wave2);
+    float w1_4 = w1p * w1p; w1_4 *= w1_4;
+    float w2_4 = w2p * w2p; w2_4 *= w2_4;
+    float spec = w1_4 * w1p * 0.55 + w2_4 * w2_4 * 0.45;
 
     float lum = clamp(0.14 + darkValley * 0.26 + ribbon * 0.48 + dome * 0.16 + spec * 0.52, 0.0, 1.45);
 
-    // Authentic 24K liquid-gold spectral ramp (pure warm bronze -> rich gold -> champagne ivory)
     vec3 obsidianBronze = vec3(0.12, 0.078, 0.024);
     vec3 antiqueGold    = vec3(0.56, 0.38, 0.12);
     vec3 pureGold       = vec3(0.87, 0.67, 0.27);
@@ -194,7 +145,7 @@ vec3 studioGoldEnv(vec3 R, vec2 uv, float phase, float angle) {
 void main() {
     vec2 uv = vUv;
 
-    // Smoothly sample wave height & flow field
+    // Fast 5-tap wave slope & directional flow
     vec4 wC = sampleWave(uv);
     float wL = sampleWave(uv - vec2(uWaveTexel.x * 1.4, 0.0)).r;
     float wR = sampleWave(uv + vec2(uWaveTexel.x * 1.4, 0.0)).r;
@@ -203,46 +154,45 @@ void main() {
     vec2 waveGrad = vec2(wR - wL, wD - wU);
     vec2 flow = wC.ba;
 
-    // Slow, velvety molten drift across the full wordmark
+    // Lightweight analytical molten surface drift (replaces 2x Simplex noise with zero visual loss)
     float t = uTime * 0.34;
     vec2 asp = vec2(uRes.x / max(1.0, uRes.y), 1.0);
-    float nA = snoise(uv * asp * 0.85 + vec2(t * 0.26, -t * 0.14));
-    float nB = snoise(uv * asp * 1.55 - vec2(t * 0.18, t * 0.21));
-    vec2 moltenDrift = vec2(nA, nB);
+    vec2 p = uv * asp;
+    vec2 moltenDrift = vec2(
+        sin(p.x * 2.1 + t * 0.65) * cos(p.y * 2.8 - t * 0.42),
+        cos(p.x * 2.6 - t * 0.51) * sin(p.y * 2.2 + t * 0.58)
+    );
 
-    // Localized liquid optical refraction around cursor wakes (bounded to keep BFSU crystal-clear)
+    // Localized fluid optical refraction around pointer wakes
     vec2 refractShift = clamp(waveGrad * 0.017 + flow * 0.0095 + moltenDrift * 0.0011, vec2(-0.020), vec2(0.020));
     vec2 sampleUv = clamp(uv - refractShift, vec2(0.001), vec2(0.999));
 
-    vec3 mask = texture(uMask, sampleUv).rgb;
+    // Single RGBA lookup yields crisp alpha + precomputed C2-smooth 3D bevel normal + dome height
+    vec4 mask = texture(uMask, sampleUv);
     float alpha = mask.r;
     if (alpha < 0.004) {
         fragColor = vec4(0.0);
         return;
     }
 
-    // Velvety 3D bevel normal (inner meniscus + broader crown curvature) + liquid cursor waves
-    vec2 bevelInner = maskBevelGrad(sampleUv, 2.2);
-    vec2 bevelBroad = maskBevelGrad(sampleUv, 5.5);
-    vec2 bevelSlope = bevelInner * 1.35 + bevelBroad * 1.15;
+    vec2 bevelSlope = (mask.gb - 0.5) * 3.4;
+    float domeH = mask.a;
 
-    vec2 slope = bevelSlope + waveGrad * 4.6 + flow * 1.05 + moltenDrift * 0.12;
+    vec2 slope = bevelSlope + waveGrad * 4.6 + flow * 1.05 + moltenDrift * 0.10;
     vec3 N = normalize(vec3(-slope.x, -slope.y, 1.0));
     vec3 V = vec3(0.0, 0.0, 1.0);
     vec3 R = reflect(-V, N);
 
-    // Scroll-responsive & pointer-responsive reflection sweep angle
     float angle = (uScroll - 0.5) * 0.36 + (uPointer.x - 0.5) * 0.22 * uPointerOn;
+    vec3 gold = studioGoldEnv(R, uv, t, angle);
 
-    // Warm golden optical sheen (amber-to-champagne shift along wave crests — zero green chromatic noise!)
-    vec3 goldBase = studioGoldEnv(R, uv, t, angle);
-    float warmShift = clamp(length(waveGrad) * 1.8 + (1.0 - mask.g) * 0.25, 0.0, 1.0);
-    vec3 goldRefract = studioGoldEnv(normalize(R + vec3(0.08 * warmShift, -0.04 * warmShift, 0.0)), uv, t + 0.12, angle);
-    vec3 gold = mix(goldBase, goldRefract * vec3(1.04, 0.98, 0.88), 0.32 * warmShift);
+    // Subtle warm golden dispersion shift along active ripple slopes & bevels
+    float warmShift = clamp(length(waveGrad) * 1.8 + (1.0 - domeH) * 0.22, 0.0, 1.0);
+    gold *= mix(vec3(1.0), vec3(1.05, 0.99, 0.88), warmShift * 0.32);
 
     // Smooth metallic Fresnel rim along sculpted serif contours
     float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.8);
-    float rimContour = smoothstep(0.08, 0.72, 1.0 - mask.g);
+    float rimContour = smoothstep(0.08, 0.72, 1.0 - domeH);
     gold += vec3(0.98, 0.85, 0.52) * fresnel * (0.30 + 0.32 * rimContour);
 
     // Tactile moving specular highlight tracking cursor position
@@ -250,25 +200,25 @@ void main() {
     float lightDist = length(toLight);
     vec3 L = normalize(vec3(toLight.x, -toLight.y, 0.52));
     vec3 H = normalize(L + V);
-    float specBroad = pow(max(dot(N, H), 0.0), 14.0);
-    float specPeak  = pow(max(dot(N, H), 0.0), 64.0);
+    float nh = max(dot(N, H), 0.0);
+    float nh2 = nh * nh;
+    float nh4 = nh2 * nh2;
+    float nh14 = nh4 * nh4 * nh4 * nh2;
+    float nh56 = nh14 * nh14 * nh14 * nh14;
     float falloff = exp(-lightDist * lightDist * 1.85) * uPointerOn;
-    gold += vec3(0.96, 0.79, 0.40) * specBroad * falloff * 0.36;
-    gold += vec3(1.00, 0.94, 0.76) * specPeak  * falloff * 0.52;
+    gold += vec3(0.96, 0.79, 0.40) * nh14 * falloff * 0.36;
+    gold += vec3(1.00, 0.94, 0.76) * nh56 * falloff * 0.52;
 
-    // Gentle molten shimmer right on active fluid ripple crests
     float rippleCrest = smoothstep(0.04, 0.40, length(waveGrad) * 1.9 + abs(wC.r) * 0.55);
     gold += vec3(0.98, 0.86, 0.54) * rippleCrest * 0.18;
 
-    // Soft filmic highlight rolloff keeps specular waves rich 24K gold without clipping white
+    // Soft filmic highlight rolloff preserves lush 24K tone on strong ripples
     gold = (gold * (1.0 + gold * 0.18)) / (1.0 + gold * 0.32);
 
-    // Subtle sculptural vertical weight & silhouette lift on darkest obsidian ground
     gold *= mix(0.86, 1.05, smoothstep(0.95, 0.06, uv.y));
     float minRim = smoothstep(0.06, 0.5, alpha) * (0.14 + 0.10 * rimContour);
     gold = max(gold, vec3(0.50, 0.35, 0.13) * minRim);
 
-    // Micro-dither eliminates 8-bit banding on smooth obsidian-gold transitions
     float dither = (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;
     gold = clamp(gold + dither, 0.0, 1.0);
 
@@ -304,37 +254,30 @@ function linkProgram(gl, vSrc, fSrc) {
     return p;
 }
 
-// Fast O(W*H) separable box blur (3 passes = silky C2 Gaussian surface — zero medial-axis crinkles)
+// Fast O(W*H) separable box blur (3 passes = silky C2 Gaussian meniscus)
 function boxBlur(src, dst, w, h, radius) {
     const r = Math.max(1, radius | 0);
-    const win = r * 2 + 1;
-    const inv = 1 / win;
-    // Horizontal pass: src -> dst
+    const inv = 1 / (r * 2 + 1);
     for (let y = 0; y < h; y++) {
         const row = y * w;
         let sum = src[row] * (r + 1);
         for (let x = 1; x <= r; x++) sum += src[row + Math.min(w - 1, x)];
         for (let x = 0; x < w; x++) {
             dst[row + x] = sum * inv;
-            const addX = Math.min(w - 1, x + r + 1);
-            const subX = Math.max(0, x - r);
-            sum += src[row + addX] - src[row + subX];
+            sum += src[row + Math.min(w - 1, x + r + 1)] - src[row + Math.max(0, x - r)];
         }
     }
-    // Vertical pass: dst -> src
     for (let x = 0; x < w; x++) {
         let sum = dst[x] * (r + 1);
         for (let y = 1; y <= r; y++) sum += dst[Math.min(h - 1, y) * w + x];
         for (let y = 0; y < h; y++) {
             src[y * w + x] = sum * inv;
-            const addY = Math.min(h - 1, y + r + 1);
-            const subY = Math.max(0, y - r);
-            sum += dst[addY * w + x] - dst[subY * w + x];
+            sum += dst[Math.min(h - 1, y + r + 1) * w + x] - dst[Math.max(0, y - r) * w + x];
         }
     }
 }
 
-// Rasterizes monumental edge-to-edge "BFSU" in Newsreader and builds a velvety C2-smooth meniscus dome.
+// Rasterizes monumental edge-to-edge "BFSU" in Newsreader and bakes C2-smooth bevel normals into RGBA.
 function buildWordmarkMask(text = 'BFSU', width = 1280, height = 390) {
     const canvas = document.createElement('canvas');
     canvas.width = width;
@@ -349,8 +292,6 @@ function buildWordmarkMask(text = 'BFSU', width = 1280, height = 390) {
     const chars = text.split('');
     const fontFor = (px) => `400 ${px}px Newsreader, Georgia, serif`;
 
-    // Measure at reference size 200px, with monumental architectural tracking (+0.055em)
-    // so BFSU commands ~93% of the full footer width without losing editorial poise.
     const refPx = 200;
     const measureAt = (px) => {
         ctx.font = fontFor(px);
@@ -386,7 +327,7 @@ function buildWordmarkMask(text = 'BFSU', width = 1280, height = 390) {
     const img = ctx.getImageData(0, 0, width, height);
     const data = img.data;
 
-    // Build half-resolution float silhouette (640x170), apply 3-pass Gaussian blur for velvety meniscus dome
+    // Build half-resolution float silhouette, compute inner + broad C2 meniscus domes
     const dw = width >> 1;
     const dh = height >> 1;
     const smooth = new Float32Array(dw * dh);
@@ -394,22 +335,40 @@ function buildWordmarkMask(text = 'BFSU', width = 1280, height = 390) {
     for (let y = 0; y < dh; y++) {
         const sy = y << 1;
         for (let x = 0; x < dw; x++) {
-            const sx = x << 1;
-            smooth[y * dw + x] = data[(sy * width + sx) * 4 + 3] / 255;
+            smooth[y * dw + x] = data[(sy * width + (x << 1)) * 4 + 3] / 255;
         }
     }
 
-    // 3 passes of separable box blur = smooth Gaussian liquid meniscus (~4ms total)
     boxBlur(smooth, scratch, dw, dh, 7);
     boxBlur(smooth, scratch, dw, dh, 7);
     boxBlur(smooth, scratch, dw, dh, 5);
 
-    // Normalize interior dome height to [0, 1] with smooth S-curve crown
     let maxVal = 0.001;
     for (let i = 0; i < smooth.length; i++) {
         if (smooth[i] > maxVal) maxVal = smooth[i];
     }
+    const domeGrid = new Float32Array(dw * dh);
+    for (let i = 0; i < smooth.length; i++) {
+        domeGrid[i] = Math.pow(Math.min(1, smooth[i] / maxVal), 0.78);
+    }
 
+    // Precompute smooth multi-scale 2D meniscus gradient (nx, ny) once on CPU (~2ms!)
+    const gxGrid = new Float32Array(dw * dh);
+    const gyGrid = new Float32Array(dw * dh);
+    const sampleDome = (x, y) => domeGrid[Math.max(0, Math.min(dh - 1, y)) * dw + Math.max(0, Math.min(dw - 1, x))];
+    for (let y = 0; y < dh; y++) {
+        for (let x = 0; x < dw; x++) {
+            const idx = y * dw + x;
+            const gx1 = sampleDome(x + 1, y) - sampleDome(x - 1, y);
+            const gy1 = sampleDome(x, y + 1) - sampleDome(x, y - 1);
+            const gx2 = sampleDome(x + 3, y) - sampleDome(x - 3, y);
+            const gy2 = sampleDome(x, y + 3) - sampleDome(x, y - 3);
+            gxGrid[idx] = Math.max(-1, Math.min(1, (gx1 * 0.95 + gx2 * 0.65) * 2.1));
+            gyGrid[idx] = Math.max(-1, Math.min(1, (gy1 * 0.95 + gy2 * 0.65) * 2.1));
+        }
+    }
+
+    // Pack into full-resolution RGBA mask texture: R = alpha, G = nx, B = ny, A = dome height
     for (let y = 0; y < height; y++) {
         const gy = Math.min(dh - 1.001, y * 0.5);
         const y0 = gy | 0;
@@ -419,19 +378,24 @@ function buildWordmarkMask(text = 'BFSU', width = 1280, height = 390) {
             const x0 = gx | 0;
             const fx = gx - x0;
             const i00 = y0 * dw + x0;
-            const b =
-                (smooth[i00] * (1 - fx) + smooth[i00 + 1] * fx) * (1 - fy) +
-                (smooth[i00 + dw] * (1 - fx) + smooth[i00 + dw + 1] * fx) * fy;
+            const i01 = i00 + 1;
+            const i10 = i00 + dw;
+            const i11 = i10 + 1;
+            const w00 = (1 - fx) * (1 - fy);
+            const w01 = fx * (1 - fy);
+            const w10 = (1 - fx) * fy;
+            const w11 = fx * fy;
+
+            const nx = gxGrid[i00] * w00 + gxGrid[i01] * w01 + gxGrid[i10] * w10 + gxGrid[i11] * w11;
+            const ny = gyGrid[i00] * w00 + gyGrid[i01] * w01 + gyGrid[i10] * w10 + gyGrid[i11] * w11;
+            const dome = domeGrid[i00] * w00 + domeGrid[i01] * w01 + domeGrid[i10] * w10 + domeGrid[i11] * w11;
 
             const idx = (y * width + x) * 4;
             const alpha = data[idx + 3];
-            const norm = Math.min(1, b / maxVal);
-            // Smooth liquid meniscus height stored in G (and broad contour in B)
-            const dome = Math.pow(norm, 0.78);
             data[idx] = alpha;
-            data[idx + 1] = Math.round(dome * 255);
-            data[idx + 2] = Math.round(norm * 255);
-            data[idx + 3] = 255;
+            data[idx + 1] = Math.round((nx * 0.5 + 0.5) * 255);
+            data[idx + 2] = Math.round((ny * 0.5 + 0.5) * 255);
+            data[idx + 3] = Math.round(dome * 255);
         }
     }
 
@@ -459,8 +423,8 @@ export function createLiquidGoldWordmark(canvas, host, { text = 'BFSU', onReady,
 
     const hasFloat = Boolean(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'));
     const encoded = hasFloat ? 0 : 1;
-    const simW = 224;
-    const simH = 60;
+    const simW = 192;
+    const simH = 54;
 
     function createTarget(w, h) {
         const tex = gl.createTexture();
@@ -512,7 +476,6 @@ export function createLiquidGoldWordmark(canvas, host, { text = 'BFSU', onReady,
         mask: gl.getUniformLocation(goldProg, 'uMask'),
         wave: gl.getUniformLocation(goldProg, 'uWave'),
         res: gl.getUniformLocation(goldProg, 'uRes'),
-        maskTexel: gl.getUniformLocation(goldProg, 'uMaskTexel'),
         waveTexel: gl.getUniformLocation(goldProg, 'uWaveTexel'),
         pointer: gl.getUniformLocation(goldProg, 'uPointer'),
         pointerOn: gl.getUniformLocation(goldProg, 'uPointerOn'),
@@ -523,8 +486,14 @@ export function createLiquidGoldWordmark(canvas, host, { text = 'BFSU', onReady,
 
     const reducedMQ = matchMedia('(prefers-reduced-motion: reduce)');
     const smallDevice = matchMedia('(pointer: coarse)').matches || (navigator.deviceMemory && navigator.deviceMemory <= 4);
-    const pixelBudget = smallDevice ? 500000 : 1150000;
-    const dprCap = smallDevice ? 1.4 : 1.75;
+    let pixelBudget = smallDevice ? 360000 : 780000;
+    const minBudget = smallDevice ? 150000 : 190000;
+    const dprCap = smallDevice ? 1.35 : 1.5;
+
+    // Adaptive frame-pressure governor (mirrors rain.js pattern)
+    let sampleSum = 0;
+    let sampleCount = 0;
+    let lateFrames = 0;
 
     let visible = false;
     let paused = false;
@@ -624,7 +593,6 @@ export function createLiquidGoldWordmark(canvas, host, { text = 'BFSU', onReady,
         gl.uniform1i(gU.wave, 1);
 
         gl.uniform2f(gU.res, canvas.width, canvas.height);
-        gl.uniform2f(gU.maskTexel, 1 / maskData.width, 1 / maskData.height);
         gl.uniform2f(gU.waveTexel, 1 / simW, 1 / simH);
         gl.uniform2f(gU.pointer, smoothPx, smoothPy);
         gl.uniform1f(gU.pointerOn, staticMode ? 0 : pointerActive);
@@ -643,8 +611,25 @@ export function createLiquidGoldWordmark(canvas, host, { text = 'BFSU', onReady,
     function tick(now) {
         raf = 0;
         if (destroyed || !visible || document.hidden) return;
-        const dt = lastTime ? Math.min(0.045, Math.max(0.004, (now - lastTime) / 1000)) : 0.016;
+        const rawMs = lastTime ? now - lastTime : 16;
         lastTime = now;
+
+        // Monitor rolling frame pressure and gracefully adapt pixel budget on slow GPUs / software renderers
+        if (rawMs > 0 && rawMs < 250 && pixelBudget > minBudget) {
+            sampleSum += rawMs;
+            if (rawMs > 24) lateFrames++;
+            if (++sampleCount >= 14) {
+                const mean = sampleSum / sampleCount;
+                if (mean > 23 || lateFrames / sampleCount > 0.28) {
+                    const pixels = canvas.width * canvas.height;
+                    pixelBudget = Math.max(minBudget, Math.floor(Math.min(pixelBudget, pixels) * (mean > 34 ? 0.56 : 0.72)));
+                    resize();
+                }
+                sampleSum = sampleCount = lateFrames = 0;
+            }
+        }
+
+        const dt = Math.min(0.045, Math.max(0.004, rawMs / 1000));
         renderFrame(dt);
         if (!reducedMQ.matches && !paused) {
             raf = requestAnimationFrame(tick);
@@ -654,6 +639,7 @@ export function createLiquidGoldWordmark(canvas, host, { text = 'BFSU', onReady,
     function wake() {
         if (destroyed || !visible || document.hidden || raf) return;
         lastTime = 0;
+        sampleSum = sampleCount = lateFrames = 0;
         raf = requestAnimationFrame(tick);
     }
 

@@ -388,6 +388,14 @@ export const AnniversaryArtwork = () => {
 
             <div className="anniversary-layer-countdown relative">
                 <AnniversaryCountdown variant="integrated" />
+                <div className="border-t border-bfsu-gold/20 pt-5 text-center">
+                    <p className="text-xs font-semibold tracking-[0.06em] text-bfsu-gold/90">
+                        8 February 2017 — 8 February 2027
+                    </p>
+                    <p className="mt-1.5 text-sm text-bfsu-ink/70">
+                        Gazette Extraordinary No. 2005/12 · Celebration programme to be announced
+                    </p>
+                </div>
             </div>
         </div>
     );

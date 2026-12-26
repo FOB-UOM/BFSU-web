@@ -85,7 +85,8 @@ with sync_playwright() as p:
         if target=='academics':
             page.locator('main a[href="/academics/ds"]').first.click()
             page.wait_for_url('**/academics/ds')
-    page.locator('main').get_by_text('Hypothetical date', exact=False).first.wait_for()
+    page.locator('main').get_by_text('8 February 2017', exact=False).first.wait_for()
+    assert 'Hypothetical date' not in page.locator('main').inner_text()
     page.set_viewport_size({'width': 320, 'height': 780})
     for route in ['/academics/im', '/academics/mot', '/careers']:
         page.goto(base + route)
