@@ -1,6 +1,5 @@
 // Sri Lanka time helpers. All dates in the data files are plain "YYYY-MM-DD" calendar days
-// in Asia/Colombo (UTC+05:30, no daylight saving). A deadline of 2026-12-10 means the
-// listing is open until 23:59:59 on 10 December in Sri Lanka, wherever the visitor is.
+// in Asia/Colombo (UTC+05:30, no daylight saving).
 
 const TZ = 'Asia/Colombo';
 

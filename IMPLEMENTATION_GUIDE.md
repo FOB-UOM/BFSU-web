@@ -19,7 +19,7 @@ For Antigravity (or any developer). This ZIP is the **complete repository snapsh
 | `/societies` (`#bfsu #soba #fss #bpmss #bru`) | Society directory + partner clubs | `societiesData` |
 | `/news`, `/news/:slug` | Filters: department, society, category, year (URL-persisted) | `newsData` |
 | `/events`, `/events/:slug` | Same filters + Upcoming/Completed; galleries; YouTube click-to-load | `eventsData` |
-| `/careers` | Career Hub with automatic expiry | `careerOpportunities.json` |
+| `/careers` | Graduate pathways | `careerPathwaysData.js` |
 | `/resources` | Filter by department, intake, type; counsellor and UGS contacts | `resourcesData` |
 | `/10-years` | Verified timeline, Deans, countdown to 8 Feb 2027 | `facultyData`, `siteConfig` |
 | `/about` | Union text + committee poster | `committeeData` |
@@ -28,7 +28,6 @@ For Antigravity (or any developer). This ZIP is the **complete repository snapsh
 All existing URLs (`/`, `/about`, `/news`, `/events`, `/contact`, every old `/news/:slug` and `/events/:slug`) still work. `vercel.json` rewrites everything to `index.html`.
 
 ## 3. How the key pieces work
-- **Career auto-expiry** (`src/utils/careers.js`, `time.js`): runs in the browser using **Asia/Colombo** calendar days. A listing stays visible until **23:59:59 Sri Lanka time on its `closingDate`**, regardless of the visitor's own time zone. It re-checks every 5 minutes and whenever the tab becomes visible. Listings with no closing date are treated as *rolling*: shown only while `verifiedDate` is within 14 days, then hidden until re-verified. "Closes in N days" badge appears for 5 days or fewer. Unit-tested at the exact 18:29:59Z / 18:30:00Z boundary.
 - **Filters** (`useFilters`) keep state in the URL query (`/events?dept=DS&year=2026`), so a filtered view is shareable and survives reload.
 - **YouTube** (`YouTubeEmbed`): nothing loads from YouTube until the visitor presses play, then only `youtube-nocookie.com`. CSP allows exactly that origin plus `i.ytimg.com` thumbnails.
 - **Anniversary**: the day count uses the verified statutory date `2027-02-08` (`siteConfig.anniversary.statutoryDate`). The celebration date stays "coming soon" until `celebrationDate` is filled.
@@ -45,10 +44,8 @@ CSP in `vercel.json` no longer allows Cloudflare; `form-action` is `'none'`. `pa
 2. Replace the committee poster (`committeeData.js`; see CONTENT_UPDATE_GUIDE section 6). The 2026 poster is shown with a "new poster coming" note because the owner says it is outdated.
 3. Photo permissions: request written clearance for the images marked **pending** (register in `MISSING_CONTENT_AND_PERMISSIONS.md`). Until then the credit line is shown on each image; remove an image by setting `cover: null` (or changing the component paths for campus photos).
 4. Lock down `https://bfsu-web-git-dev-bfsu.vercel.app/` (public staging site with internal notes): Vercel -> Settings -> Deployment Protection, or add `X-Robots-Tag: noindex`.
-5. Re-verify career listings (see CONTENT_UPDATE_GUIDE section 4). The shipped data was verified 7 Dec 2026; 15 fixed listings close 10-31 Dec 2026 and will disappear on their own.
 
 ## 6. Known limitations
 - Sinhala/Tamil text uses system fonts (no extra font download).
-- Expiry is evaluated in the visitor's browser; a visitor with a wrong device clock sees wrong expiry. A rebuild is not required to expire listings, but remove old ones from the JSON occasionally.
 - The Faculty/department logos and `uom.lk` photos are shown for identification with credit; they are University property (see register).
 - Pre-rendering/SEO: this stays a client-rendered SPA (unchanged). Per-page `<title>`/description are set at runtime.

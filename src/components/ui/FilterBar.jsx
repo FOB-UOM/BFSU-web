@@ -36,25 +36,3 @@ export const FilterBar = ({ fields, values, onChange, onReset, active, resultTex
         </div>
     </div>
 );
-
-/** Pill toggle group (used for BA / BPM / FSM and opportunity type). */
-export const PillGroup = ({ label, options, value, onChange }) => (
-    <div role="group" aria-label={label} className="flex flex-wrap items-center gap-2">
-        <span className="mr-1 text-xs font-semibold text-bfsu-muted">{label}</span>
-        {options.map((o) => (
-            <button
-                key={o.id}
-                type="button"
-                aria-pressed={value === o.id}
-                onClick={() => onChange(o.id)}
-                className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors duration-200 ${
-                    value === o.id
-                        ? 'border-transparent bg-bfsu-btn text-bfsu-btn-fg'
-                        : 'border-bfsu-line text-bfsu-muted hover:border-bfsu-line-strong hover:text-bfsu-ink'
-                }`}
-            >
-                {o.label}
-            </button>
-        ))}
-    </div>
-);
