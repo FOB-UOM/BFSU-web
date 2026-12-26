@@ -2,6 +2,7 @@ import React from 'react';
 import { useParams } from 'react-router-dom';
 import { Calendar, MapPin } from 'lucide-react';
 import { ArticleLayout } from '../components/ArticleLayout';
+import { Aftermovie } from '../components/Aftermovie';
 import { NotFoundPage } from './NotFoundPage';
 import { getEventBySlug } from '../utils/content';
 import { formatDate, formatDateRange } from '../utils/format';
@@ -54,6 +55,8 @@ export const SingleEventPage = () => {
                     )}
                 </>
             }
-        />
+        >
+            {event.aftermovie && <div className="mt-7"><Aftermovie event={event} /></div>}
+        </ArticleLayout>
     );
 };

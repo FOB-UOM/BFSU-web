@@ -5,6 +5,7 @@ import { HeroSection } from '../sections/HeroSection';
 import { AnniversarySection } from '../sections/AnniversarySection';
 import { DepartmentsSection } from '../sections/DepartmentsSection';
 import { EventsSection } from '../sections/EventsSection';
+import { LifeSection } from '../sections/LifeSection';
 import { NewsSection } from '../sections/NewsSection';
 import { CareersSection } from '../sections/CareersSection';
 import { SocietiesSection } from '../sections/SocietiesSection';
@@ -21,6 +22,7 @@ export const Home = () => {
             <AnniversarySection />
             <NewsSection />
             <EventsSection />
+            <LifeSection />
             <CommunitySection />
             <SocietiesSection />
             <DepartmentsSection />

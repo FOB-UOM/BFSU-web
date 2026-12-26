@@ -12,7 +12,7 @@ import { langOf } from '../utils/format';
 import { YouTubeEmbed } from './ui/YouTubeEmbed';
 
 /** Shared layout for a single news article or event page. */
-export const ArticleLayout = ({ backTo, backLabel, meta, title, cover, coverCredit, gallery = [], blocks, source, sources = [], youtubeIds = [], published }) => {
+export const ArticleLayout = ({ backTo, backLabel, meta, title, cover, coverCredit, gallery = [], blocks, source, sources = [], youtubeIds = [], published, children }) => {
     const images = gallery.length > 0 ? gallery : cover ? [cover] : [];
     // Don't repeat the source link if the body already links to it
     const sourceInBody = source && blocks.some((b) => b.type === 'link' && b.url === source.url);
@@ -49,6 +49,7 @@ export const ArticleLayout = ({ backTo, backLabel, meta, title, cover, coverCred
                 )}
 
                 <RichContent className="prose" blocks={blocks} />
+                {children}
 
                 {coverCredit && images.length > 0 && (
                     <p className="mt-4 text-xs text-bfsu-muted">Image: {coverCredit}</p>

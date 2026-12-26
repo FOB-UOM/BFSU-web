@@ -7,6 +7,7 @@ import { PageHeader } from '../components/ui/PageHeader';
 import { Reveal } from '../components/ui/Reveal';
 import { Typography } from '../components/ui/Typography';
 import { OrgMark } from '../components/ui/OrgMark';
+import { Aftermovie } from '../components/Aftermovie';
 import { FacebookIcon, LinkedInIcon } from '../components/ui/SocialIcons';
 import { societies, academicUnits, partnerClubs } from '../data/societiesData';
 import { usePageMeta } from '../utils/usePageMeta';
@@ -35,7 +36,8 @@ const Links = ({ org }) => {
 };
 
 const OrgEntry = ({ org }) => {
-    const hasEvents = getEvents().some(item => item.society === org.shortName);
+    const events = getEvents().filter(item => item.society === org.shortName);
+    const hasEvents = events.length > 0;
     const hasNews = getNews().some(item => item.society === org.shortName);
     const advisor = org.seniorAdvisor && !org.seniorAdvisor.needsConfirmation ? org.seniorAdvisor : null;
     return (
@@ -59,6 +61,12 @@ const OrgEntry = ({ org }) => {
                         {hasEvents && <Link className={ext} to={`/events?society=${org.shortName}`}>{org.shortName} events</Link>}
                         {hasNews && <Link className={ext} to={`/news?society=${org.shortName}`}>{org.shortName} news</Link>}
                     </div>
+                    {events.filter(event => event.aftermovie).map(event => (
+                        <div className="flex flex-wrap items-center gap-5" key={event.slug}>
+                            <Link to={`/events/${event.slug}`} className={ext}>{event.title}</Link>
+                            <Aftermovie event={event} />
+                        </div>
+                    ))}
                     {advisor && <p className="text-sm text-bfsu-muted"><span className="font-semibold text-bfsu-ink">Senior Advisor:</span> {advisor.name}{advisor.email && <>, <a className={ext} href={`mailto:${advisor.email}`}>{advisor.email}</a></>}</p>}
                     <div>
                         <h3 className="mb-3 text-xs font-semibold text-bfsu-muted">Official links</h3>

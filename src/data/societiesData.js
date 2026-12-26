@@ -113,7 +113,7 @@ export const societies = [
             "Abhimanthra (BPM student talent showcase)",
             "ERP & Enterprise Systems Industry Sessions (IFS / SEBSA)"
         ],
-        "logo": null
+        "logo": "/images/logos/bpmss.webp"
     }
 ];
 

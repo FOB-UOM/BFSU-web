@@ -1,0 +1,85 @@
+/* Native pan is also the fallback for browsers without view timelines. */
+.life {
+  --unit:clamp(9px,1.8vw,15px);
+  --edge:max(var(--gutter), (100vw - 1280px)/2);
+  border-top:1px solid var(--line);
+}
+.life-stage { padding-block:var(--space); }
+.life-heading,.life-index,.life-link { display:flex; align-items:center; justify-content:space-between; }
+.life-heading { flex-wrap:wrap; gap:.35rem 1rem; margin-bottom:clamp(1rem,3vh,2.75rem); }
+main .life h2 { font-size:clamp(2.6rem,6.1vw,6.8rem); line-height:1; letter-spacing:-.055em; }
+.life-link { min-height:44px; gap:1rem; border-bottom:1px solid currentColor; color:rgb(var(--gold-text)); }
+.life-window { overflow-x:auto; scroll-padding-inline:var(--edge); scrollbar-width:thin; scrollbar-color:rgb(var(--muted)) transparent; }
+.life-window:focus-visible { outline-offset:-3px; }
+.life-track {
+  position:relative;
+  width:calc(300 * var(--unit) + 2 * var(--edge));
+  height:calc(38 * var(--unit) + 3.75rem);
+}
+.life-print {
+  position:absolute;
+  left:calc(var(--edge) + var(--x) * var(--unit));
+  top:calc(1rem + var(--y) * var(--unit));
+  width:calc(var(--w) * var(--unit));
+  text-align:left;
+}
+.life-print.cedar { --wash:77 117 101; }
+.life-print.honey { --wash:171 134 77; }
+.life-print.clay { --wash:163 100 78; }
+.life-print.slate { --wash:86 110 126; }
+.life-paper {
+  display:grid; place-items:center; overflow:hidden; position:relative;
+  height:calc(var(--h) * var(--unit));
+  background:linear-gradient(145deg,rgb(var(--wash)/.22),rgb(var(--wash)/.46)),rgb(var(--bg-subtle));
+  box-shadow:inset 0 0 0 1px var(--line);
+}
+.life-paper i {
+  font:italic clamp(2.25rem,calc(var(--w)*var(--unit)*.16),6.25rem)/1 var(--display);
+  letter-spacing:-.055em; color:rgb(var(--ink)/.48);
+}
+.life-paper i::before { content:''; position:absolute; inset:7px; border:1px solid var(--line); }
+.life-caption {
+  display:flex; justify-content:space-between; gap:.5rem;
+  margin-top:.55rem; color:rgb(var(--muted)); font-size:clamp(.78rem,1vw,.96rem);
+  white-space:nowrap; overflow:hidden;
+}
+.life-caption time { font-size:.84em; }
+.life-paper picture { position:absolute; inset:0 -5%; }
+.life-paper img { width:100%; height:100%; object-fit:cover; }
+button.life-print { cursor:zoom-in; }
+.life-index { display:none; }
+@media (min-width:900px) {
+  .life { --unit:min(1vw,1.56svh); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .life-paper img { opacity:0; transition:opacity .55s,scale .9s var(--ease); }
+  .life-paper img.developed { opacity:1; }
+  .life-link svg { transition:transform .35s var(--ease); }
+  .life-link:hover svg { transform:translateX(4px); }
+  button.life-print:is(:hover,:focus-visible) img { scale:1.045; }
+}
+@keyframes life-travel { to { transform:translateX(calc(100vw - 100%)); } }
+@keyframes life-depth { from { transform:translateY(var(--drift)); } to { transform:translateY(calc(-1 * var(--drift))); } }
+@keyframes life-pan { from { transform:translateX(-4%); } to { transform:translateX(4%); } }
+@keyframes life-progress { from { transform:scaleX(.025); } to { transform:scaleX(1); } }
+@supports (animation-timeline:view()) and (animation-range:contain) {
+  @media (min-width:900px) and (min-height:640px) and (max-aspect-ratio:3/1) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    .life { height:290svh; view-timeline:--life block; }
+    .life-stage {
+      position:sticky; top:0; height:100svh; display:flex; flex-direction:column;
+      justify-content:center; padding-block:clamp(70px,10svh,110px) 1rem;
+    }
+    main .life h2 { font-size:min(6.1vw,9svh); }
+    .life-heading { margin-bottom:1svh; }
+    .life-window { overflow:clip; flex:none; }
+    .life-track { animation:life-travel linear both; }
+    .life-print { animation:life-depth linear both; }
+    .life-paper picture { animation:life-pan linear both; }
+    .life-index { display:flex; gap:1.25rem; color:rgb(var(--muted)); font-variant-numeric:tabular-nums; font-size:.8rem; margin-top:1svh; }
+    .life-index span { height:1px; background:var(--line); flex:1; }
+    .life-index span::before { content:''; display:block; height:100%; background:rgb(var(--gold-text)); transform-origin:left; animation:life-progress linear both; }
+    .life-track,.life-print,.life-paper picture,.life-index span::before {
+      animation-timeline:--life; animation-range:contain 0% contain 100%;
+    }
+  }
+}

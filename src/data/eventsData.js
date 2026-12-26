@@ -261,6 +261,7 @@ export const eventsData =
         "society": "BPMSS",
         "category": "Flagship Event",
         "title": "Abhimanthra 2026",
+        "aftermovie": "https://drive.google.com/file/d/1KxsYzYqMDcMbpw8Tqw0nTifkP2F2PUtc/view?usp=sharing",
         "isoDate": "2026-10-12",
         "publishedDate": null,
         "year": 2026,
