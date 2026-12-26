@@ -7,6 +7,7 @@
 
 export const siteConfig = {
     developmentNotice: true,
+    contributionForm: 'https://forms.gle/BWoWNeE9YsjeSkKM9',
     name: "Business Faculty Students' Union",
     shortName: 'BFSU UoM',
     university: 'University of Moratuwa',

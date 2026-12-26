@@ -28,7 +28,12 @@ with sync_playwright() as pw:
         notice = p.locator('dialog.development[open]')
         notice.wait_for()
         assert not p.locator('.welcome-overlay').count()
-        expect(notice.locator('.action')).to_be_focused()
+        expect(notice.locator('.continue')).to_be_focused()
+        contribute = notice.get_by_role('link',name='Contribute')
+        assert contribute.get_attribute('href') == 'https://forms.gle/BWoWNeE9YsjeSkKM9'
+        assert contribute.get_attribute('target') == '_blank' and 'noopener' in contribute.get_attribute('rel')
+        assert notice.locator('img').evaluate('async i=>{await i.decode();return i.naturalWidth===i.naturalHeight && getComputedStyle(i).objectFit==="contain"}')
+        assert notice.evaluate('el=>el.scrollWidth<=el.clientWidth')
         p.wait_for_timeout(500)
         capture(p, 'notice-'+str(width))
         audit(p)

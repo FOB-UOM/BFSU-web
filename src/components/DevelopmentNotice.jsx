@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
+import { siteConfig } from '../data/siteConfig';
 import { Button } from './ui/Button';
 
 const key = 'bfsu-notice-seen';
@@ -14,7 +15,7 @@ export function DevelopmentNotice() {
         if (!visible) return;
         const el = dialog.current;
         el.showModal();
-        el.querySelector('.action').focus({ preventScroll: true });
+        el.querySelector('.continue').focus({ preventScroll: true });
         try { sessionStorage.setItem(key, '1'); } catch { /* In-memory state still covers navigation. */ }
         return () => el.close();
     }, [visible]);
@@ -35,9 +36,15 @@ export function DevelopmentNotice() {
         aria-labelledby="development-title" aria-describedby="development-copy"
         onCancel={event => { event.preventDefault(); dismiss(); }}>
         <button type="button" className="development-close" aria-label="Close notice" onClick={dismiss}><X size={20} /></button>
-        <img src="/images/logo.png" width="58" height="58" alt="" />
-        <h2 id="development-title">Website under <em>development</em></h2>
-        <p id="development-copy">We’re still adding photographs and updating information across the BFSU website. Thank you for your patience.</p>
-        <Button onClick={dismiss}>Explore the website</Button>
+        <img width="1254" height="1254" src="/images/contribute.webp"
+            srcSet="/images/contribute-small.webp 720w, /images/contribute.webp 1254w"
+            sizes="(max-width: 720px) min(80vw, 38dvh), min(46vw, 480px)"
+            alt="What should we add? Send us photos, ideas or corrections. bfsu-uom.lk" />
+        <div className="development-copy">
+            <h2 id="development-title">Website under <em>development</em></h2>
+            <p id="development-copy">We're still working on the BFSU website! Share your photos, ideas, suggestions or corrections. We're also collecting batch photos for our homepage gallery.</p>
+            <Button href={siteConfig.contributionForm} arrow>Contribute</Button>
+            <Button variant="ghost" className="continue" onClick={dismiss}>Continue to website</Button>
+        </div>
     </dialog>;
 }

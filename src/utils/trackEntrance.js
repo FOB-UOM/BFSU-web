@@ -5,7 +5,9 @@ export function trackEntrance(photo) {
     if (navigator.connection?.saveData) return;
     const host = photo.closest('.window');
     const media = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
-    let x = 0, y = 0, tx = 0, ty = 0, frame = 0, last = 0, visible = false;
+    let x = 0, y = 0, tx = 0, ty = 0, frame = 0, last = 0;
+    // The first pointer move after Resume can precede the observer's first delivery.
+    let visible = host.getBoundingClientRect().bottom > 0;
     function render(now) {
         const dt = last ? Math.min(64, now - last) : 16;
         const ease = 1 - Math.exp(-dt / (tx || ty ? 128 : 235));
