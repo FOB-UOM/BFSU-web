@@ -1,7 +1,8 @@
+import { SocietyLink } from './SocietyLink';
 import React from 'react';
 import { ArchiveImage } from './ArchiveImage';
 import { Link } from 'react-router-dom';
-import { ArrowRight, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { getIcon } from '../utils/iconMap';
 import { dateParts, formatDateRange, langOf } from '../utils/format';
 
@@ -37,10 +38,10 @@ export const EventRow = ({ event, deferCover = false }) => {
                         {upcoming ? 'Upcoming' : event.status === 'archive' ? 'Archive' : 'Completed'}
                     </span>
                     {dateText && <span className="text-bfsu-muted">{dateText}</span>}
-                    {event.society && <span className="text-bfsu-muted">{event.society}</span>}
+                    {event.society && <SocietyLink code={event.society} />}
                 </div>
                 <h3 lang={langOf(event.title)} className="text-xl font-semibold leading-snug text-bfsu-ink sm:text-2xl">
-                    <Link to={`/events/${event.slug}`} className="after:absolute after:inset-0 after:content-['']">
+                    <Link to={`/events/${event.slug}`} className="after:absolute after:inset-0 after:z-[1] after:content-['']">
                         {event.title}
                     </Link>
                 </h3>
@@ -55,7 +56,7 @@ export const EventRow = ({ event, deferCover = false }) => {
                 </p>
                 <span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-bfsu-gold-text" aria-hidden="true">
                     View event
-                    <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1.5" />
+
                 </span>
             </div>
 

@@ -9,6 +9,7 @@ with sync_playwright() as pw:
     for width, height, motion in [(1280, 800, True), (390, 844, True), (1366, 850, False)]:
         page = browser.new_page(viewport={"width": width, "height": height},
                                 reduced_motion="no-preference" if motion else "reduce")
+        page.add_init_script("sessionStorage.setItem('bfsu-notice-seen','1')")
         page.on("pageerror", lambda err: errors.append(str(err)))
         page.add_init_script("""
             window.renders = 0;

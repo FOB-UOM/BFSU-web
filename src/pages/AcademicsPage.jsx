@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Container } from '../components/ui/Container';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Reveal } from '../components/ui/Reveal';
@@ -33,10 +33,10 @@ export const AcademicsPage = () => {
                             <Typography variant="p" className="mt-4">
                                 The Faculty was established on 8 February 2017 by Gazette Extraordinary No. 2005/12. Its current Dean is {faculty.currentDean.name}, who took office on 15 September 2026.
                             </Typography>
-                            <div className="mt-7 flex flex-wrap gap-3">
+                            <div className="mt-7 flex flex-wrap items-center gap-4">
                                 <Button to="/resources?group=curriculum" arrow>Curricula</Button>
+                                <Button href={faculty.officialUrl} variant="secondary" arrow>Official faculty site</Button>
                                 <Button to="/resources?group=handbook" variant="ghost" arrow>Handbooks</Button>
-                                <Button href={faculty.officialUrl} variant="secondary">Official faculty site</Button>
                             </div>
                         </Reveal>
                         <Reveal delay={90} className="lg:col-span-5">
@@ -52,7 +52,7 @@ export const AcademicsPage = () => {
                 </Container>
             </section>
 
-            <section aria-labelledby="specs" className="border-y border-bfsu-line bg-bfsu-subtle/50 py-16 sm:py-24">
+            <section aria-labelledby="specs" className="border-y border-bfsu-line py-16 sm:py-24">
                 <Container>
                     <Reveal className="mb-10"><Typography variant="h2" id="specs">Compare BA, BPM and FSM</Typography></Reveal>
                     <Reveal role="region" aria-label="Specialisation comparison" tabIndex={0} className="overflow-x-auto">
@@ -74,7 +74,7 @@ export const AcademicsPage = () => {
                                     ['Focus areas', (d) => d.specialization.focusAreas.join('; ')],
                                     ['Minors', (d) => (d.minors.length ? d.minors.map((m) => `${m.name} (${m.code})`).join('; ') : 'None listed')],
                                     ['Postgraduate', (d) => d.postgraduate.map((x) => x.name).join('; ')],
-                                    ['Student society', (d) => d.society.toUpperCase()],
+                                    ['Student society', (d) => <Link className="link-underline text-bfsu-gold-text" to={'/societies/' + d.society}>{d.society.toUpperCase()}</Link>],
                                 ].map(([label, fn]) => (
                                     <tr key={label} className="border-b border-bfsu-line">
                                         <th scope="row" className="py-4 pr-4 text-xs font-semibold text-bfsu-ink">{label}</th>
@@ -94,10 +94,12 @@ export const AcademicsPage = () => {
                     <ul className="border-t border-bfsu-line">
                         {departments.map((d) => (
                             <li key={d.slug} className="border-b border-bfsu-line">
-                                <Link to={`/academics/${d.slug}`} className="group grid items-center gap-4 py-8 sm:grid-cols-[18rem_1fr_auto]">
-                                    <img src={d.logo} alt={`${d.name} logo`} width="575" height="72" loading="lazy" className="h-10 w-auto max-w-full rounded bg-white object-contain p-1" />
-                                    <span className="text-bfsu-muted">Head: {d.head.name}, {d.specialization.name}</span>
-                                    <ArrowRight aria-hidden="true" size={18} className="text-bfsu-gold-text transition-transform duration-300 group-hover:translate-x-1.5" />
+                                <Link to={`/academics/${d.slug}`} className="group grid items-center gap-4 py-8 sm:grid-cols-[18rem_1fr] hover:text-bfsu-gold-text">
+                                    <img src={d.logo} alt="" width="575" height="72" loading="lazy" className="h-10 w-auto max-w-full rounded bg-white object-contain p-1" />
+                                    <span>
+                                        <span className="block text-lg font-semibold">{d.name}</span>
+                                        <span className="mt-1 block text-sm text-bfsu-muted">{d.specialization.name} · Head of department, {d.head.name}</span>
+                                    </span>
                                 </Link>
                             </li>
                         ))}

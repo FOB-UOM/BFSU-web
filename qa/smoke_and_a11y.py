@@ -8,7 +8,8 @@ os.makedirs('qa/shots', exist_ok=True)
 
 routes = [
     '/', '/academics', '/academics/ds', '/academics/im', '/academics/mot',
-    '/societies', '/news', '/news/colours-award-winners-2025',
+    '/societies', '/societies/bfsu', '/societies/soba', '/societies/fss', '/societies/bpmss',
+    '/news', '/news/colours-award-winners-2025',
     '/news/prof-gayithri-kuruppu-appointed-4th-dean', '/events',
     '/events/sobha-26', '/events/capital-market-video-series-2026',
     '/events/hanthana-trip-batch-24', '/careers', '/resources',
@@ -22,6 +23,7 @@ checks = 0
 with sync_playwright() as p:
     b = p.chromium.launch()
     index = b.new_page(reduced_motion='reduce')
+    index.add_init_script("sessionStorage.setItem('bfsu-notice-seen','1')")
     for section in ['events', 'news']:
         index.goto(BASE + '/' + section)
         links = index.locator(f'main a[href^="/{section}/"]')
@@ -39,6 +41,7 @@ with sync_playwright() as p:
             ctx = b.new_context(viewport=vp, color_scheme=theme, reduced_motion='reduce')
             ctx.add_init_script(f"localStorage.setItem('bfsu-theme', '{theme}')")
             pg = ctx.new_page()
+            pg.add_init_script("sessionStorage.setItem('bfsu-notice-seen','1')")
             errs = []
             pg.on('console', lambda m: errs.append(m.text) if m.type in ('error', 'warning') else None)
             pg.on('pageerror', lambda e: errs.append(str(e)))

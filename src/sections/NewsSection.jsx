@@ -9,7 +9,7 @@ import { getNews } from '../utils/content';
 export const NewsSection = () => {
     const items = getNews().filter((n) => n.showOnHome !== false).slice(0, 3);
     return (
-        <section className="relative border-y border-bfsu-line bg-bfsu-subtle/50 py-16 sm:py-24">
+        <section className="relative border-y border-bfsu-line py-16 sm:py-24">
             <Container>
                 <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
                     <Reveal className="news-intro lg:col-span-4">

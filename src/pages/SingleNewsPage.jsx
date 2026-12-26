@@ -1,3 +1,4 @@
+import { SocietyLink } from '../components/SocietyLink';
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import { Calendar } from 'lucide-react';
@@ -39,7 +40,7 @@ export const SingleNewsPage = () => {
                         </span>
                     )}
                     {eventDate && <span className="text-sm font-medium text-bfsu-muted">Event date: {eventDate}</span>}
-                    {item.society && <span className="text-sm text-bfsu-muted">{item.society}</span>}
+                    {item.society && <SocietyLink code={item.society} />}
                 </>
             }
         />

@@ -11,6 +11,7 @@ with sync_playwright() as pw:
 
     def page(**options):
         p = browser.new_page(**options)
+        p.add_init_script("sessionStorage.setItem('bfsu-notice-seen','1')")
         p.on('pageerror', lambda err: errors.append(str(err)))
         p.add_init_script("""sessionStorage.setItem('bfsu-welcome-shown','1');
             window.paints={};

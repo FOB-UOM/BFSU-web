@@ -1,3 +1,4 @@
+import { DevelopmentNotice } from './DevelopmentNotice';
 import { siteConfig } from '../data/siteConfig';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { markWelcomeShown, shouldShowWelcome, WELCOME_TIMING } from '../utils/welcome';
@@ -7,10 +8,14 @@ const prefersReducedMotion = () =>
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+function session() {
+    try { return window.sessionStorage; } catch { return null; }
+}
+
 const getInitialVisible = () => {
     if (typeof window === 'undefined') return false;
     return shouldShowWelcome({
-        storage: window.sessionStorage,
+        storage: session(),
         reducedMotion: prefersReducedMotion(),
     });
 };
@@ -43,7 +48,7 @@ export const WelcomeIntro = () => {
         }
         if (phase !== 'entering') return undefined;
 
-        markWelcomeShown(window.sessionStorage);
+        markWelcomeShown(session());
 
         const exitTimer = setTimeout(() => setPhase('exiting'), WELCOME_TIMING.exitStartMs);
         timersRef.current = [exitTimer];
@@ -59,7 +64,7 @@ export const WelcomeIntro = () => {
         };
     }, [clearTimers, dismissEarly, phase]);
 
-    if (phase === 'done') return null;
+    if (phase === 'done') return siteConfig.developmentNotice ? <DevelopmentNotice /> : null;
 
     const isExiting = phase === 'exiting';
 

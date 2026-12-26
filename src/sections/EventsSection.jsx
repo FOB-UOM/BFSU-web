@@ -10,10 +10,14 @@ import { siteConfig } from '../data/siteConfig';
 export const EventsSection = () => {
     const all = getEvents().filter((e) => e.showOnHome !== false);
     const hasUpcoming = all.some((e) => e.status === 'upcoming');
-    // Keep upcoming dates first. Reserve room for the Union's own programme.
+    // Keep upcoming dates first. Reserve room for the Union's own programme,
+    // then sort past entries chronologically (most recent first) so dates read cleanly.
     const recent = all.filter(e => e.status !== 'upcoming');
     const union = recent.filter(e => e.society === 'BFSU' && e.sources?.length);
-    const items = [...new Set([...all.filter(e => e.status === 'upcoming'), ...union.slice(0, 2), ...recent])].slice(0, 4);
+    const upcoming = all.filter(e => e.status === 'upcoming');
+    const pastPool = [...new Set([...union.slice(0, 2), ...recent])].slice(0, Math.max(0, 4 - upcoming.length));
+    pastPool.sort((a, b) => String(b.isoDate || '').localeCompare(String(a.isoDate || '')));
+    const items = [...upcoming, ...pastPool].slice(0, 4);
 
     return (
         <section id="events" className="relative py-16 sm:py-24">

@@ -6,6 +6,7 @@ base = os.getenv('BFSU_URL', 'http://127.0.0.1:4181')
 with sync_playwright() as p:
     browser = p.chromium.launch(args=['--enable-unsafe-swiftshader'])
     page = browser.new_page(viewport={'width': 1280, 'height': 800})
+    page.add_init_script("sessionStorage.setItem('bfsu-notice-seen','1')")
     page.clock.set_fixed_time("2027-01-03T00:00:00Z")  # Exercise ordinary rain in any month.
     page.goto(base + '/')
     page.locator('.welcome-overlay').wait_for(state='detached')
@@ -84,7 +85,8 @@ with sync_playwright() as p:
         if target=='academics':
             page.locator('main a[href="/academics/ds"]').first.click()
             page.wait_for_url('**/academics/ds')
-    page.locator('main').get_by_text('Hypothetical date', exact=False).first.wait_for()
+    page.locator('main').get_by_text('8 February 2017', exact=False).first.wait_for()
+    assert 'Hypothetical date' not in page.locator('main').inner_text()
     page.set_viewport_size({'width': 320, 'height': 780})
     for route in ['/academics/im', '/academics/mot', '/careers']:
         page.goto(base + route)
@@ -94,6 +96,7 @@ with sync_playwright() as p:
     print('PASS representatives, archive, support, article history, Faculty pathways and More')
     page.close()
     mobile = browser.new_page(is_mobile=True, has_touch=True, viewport={'width': 375, 'height': 820})
+    mobile.add_init_script("sessionStorage.setItem('bfsu-notice-seen','1')")
     mobile.clock.set_fixed_time("2027-01-03T00:00:00Z")
     mobile.goto(base + '/')
     mobile.locator('.welcome-overlay').wait_for(state='detached')

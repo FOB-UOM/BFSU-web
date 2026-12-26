@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
 import { ArchiveImage } from '../components/ArchiveImage';
 import React, { useMemo, useState } from 'react';
 import { Container } from '../components/ui/Container';
@@ -65,7 +64,7 @@ export const EventsPage = () => {
                 media={trip?.cover && !active && filter === 'all' && (
                     <Link to={`/events/${trip.slug}`} className="event-portrait">
                         <ArchiveImage src={trip.cover} sizes="(min-width: 950px) 400px, 100vw" />
-                        <span>Hanthana, Batch 24 <ArrowUpRight size={16} aria-hidden="true" /></span>
+                        <span>Hanthana, Batch 24</span>
                     </Link>
                 )}
                 lead="Find student competitions, celebrations, workshops and community projects by year or organiser."

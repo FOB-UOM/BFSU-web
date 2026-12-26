@@ -1,0 +1,154 @@
+/* Native pan is also the fallback for browsers without view timelines. */
+.life {
+  --unit:min(1.65vw,15px);
+  --row:max(11px,var(--unit));
+  --edge:max(var(--gutter), (100vw - 1280px)/2);
+  border-top:1px solid var(--line);
+}
+.life-stage { padding-block:var(--space); }
+.life-heading,.life-index,.life-link { display:flex; align-items:center; justify-content:space-between; }
+.life-heading { flex-wrap:wrap; gap:.35rem 1rem; margin-bottom:clamp(1rem,3vh,2.75rem); }
+main .life h2 { font-size:clamp(2.6rem,6.1vw,6.8rem); line-height:1; letter-spacing:-.055em; }
+.life-link { min-height:44px; gap:1rem; border-bottom:1px solid currentColor; color:rgb(var(--gold-text)); }
+.life-window {
+  contain:layout style paint;
+  overflow-x:auto;
+  scroll-padding-inline:var(--edge);
+  scrollbar-width:thin;
+  scrollbar-color:rgb(var(--muted)) transparent;
+}
+.life-window.is-dragging { cursor:grabbing; user-select:none; }
+.life-window:focus-visible { outline-offset:-3px; }
+.life-track {
+  position:relative;
+  width:calc(300 * var(--unit) + 2 * var(--edge));
+  height:calc(38 * var(--row) + 3.75rem);
+}
+.life-print {
+  position:absolute;
+  left:calc(var(--edge) + var(--x) * var(--unit));
+  top:calc(1rem + var(--y) * var(--row));
+  width:calc(var(--w) * var(--unit));
+  text-align:left;
+  contain:layout style paint;
+}
+.life-print.cedar { --wash:77 117 101; }
+.life-print.honey { --wash:171 134 77; }
+.life-print.clay { --wash:163 100 78; }
+.life-print.slate { --wash:86 110 126; }
+.life-paper {
+  display:grid; place-items:center; overflow:hidden; position:relative;
+  height:calc(var(--h) * var(--row));
+  background:
+    radial-gradient(120% 90% at 18% 12%, rgb(var(--wash)/.24), transparent 68%),
+    linear-gradient(155deg, rgb(var(--wash)/.16), rgb(var(--wash)/.34)),
+    rgb(var(--bg-subtle));
+  box-shadow:inset 0 0 0 1px var(--line);
+  transition:box-shadow .35s var(--ease);
+}
+.life-print:hover .life-paper {
+  box-shadow:inset 0 0 0 1px rgb(var(--gold-text)/.42);
+}
+.life-paper i {
+  font:italic clamp(2.1rem,calc(var(--w)*var(--unit)*.145),5.75rem)/1 var(--display);
+  letter-spacing:-.055em;
+  color:rgb(var(--ink)/.42);
+  font-variant-numeric:tabular-nums;
+  transition:color .35s var(--ease);
+}
+.life-print:hover .life-paper i { color:rgb(var(--gold-text)/.76); }
+.life-paper i::before {
+  content:''; position:absolute; inset:8px;
+  border:1px solid rgb(var(--ink)/.09);
+  pointer-events:none;
+}
+/* Subtle museum registration corner ticks on unpopulated archival frames */
+.life-paper i::after {
+  content:''; position:absolute; inset:14px;
+  background:
+    linear-gradient(rgb(var(--gold-text)/.45), rgb(var(--gold-text)/.45)) 0 0 / 8px 1px no-repeat,
+    linear-gradient(rgb(var(--gold-text)/.45), rgb(var(--gold-text)/.45)) 0 0 / 1px 8px no-repeat,
+    linear-gradient(rgb(var(--gold-text)/.45), rgb(var(--gold-text)/.45)) 100% 100% / 8px 1px no-repeat,
+    linear-gradient(rgb(var(--gold-text)/.45), rgb(var(--gold-text)/.45)) 100% 100% / 1px 8px no-repeat;
+  opacity:.55;
+  pointer-events:none;
+}
+.life-caption {
+  display:flex; justify-content:space-between; gap:.5rem;
+  margin-top:.55rem; color:rgb(var(--muted)); font-size:clamp(.78rem,1vw,.95rem);
+  white-space:nowrap; overflow:hidden;
+  transition:color .28s var(--ease);
+}
+.life-print:hover .life-caption { color:rgb(var(--ink)); }
+.life-caption span { overflow:hidden; text-overflow:ellipsis; }
+.life-caption time { font-size:.84em; flex:none; font-variant-numeric:tabular-nums; }
+.life-print:has(.life-caption time) { container-type:inline-size; }
+@container (max-width:280px) { .life-caption time { display:none; } }
+.life-paper picture { position:absolute; inset:0; }
+.life-paper img { width:100%; height:100%; object-fit:cover; }
+button.life-print { cursor:zoom-in; }
+.life-index { display:none; }
+@media (min-width:900px) {
+  .life { --unit:clamp(9px,min(1vw,1.56svh),20px); --row:var(--unit); }
+}
+@media (max-width:650px) {
+  .life { --row:clamp(9px,2.5vw,12px); }
+  .life-stage { padding-block:3rem; }
+  .life-heading { margin-bottom:.5rem; }
+  .life-link { font-size:.88rem; gap:.4rem; }
+  main .life h2 { font-size:clamp(2rem,10vw,3.3rem); }
+  .life-print:nth-child(2) .life-caption,.life-print:nth-child(6) .life-caption { width:145%; }
+  .life-print:nth-child(8) .life-caption { width:120%; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .life-paper img { opacity:0; transition:opacity .55s,transform .85s var(--ease); }
+  .life-paper img.developed { opacity:1; }
+  button.life-print:is(:hover,:focus-visible) img { transform:scale(1.045); }
+}
+@keyframes life-travel {
+  from { transform:translate3d(0,0,0); }
+  to { transform:translate3d(calc(100vw - 100%),0,0); }
+}
+@keyframes life-depth {
+  from { transform:translate3d(0,var(--drift),0); }
+  to { transform:translate3d(0,calc(-1 * var(--drift)),0); }
+}
+@keyframes life-pan {
+  from { transform:translate3d(-3.5%,0,0); }
+  to { transform:translate3d(3.5%,0,0); }
+}
+@keyframes life-progress {
+  from { transform:scale3d(.025,1,1); }
+  to { transform:scale3d(1,1,1); }
+}
+@supports (animation-timeline:view()) and (animation-range:contain) {
+  @media (min-width:900px) and (min-height:640px) and (max-aspect-ratio:3/1) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    .life { height:270svh; view-timeline:--life block; }
+    .life-stage {
+      position:sticky; top:0; height:100svh; display:flex; flex-direction:column;
+      justify-content:center; padding-block:clamp(70px,10svh,110px) 1rem;
+      contain:layout style paint;
+      background-color:rgb(var(--bg));
+      background-image:radial-gradient(ellipse 65% 58% at 86% 28%,rgb(var(--radiance)/.09),transparent);
+    }
+    main .life h2 { font-size:min(6.1vw,9svh); }
+    .life-heading { margin-bottom:1svh; }
+    .life-window { overflow:clip; flex:none; }
+    /* Promote only the master track and progress bar to compositor layers to avoid layer explosion. */
+    .life-track {
+      will-change:transform;
+      animation:life-travel linear both;
+    }
+    .life-print.life-depth-a, .life-print.life-depth-b { animation:life-depth linear both; }
+    .life-paper .life-wide { inset-inline:-4%; animation:life-pan linear both; }
+    .life-index { display:flex; gap:1.25rem; color:rgb(var(--muted)); font-variant-numeric:tabular-nums; font-size:.8rem; margin-top:1svh; }
+    .life-index span { height:1px; background:var(--line); flex:1; overflow:hidden; }
+    .life-index span::before {
+      content:''; display:block; height:100%; background:rgb(var(--gold-text));
+      transform-origin:left; will-change:transform; animation:life-progress linear both;
+    }
+    .life-track,.life-print.life-depth-a,.life-print.life-depth-b,.life-paper .life-wide,.life-index span::before {
+      animation-timeline:--life; animation-range:contain 0% contain 100%;
+    }
+  }
+}

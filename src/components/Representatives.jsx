@@ -23,12 +23,12 @@ export function Representatives({ members }) {
 
     return (
         <>
-            <ul className="roster">
+            <ul className="roster directory">
                 {members.map((member, i) => (
                     <li key={member.portrait}>
                         <button type="button" aria-haspopup="dialog" onClick={() => open(i)}>
                             <span className="portrait-window">
-                                <img loading="lazy" width="116" height="128" alt="" src={portraitUrl(member)} />
+                                <img loading="eager" decoding="async" width="116" height="128" alt="" src={portraitUrl(member)} style={{ objectPosition: '50% 20%' }} />
                             </span>
                             <Name member={member} />
                             <span className="office">{member.role}</span>

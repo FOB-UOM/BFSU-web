@@ -5,6 +5,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ScrollToTop } from './components/ScrollToTop';
+import { Atmosphere } from './components/Atmosphere';
 import { WelcomeIntro } from './components/WelcomeIntro';
 import { Home } from './pages/Home';
 
@@ -20,6 +21,7 @@ const ContactPage = page(() => import('./pages/ContactPage'), 'ContactPage');
 const AcademicsPage = page(() => import('./pages/AcademicsPage'), 'AcademicsPage');
 const DepartmentPage = page(() => import('./pages/DepartmentPage'), 'DepartmentPage');
 const SocietiesPage = page(() => import('./pages/SocietiesPage'), 'SocietiesPage');
+const SocietyPage = page(() => import('./pages/SocietyPage'), 'SocietyPage');
 const CareersPage = page(() => import('./pages/CareersPage'), 'CareersPage');
 const ResourcesPage = page(() => import('./pages/ResourcesPage'), 'ResourcesPage');
 const TenYearsPage = page(() => import('./pages/TenYearsPage'), 'TenYearsPage');
@@ -29,6 +31,7 @@ function App({ study }) {
     return (
         <ThemeProvider preview={study?.theme}>
           <SeasonProvider preview={study?.scene}>
+            <Atmosphere />
             {!study && <WelcomeIntro />}
             <Router>
                 <div className="flex min-h-screen flex-col font-sans text-bfsu-ink">
@@ -53,6 +56,7 @@ function App({ study }) {
                                 <Route path="/academics" element={<AcademicsPage />} />
                                 <Route path="/academics/:dept" element={<DepartmentPage />} />
                                 <Route path="/societies" element={<SocietiesPage />} />
+                                <Route path="/societies/:id" element={<SocietyPage />} />
                                 <Route path="/careers" element={<CareersPage />} />
                                 <Route path="/support" element={<SupportPage />} />
                                 <Route path="/gallery" element={<GalleryPage />} />

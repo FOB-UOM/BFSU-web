@@ -22,7 +22,7 @@ export const ContactPage = () => {
             <PageHeader title="Contact the union" lead="For student concerns, write to the Union. For academic matters, contact the Faculty." />
             <section className="pb-12 sm:pb-16">
                 <Container>
-                    <Reveal className="contact-block scope-dark">
+                    <Reveal className="contact-block">
                         <p className="mb-4 text-xs font-semibold text-bfsu-gold-text">Email the union</p>
                         <CopyEmail email={contact.email} />
                         <p className="mt-5 max-w-xl text-sm text-bfsu-muted">For events, collaboration, sponsorship, media, feedback or website issues. Please include your name, batch and a clear subject line.</p>
@@ -55,7 +55,7 @@ export const ContactPage = () => {
                                     <p className="mt-2 flex gap-2 text-sm text-bfsu-muted"><MapPin size={15} aria-hidden="true" className="mt-0.5 shrink-0 text-bfsu-gold-text" />{contact.faculty.address}</p>
                                 </li>
                                 {socEmails.map((s) => (
-                                    <li key={s.id} className="border-b border-bfsu-line py-4"><p className="font-semibold text-bfsu-ink">{s.name} ({s.shortName})</p><a className={ext} href={`mailto:${s.contactEmail}`}>{s.contactEmail}</a></li>
+                                    <li key={s.id} className="border-b border-bfsu-line py-4"><Link className="link-underline block w-fit font-semibold text-bfsu-ink" to={'/societies/' + s.id}>{s.name} ({s.shortName})</Link><a className={ext} href={`mailto:${s.contactEmail}`}>{s.contactEmail}</a></li>
                                 ))}
                             </ul>
                             <p className="mt-4 text-xs text-bfsu-muted">Society mailboxes are run by the societies themselves. For academic matters see <Link className="link-underline font-semibold text-bfsu-gold-text" to="/resources">Student resources</Link>.</p>

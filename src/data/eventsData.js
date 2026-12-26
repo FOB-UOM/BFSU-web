@@ -19,7 +19,7 @@
 //  • isoDate is the EVENT date. publishedDate is when it was announced/recorded. Never mix them.
 //  • dateLabel  : text shown instead of a date when the exact day is unknown (e.g. "Late 2026"). year: used for the Year filter when isoDate is null.
 //  • coverCredit / coverStatus : credit line, and "owned" | "pending" (permission still to be confirmed).
-//  • youtubeIds : array of public YouTube video IDs, shown as privacy-friendly click-to-load embeds.
+//  • youtubeIds : array of public YouTube video IDs, linked externally with matching labels in sources.
 //  • sources    : [{ label, url }] extra links shown under the article.
 // Do NOT import anything in this file. It must stay plain data.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -230,23 +230,28 @@ export const eventsData =
         "publishedDate": null,
         "status": "completed",
         "location": "University of Moratuwa",
-        "summary": "The Society of Business Analytics (SOBA) shared a recording of its 16 September cultural showcase.",
+        "summary": "The Society of Business Analytics held SOBHA on 16 September. Watch the evening in full or go straight to the drama performance.",
         "icon": "sparkles",
         "cover": null,
         "gallery": [],
         "youtubeIds": [
-            "NnEjv0584XM"
+            "NnEjv0584XM",
+            "xS_JkaRCdCg"
         ],
         "blocks": [
             {
                 "type": "paragraph",
-                "text": "The Society of Business Analytics (SOBA) shared a recording of its 16 September cultural showcase."
+                "text": "The Society of Business Analytics held SOBHA on 16 September. Watch the evening in full or go straight to the drama performance."
             }
         ],
         "sources": [
             {
-                "label": "SOBA · SOBHA",
+                "label": "Full event · 3 h 43 min",
                 "url": "https://www.youtube.com/watch?v=NnEjv0584XM"
+            },
+            {
+                "label": "Drama performance · 56 min",
+                "url": "https://www.youtube.com/watch?v=xS_JkaRCdCg"
             }
         ],
         "source": null,
@@ -261,6 +266,7 @@ export const eventsData =
         "society": "BPMSS",
         "category": "Flagship Event",
         "title": "Abhimanthra 2026",
+        "aftermovie": "https://drive.google.com/file/d/1KxsYzYqMDcMbpw8Tqw0nTifkP2F2PUtc/view?usp=sharing",
         "isoDate": "2026-10-12",
         "publishedDate": null,
         "year": 2026,
@@ -315,6 +321,7 @@ export const eventsData =
         "cover": null,
         "gallery": [],
         "youtubeIds": [
+            "briwYirriLw", "kIlDO1MMKLw", "584omklpK1I",
             "TW1G_JI1FM0",
             "wqNpQmkn-oA",
             "eh83xhsaPrA"
@@ -330,6 +337,18 @@ export const eventsData =
             }
         ],
         "sources": [
+            {
+                "label": "Series introduction",
+                "url": "https://www.youtube.com/watch?v=briwYirriLw"
+            },
+            {
+                "label": "Introduction in Sinhala",
+                "url": "https://www.youtube.com/watch?v=kIlDO1MMKLw"
+            },
+            {
+                "label": "Introduction in Tamil",
+                "url": "https://www.youtube.com/watch?v=584omklpK1I"
+            },
             {
                 "label": "Capital Market 05",
                 "url": "https://www.youtube.com/watch?v=TW1G_JI1FM0"

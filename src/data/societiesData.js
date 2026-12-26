@@ -10,6 +10,7 @@
 export const societies = [
     {
         "id": "bfsu",
+        "description": "The Union represents students across the Faculty of Business. Its elected committee brings student concerns to the Faculty and organises outreach, sport and cultural events.",
         "shortName": "BFSU",
         "name": "Business Faculty Students' Union",
         "type": "Statutory Faculty Union",
@@ -40,6 +41,7 @@ export const societies = [
     },
     {
         "id": "soba",
+        "description": "Business Analytics students bring researchers and industry speakers together at the Colombo Business Analytics Forum. They also organise SOBHA, an evening of live performances.",
         "shortName": "SOBA",
         "name": "Society of Business Analytics",
         "type": "Departmental Student Society",
@@ -49,7 +51,7 @@ export const societies = [
             "needsConfirmation": true
         },
         "website": null,
-        "contactEmail": "info@cbaforum.lk",
+        "contactEmail": "societyofba@gmail.com",
         "socials": {
             "linkedin": "https://www.linkedin.com/company/society-of-business-of-business-analytics",
             "youtube": "https://www.youtube.com/@SocietyofBusinessAnalytics",
@@ -66,6 +68,7 @@ export const societies = [
     },
     {
         "id": "fss",
+        "description": "Financial Services Management students organise the Finnovate Summit, introduce students to capital markets and give undergraduates a platform to present research through FinChron.",
         "shortName": "FSS",
         "name": "Finance Students' Society",
         "type": "Departmental Student Society",
@@ -78,7 +81,7 @@ export const societies = [
         "website": "https://finnovatesummit.lk/",
         "contactEmail": "info@finnovatesummit.lk",
         "socials": {
-            "youtube": "https://www.youtube.com/@FinnovateSummit26",
+            "finnovateYoutube": "https://www.youtube.com/@FinnovateSummit26",
             "facebook": null,
             "linkedin": null,
             "instagram": null
@@ -92,6 +95,7 @@ export const societies = [
     },
     {
         "id": "bpmss",
+        "description": "Business Process Management students organise sessions on enterprise software and industry practice. Their annual Abhimanthra showcase brings performers from the department to the stage.",
         "shortName": "BPMSS",
         "name": "BPM Students' Society",
         "type": "Departmental Student Society",
@@ -104,7 +108,7 @@ export const societies = [
         "website": null,
         "contactEmail": null,
         "socials": {
-            "facebook": null,
+            "facebook": "https://www.facebook.com/bpm360uom",
             "linkedin": null,
             "instagram": null,
             "youtube": null
@@ -113,7 +117,7 @@ export const societies = [
             "Abhimanthra (BPM student talent showcase)",
             "ERP & Enterprise Systems Industry Sessions (IFS / SEBSA)"
         ],
-        "logo": null
+        "logo": "/images/logos/bpmss.webp"
     }
 ];
 

@@ -1,0 +1,69 @@
+/* Shared by About and society profiles. Keep incomplete rows centred. */
+.directory {
+  display:flex; flex-wrap:wrap; justify-content:center;
+  row-gap:clamp(1.15rem,2.6svh,2.35rem);
+}
+.directory li {
+  flex:0 0 calc(100% / var(--columns,6) - .01px);
+  min-width:0; padding-inline:.35rem; text-align:center;
+}
+.directory button {
+  display:flex; align-items:center; flex-direction:column;
+  width:100%; text-align:center; cursor:zoom-in;
+}
+.directory :is(.office-photo,.portrait-window) {
+  position:relative;
+  display:block; aspect-ratio:116/128; overflow:hidden; border-radius:4px;
+  width:min(92%,clamp(5.5rem,12.2svh,7.15rem));
+  background:rgb(var(--bg-subtle)); margin-bottom:.6rem;
+  box-shadow:0 4px 18px -10px rgb(0 0 0 / .45);
+  transition:box-shadow .32s var(--ease), transform .32s var(--ease);
+}
+/* Crisp neutral 1px portrait outline for depth in both themes */
+.directory :is(.office-photo,.portrait-window)::after {
+  content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  box-shadow:inset 0 0 0 1px oklch(0 0 0 / .1);
+  transition:box-shadow .32s var(--ease);
+}
+.dark .directory :is(.office-photo,.portrait-window)::after {
+  box-shadow:inset 0 0 0 1px oklch(1 0 0 / .12);
+}
+/* Subtle warm overhead illumination sweep on portrait hover */
+.directory :is(.office-photo,.portrait-window)::before {
+  content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:radial-gradient(110% 80% at 50% 0%, rgb(var(--radiance) / .22), transparent 65%);
+  opacity:0; transition:opacity .35s var(--ease);
+}
+.directory button:is(:hover,:focus-visible) :is(.office-photo,.portrait-window)::before { opacity:1; }
+.directory button:is(:hover,:focus-visible) :is(.office-photo,.portrait-window)::after {
+  box-shadow:inset 0 0 0 1px rgb(var(--gold-text) / .6);
+}
+.directory button:is(:hover,:focus-visible) :is(.office-photo,.portrait-window) {
+  box-shadow:0 12px 26px -12px rgb(0 0 0 / .58);
+}
+.directory img { width:100%; height:100%; object-fit:cover; }
+.directory :is(strong,.member-name) {
+  display:block; font:450 clamp(1.05rem,1.3vw,1.24rem)/1.17 var(--display);
+  overflow-wrap:anywhere; text-wrap:balance;
+  transition:color .22s var(--ease);
+}
+.directory button:is(:hover,:focus-visible) :is(strong,.member-name) { color:rgb(var(--gold-text)); }
+.directory :is(strong,.member-name)[lang=si] { font:400 1rem/1.6 'Noto Sans Sinhala',sans-serif; }
+.directory :is(small,.office) {
+  display:block; margin-top:.2rem; color:rgb(var(--gold-text));
+  font-size:clamp(.86rem,.98vw,.95rem); line-height:1.28; text-wrap:balance;
+}
+.viewer img.viewer-portrait { width:min(46vw,12rem); }
+.viewer img { touch-action:pan-y pinch-zoom; }
+@media (prefers-reduced-motion:no-preference) {
+  .directory img { transition:transform .52s var(--ease); }
+  .directory button:is(:hover,:focus-visible) img { transform:scale(1.055); }
+  .directory button:active :is(.office-photo,.portrait-window) { transform:scale(.97); }
+}
+@media (max-width:1150px) { .directory li { --columns:4; } }
+@media (max-width:760px) { .directory li { --columns:3; } }
+@media (max-width:560px) {
+  .directory li { --columns:2; }
+  .directory { margin-inline:-.4rem; row-gap:1.55rem; }
+  .directory :is(.office-photo,.portrait-window) { width:min(25vw,6.3rem); }
+}

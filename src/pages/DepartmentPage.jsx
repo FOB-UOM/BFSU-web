@@ -43,6 +43,7 @@ export const DepartmentPage = () => {
     });
     if (!d) return <NotFoundPage what="department" backTo="/academics" backLabel="Return to Academics" />;
 
+    const official = d.officialUrls.department || d.officialUrls.overview || d.officialUrls.undergraduate;
     const society = societies.find((s) => s.id === d.society);
     const deptDocs = resources.filter(
         (r) => ['curriculum', 'handbook'].includes(r.group) && (r.departments.includes('all') || r.departments.includes(d.slug))
@@ -83,15 +84,16 @@ export const DepartmentPage = () => {
                             )}
                         </div>
                         <div className="lg:col-span-4 lg:justify-self-end">
-                            <span className="inline-flex items-center justify-center rounded-2xl border border-bfsu-line bg-white p-3 shadow-soft">
-                                <img
-                                    src={d.logo}
-                                    alt={`${d.name} logo`}
-                                    width="575"
-                                    height="72"
-                                    className="h-10 w-auto max-w-full object-contain sm:h-12"
-                                />
-                            </span>
+                            <a className="inline-flex max-w-full flex-col items-start gap-3 lg:items-end"
+                                href={official} target="_blank" rel="noopener noreferrer">
+                                <img src={d.logo} alt="" width="575" height="72"
+                                    className="h-auto w-full max-w-sm rounded border border-bfsu-line bg-white p-3" />
+                                <span className="link-underline text-sm font-semibold text-bfsu-gold-text">
+                                    {d.officialUrls.undergraduate ? 'Undergraduate programme' : 'Department website'}
+                                    <ArrowUpRight className="ml-1 inline" size={15} aria-hidden />
+                                    <span className="sr-only"> (opens in a new tab)</span>
+                                </span>
+                            </a>
                         </div>
                     </div>
                 </Container>
@@ -205,7 +207,7 @@ export const DepartmentPage = () => {
                             {society && (
                                 <div className="department-note">
                                     <p className="text-[0.7rem] font-semibold text-bfsu-gold-text">Student society</p>
-                                    <Link to={`/societies#${society.id}`} className="group mt-3 flex items-center gap-4">
+                                    <Link to={`/societies/${society.id}`} className="society-entry group mt-3 flex items-center gap-4">
                                         <OrgMark name={society.name} short={society.shortName} logo={society.logo} />
                                         <span className="min-w-0">
                                             <span className="block font-semibold text-bfsu-ink group-hover:text-bfsu-gold-text">
@@ -238,7 +240,7 @@ export const DepartmentPage = () => {
                 </Container>
             </section>
 
-            <section className="border-t border-bfsu-line bg-bfsu-subtle/50 py-14 sm:py-20">
+            <section className="border-t border-bfsu-line py-14 sm:py-20">
                 <Container>
                     <SectionHead
 

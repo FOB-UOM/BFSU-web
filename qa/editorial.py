@@ -7,6 +7,7 @@ base = os.getenv('BFSU_URL','http://127.0.0.1:4234')
 with sync_playwright() as pw:
     browser = pw.chromium.launch(args=['--enable-unsafe-swiftshader'])
     p = browser.new_page(viewport={'width':1366,'height':820}, reduced_motion='reduce')
+    p.add_init_script("sessionStorage.setItem('bfsu-notice-seen','1')")
     p.goto(dev+'/type-lab')
     f = p.frame_locator('iframe')
     expect(f.locator('h1')).to_be_visible()

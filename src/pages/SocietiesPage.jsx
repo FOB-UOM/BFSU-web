@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { ArrowDown, ArrowUpRight, Mail } from 'lucide-react';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Mail } from 'lucide-react';
 import { getEvents, getNews } from '../utils/content';
 import { Container } from '../components/ui/Container';
 import { PageHeader } from '../components/ui/PageHeader';
@@ -12,9 +12,9 @@ import { societies, academicUnits, partnerClubs } from '../data/societiesData';
 import { usePageMeta } from '../utils/usePageMeta';
 
 const ext = 'link-underline inline-flex items-center gap-1.5 font-semibold text-bfsu-ink hover:text-bfsu-gold-text';
-const LABELS = { facebook: 'Facebook', linkedin: 'LinkedIn', instagram: 'Instagram', youtube: 'YouTube', cbaForumFacebook: 'CBA Forum on Facebook', cbaForumLinkedin: 'CBA Forum on LinkedIn' };
+const LABELS = { facebook: 'Facebook', linkedin: 'LinkedIn', instagram: 'Instagram', youtube: 'YouTube', finnovateYoutube: 'Finnovate on YouTube', cbaForumFacebook: 'CBA Forum on Facebook', cbaForumLinkedin: 'CBA Forum on LinkedIn' };
 
-const Links = ({ org }) => {
+export const Links = ({ org }) => {
     const socials = Object.entries(org.socials || {}).filter(([, u]) => u);
     const items = [
         ...(org.website ? [['Website', org.website]] : []),
@@ -35,20 +35,25 @@ const Links = ({ org }) => {
 };
 
 const OrgEntry = ({ org }) => {
-    const hasEvents = getEvents().some(item => item.society === org.shortName);
+    const events = getEvents().filter(item => item.society === org.shortName);
+    const profile = societies.some(s => s.id === org.id);
+    const Identity = profile ? Link : 'div';
+    const hasEvents = events.length > 0;
     const hasNews = getNews().some(item => item.society === org.shortName);
     const advisor = org.seniorAdvisor && !org.seniorAdvisor.needsConfirmation ? org.seniorAdvisor : null;
     return (
         <Reveal as="article" id={org.id} className="scroll-mt-28 border-t border-bfsu-line py-10 sm:py-14">
             <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
-                <div className="lg:col-span-5">
+                <Identity to={profile ? '/societies/' + org.id : undefined}
+                    className={profile ? 'society-entry block lg:col-span-5' : 'lg:col-span-5'}>
                     <OrgMark name={org.name} short={org.shortName} logo={org.logo} size="lg" className="mb-5" />
                     <h2 className="text-2xl font-bold text-bfsu-ink sm:text-3xl">{org.name}</h2>
                     <p className="mt-1 text-sm font-semibold text-bfsu-gold-text">{org.shortName}, {org.type}</p>
                     <p className="mt-2 text-sm text-bfsu-muted">{org.department}</p>
+                    {profile && <span className={`${ext} mt-5`}>{org.shortName} leadership and activities</span>}
                     {org.inaugurated && <p className="mt-1 text-sm text-bfsu-muted">Inaugurated {org.inaugurated}</p>}
                     {org.legalBasis && <p className="mt-3 text-xs leading-relaxed text-bfsu-muted">{org.legalBasis}</p>}
-                </div>
+                </Identity>
                 <div className="space-y-7 lg:col-span-7">
                     <div>
                         <h3 className="mb-3 text-xs font-semibold text-bfsu-muted">Flagship initiatives</h3>
@@ -72,26 +77,19 @@ const OrgEntry = ({ org }) => {
 
 export const SocietiesPage = () => {
     usePageMeta({ title: 'Societies', description: 'BFSU, SOBA, the Finance Students’ Society and the BPM Students’ Society: the student organisations of the Faculty of Business, with their events and official links.' });
-    const { hash } = useLocation();
-    useEffect(() => {
-        if (!hash) return;
-        const el = document.getElementById(hash.slice(1));
-        if (el) setTimeout(() => el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }), 60);
-    }, [hash]);
-
     return (
         <>
             <PageHeader title="Student societies" lead="Meet the Union and the three departmental societies. Find events you can join, volunteer for or lead." />
             <section className="pb-8">
                 <Container>
-                    <nav aria-label="Jump to society" className="mb-6 flex flex-wrap gap-2">
-                        {societies.map((s) => <a key={s.id} href={`#${s.id}`} className="society-link">{s.shortName} <ArrowDown size={15} aria-hidden="true" /></a>)}
+                    <nav aria-label="Society profiles" className="mb-6 flex flex-wrap gap-2">
+                        {societies.map((s) => <Link key={s.id} to={'/societies/' + s.id} className="link-underline society-link">{s.shortName}</Link>)}
                     </nav>
                     {societies.map((o) => <OrgEntry key={o.id} org={o} />)}
                     {academicUnits.map((u) => <OrgEntry key={u.id} org={{ ...u, logo: null, department: 'Faculty-wide', flagshipInitiatives: u.flagshipInitiatives }} />)}
                 </Container>
             </section>
-            <section className="border-t border-bfsu-line bg-bfsu-subtle/50 py-16 sm:py-24">
+            <section className="border-t border-bfsu-line py-16 sm:py-24">
                 <Container>
                     <Reveal className="mb-10 max-w-2xl"><Typography variant="h2">University clubs that welcome business students</Typography><Typography variant="p" className="mt-4">These clubs belong to the wider University of Moratuwa, not to the Faculty of Business.</Typography></Reveal>
                     <ul className="grid gap-x-12 md:grid-cols-2">

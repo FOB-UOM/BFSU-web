@@ -7,6 +7,7 @@ scenes = ['christmas', 'valentines', 'new-year', 'vesak', 'poson', 'halloween', 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(args=['--enable-unsafe-swiftshader'])
     page = browser.new_page(viewport={'width':1366, 'height':850})
+    page.add_init_script("sessionStorage.setItem('bfsu-notice-seen','1')")
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.add_init_script("""
