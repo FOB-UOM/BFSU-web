@@ -114,4 +114,6 @@ test('the October roster identifies eleven elected representatives in the origin
     assert.equal(new Set(members.map(m => m.name)).size, 11);
     assert.equal(members.filter(m => m.role === 'Committee member').length, 4);
     assert.ok(members.every(m => /\p{Script=Sinhala}/u.test(m.name) && m.role));
+    assert.equal(new Set(members.map(m => m.english)).size, 11);
+    assert.ok(members.every(m => m.english && !/\p{Script=Sinhala}/u.test(m.english)));
 });
