@@ -52,6 +52,10 @@ test('2026 society appointments use the separate board and member announcements'
             assert.equal(record.members.filter(member => member.role === role).length, 1);
         }
         assert.ok(record.members.some(member => member.role.includes('Treasurer')));
+        // Approved for publication: every 2026 appointment ships with its own public portrait.
+        const portraits = record.members.map(m => m.portrait);
+        assert.equal(new Set(portraits).size, expected);
+        for (const src of portraits) assert.ok(src.startsWith('/committee/' + id + '/') && existsSync('public' + src), src);
     }
 });
 

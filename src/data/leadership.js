@@ -1,6 +1,11 @@
 // Dated records only. A single named officer does not establish a full term.
-// portrait and posters are optional. Add local URLs only after publication consent.
+// Portraits: cropped from each society's own 2026 appointment announcements and approved for publication.
+// Posters remain unpublished.
 const announcement = 'https://www.linkedin.com/search/results/content/?keywords=';
+const photographed = org => member => ({
+    ...member,
+    portrait: '/committee/' + org + '/' + member.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.webp',
+});
 export const leadership = {
     soba: [{
         label: 'Executive board and committee, 2026',
@@ -15,7 +20,7 @@ export const leadership = {
             { name: 'Dinuka Himsara', role: 'Editor' },
             ...['Rashini Dias', 'Thanurdha', 'Kaveen Abeydeera', 'Anouki Perera',
                 'Senura Sathsara', 'Nisira Koswatta'].map(name => ({ name, role: 'Committee member' })),
-        ],
+        ].map(photographed('soba')),
     }],
     bpmss: [{
         label: 'Executive committee, 2026/27',
@@ -29,7 +34,7 @@ export const leadership = {
             { name: 'Parami Gurusinghe', role: 'Junior Treasurer' },
             ...['Sandali Rajapaksha', 'Shanmuhi Karunanithy', 'Asith Chandrasekara']
                 .map(name => ({ name, role: 'Committee member' })),
-        ],
+        ].map(photographed('bpmss')),
     }, {
         label: '2025/2026 founding committee',
         note: 'Two outgoing officers described their roles in the founding committee.',
@@ -53,7 +58,7 @@ export const leadership = {
             ...['Pipuni Pramoda', 'Sanudi Perera', 'Tharindu Rathnayake', 'Siyani Kumarasinghe',
                 'Thilexsan Mahenthirarsa', 'Nuwan Chinthaka', 'Deneth Sanidu', 'S. Krishanthan',
                 'Reshan Nethmina'].map(name => ({ name, role: 'Executive committee member' })),
-        ],
+        ].map(photographed('fss')),
     }, {
         label: 'Inaugural committee, February 2025',
         source: 'https://uom.lk/pdf/jan-feb-2025-volume-14-issue-01.pdf#page=16',

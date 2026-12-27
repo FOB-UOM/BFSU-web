@@ -55,7 +55,7 @@ export function Leadership({ records, review, switcher }) {
             </div>
             <div>
                 <Term record={latest} eager />
-                {review && <p className="mt-4 text-xs text-bfsu-muted">Private preview · Photographs pending publication approval</p>}
+                {review && <p className="mt-4 text-xs text-bfsu-muted">Private preview · Committee posters pending publication approval</p>}
                 {archive.map(record => <details key={record.label} className="mt-9 border-t border-bfsu-line">
                     <summary className="cursor-pointer py-5 text-lg">{record.label}</summary>
                     <Term record={record} />

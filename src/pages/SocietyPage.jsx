@@ -51,7 +51,7 @@ function Profile({ org }) {
         ...term,
         members: term.members.map(member => ({
             ...member,
-            portrait: review[term.label]?.portraits?.[member.name] || member.portrait,
+            portrait: member.portrait || review[term.label]?.portraits?.[member.name],
         })),
         posters: review[term.label]?.posters || term.posters,
     })) : terms;

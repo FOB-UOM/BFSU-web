@@ -164,7 +164,19 @@ export const Navbar = () => {
                                 </ul>
                             )}
                         </div>
-                        <NavLink className={desktopLink} to={contactLink.to}>{contactLink.name}</NavLink>
+                        <NavLink className={desktopLink} to={contactLink.to}>
+                            {({ isActive }) => (
+                                <>
+                                    {contactLink.name}
+                                    <span
+                                        aria-hidden="true"
+                                        className={`absolute -bottom-0.5 left-0 h-px w-full origin-left bg-bfsu-gold-text transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                                            isActive ? 'scale-x-100' : 'scale-x-0'
+                                        }`}
+                                    />
+                                </>
+                            )}
+                        </NavLink>
                     </div>
 
                     <div className="utilities">

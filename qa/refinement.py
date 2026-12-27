@@ -78,9 +78,13 @@ with sync_playwright() as pw:
                 area=p.locator('.leaders')
                 area.wait_for()
                 photos=area.locator('.office-photo img')
-                assert photos.count()==(count if private else 0),org
+                assert photos.count()==count,org
                 if not private:
                     assert not p.evaluate("Boolean(window.__leadershipReview)")
+                    assert all(s.startswith('/committee/'+org+'/') for s in photos.evaluate_all('a=>a.map(i=>i.getAttribute("src"))')),org
+                    for photo in photos.all():
+                        photo.scroll_into_view_if_needed()
+                        assert photo.evaluate('async el=>{await el.decode();return el.naturalWidth>=232}'),org
                 else:
                     for photo in photos.all():
                         photo.scroll_into_view_if_needed()

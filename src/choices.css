@@ -36,10 +36,8 @@
 .choice-scroll { display:grid; place-items:center; height:25px; color:rgb(var(--gold-text)); }
 main [role=group] button[aria-pressed] { min-height:44px; }
 @media (prefers-reduced-motion:no-preference) {
-  .choice-sheet[data-state=open],.masthead .dropdown { animation:unfold .18s var(--ease); }
-  .choice-sheet[data-state=closed] { animation:fold .13s ease-in; }
+  .choice-sheet[data-state=open],.masthead .dropdown { animation:unfold .16s var(--ease); }
   @keyframes unfold { from { opacity:0; transform:scale(.978); } }
-  @keyframes fold { to { opacity:0; transform:scale(.986); } }
 }
 @media(max-width:700px) {
   .filter-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem .7rem; }
