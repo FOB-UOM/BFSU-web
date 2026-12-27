@@ -3,12 +3,13 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { getEvents, getNews } from '../utils/content';
 import { Container } from '../components/ui/Container';
-import { PageHeader } from '../components/ui/PageHeader';
 import { Reveal } from '../components/ui/Reveal';
 import { Typography } from '../components/ui/Typography';
 import { OrgMark } from '../components/ui/OrgMark';
+import { Snow } from '../components/Snow';
+import { FloatingSocietyLogos } from '../components/FloatingSocietyLogos';
 import { FacebookIcon, LinkedInIcon } from '../components/ui/SocialIcons';
-import { societies, academicUnits, partnerClubs } from '../data/societiesData';
+import { departmentalSocieties, academicUnits, partnerClubs } from '../data/societiesData';
 import { usePageMeta } from '../utils/usePageMeta';
 
 const ext = 'link-underline inline-flex items-center gap-1.5 font-semibold text-bfsu-ink hover:text-bfsu-gold-text';
@@ -36,13 +37,13 @@ export const Links = ({ org }) => {
 
 const OrgEntry = ({ org }) => {
     const events = getEvents().filter(item => item.society === org.shortName);
-    const profile = societies.some(s => s.id === org.id);
+    const profile = departmentalSocieties.some(s => s.id === org.id);
     const Identity = profile ? Link : 'div';
     const hasEvents = events.length > 0;
     const hasNews = getNews().some(item => item.society === org.shortName);
     const advisor = org.seniorAdvisor && !org.seniorAdvisor.needsConfirmation ? org.seniorAdvisor : null;
     return (
-        <Reveal as="article" id={org.id} className="scroll-mt-28 border-t border-bfsu-line py-10 sm:py-14">
+        <Reveal as="article" id={org.id} className="scroll-mt-24 border-t border-bfsu-line py-10 sm:py-12">
             <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
                 <Identity to={profile ? '/societies/' + org.id : undefined}
                     className={profile ? 'society-entry block lg:col-span-5' : 'lg:col-span-5'}>
@@ -60,7 +61,6 @@ const OrgEntry = ({ org }) => {
                         <ul className="space-y-2">{org.flagshipInitiatives.map((f) => <li key={f} className="flex gap-3 text-bfsu-ink"><span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-bfsu-gold" />{f}</li>)}</ul>
                     </div>
                     <div className="flex flex-wrap gap-5 text-sm">
-                        {org.id === 'bfsu' && <Link className={ext} to="/about#committee">Union committee</Link>}
                         {hasEvents && <Link className={ext} to={`/events?society=${org.shortName}`}>{org.shortName} events</Link>}
                         {hasNews && <Link className={ext} to={`/news?society=${org.shortName}`}>{org.shortName} news</Link>}
                     </div>
@@ -76,22 +76,46 @@ const OrgEntry = ({ org }) => {
 };
 
 export const SocietiesPage = () => {
-    usePageMeta({ title: 'Societies', description: 'BFSU, SOBA, the Finance Students’ Society and the BPM Students’ Society: the student organisations of the Faculty of Business, with their events and official links.' });
+    usePageMeta({
+        title: 'Departmental societies',
+        description: 'SOBA, the Finance Students’ Society (FSS) and the BPM Students’ Society (BPMSS): the three departmental student societies of the Faculty of Business, University of Moratuwa.',
+    });
     return (
         <>
-            <PageHeader title="Student societies" lead="Meet the Union and the three departmental societies. Find events you can join, volunteer for or lead." />
+            <header className="page-title societies-hero">
+                <Snow />
+                <Container>
+                    <div className="societies-hero-head animate-rise">
+                        <Typography variant="h1">Departmental societies</Typography>
+                        <div className="societies-hero-lead">
+                            <Typography variant="lead">
+                                Three departmental societies represent Business Analytics, Financial Services Management and Business Process Management across the Faculty.
+                            </Typography>
+                            <p className="mt-3 text-sm text-bfsu-muted">
+                                Looking for the statutory Students’ Union?{' '}
+                                <Link to="/about" className="link-underline font-semibold text-bfsu-gold-text">
+                                    Visit Our Union
+                                </Link>
+                            </p>
+                        </div>
+                    </div>
+                    <FloatingSocietyLogos />
+                </Container>
+            </header>
+
             <section className="pb-8">
                 <Container>
-                    <nav aria-label="Society profiles" className="mb-6 flex flex-wrap gap-2">
-                        {societies.map((s) => <Link key={s.id} to={'/societies/' + s.id} className="link-underline society-link">{s.shortName}</Link>)}
-                    </nav>
-                    {societies.map((o) => <OrgEntry key={o.id} org={o} />)}
+                    {departmentalSocieties.map((o) => <OrgEntry key={o.id} org={o} />)}
                     {academicUnits.map((u) => <OrgEntry key={u.id} org={{ ...u, logo: null, department: 'Faculty-wide', flagshipInitiatives: u.flagshipInitiatives }} />)}
                 </Container>
             </section>
-            <section className="border-t border-bfsu-line py-16 sm:py-24">
+
+            <section className="border-t border-bfsu-line py-14 sm:py-20">
                 <Container>
-                    <Reveal className="mb-10 max-w-2xl"><Typography variant="h2">University clubs that welcome business students</Typography><Typography variant="p" className="mt-4">These clubs belong to the wider University of Moratuwa, not to the Faculty of Business.</Typography></Reveal>
+                    <Reveal className="mb-10 max-w-2xl">
+                        <Typography variant="h2">University clubs that welcome business students</Typography>
+                        <Typography variant="p" className="mt-4">These clubs belong to the wider University of Moratuwa, not to the Faculty of Business.</Typography>
+                    </Reveal>
                     <ul className="grid gap-x-12 md:grid-cols-2">
                         {partnerClubs.map((c) => (
                             <li key={c.name} className="border-t border-bfsu-line py-5">

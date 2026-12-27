@@ -34,7 +34,7 @@ with sync_playwright() as p:
                         .then(r=>r.violations.map(v=>[v.id,v.nodes[0].target]))""")
                     assert not errors, (route, errors)
                 page.keyboard.press("End")
-                assert page.get_by_role("option").last.evaluate("e=>e===document.activeElement")
+                expect(page.get_by_role("option").last).to_be_focused(timeout=1000)
                 page.keyboard.press("Escape")
                 menu.wait_for(state="hidden")
                 # The portal closes before the focus scope restores the trigger.

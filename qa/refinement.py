@@ -73,14 +73,18 @@ with sync_playwright() as pw:
         for width,theme in [(390,'light'),(1366,'dark')]:
             p=browser.new_page(viewport=dict(width=width,height=850),reduced_motion='reduce')
             p.add_init_script(f"""localStorage.setItem('bfsu-theme','{theme}');sessionStorage.setItem('bfsu-notice-seen','1')""")
-            for org, count in [('soba',12),('fss',14),('bfsu',11),('bpmss',8)]:
+            for org, count in [('soba',12),('fss',14),('bpmss',8)]:
                 p.goto(url+'/societies/'+org)
                 area=p.locator('.leaders')
                 area.wait_for()
                 photos=area.locator('.office-photo img')
-                assert photos.count()==(count if private or org=='bfsu' else 0),org
+                assert photos.count()==count,org
                 if not private:
                     assert not p.evaluate("Boolean(window.__leadershipReview)")
+                    assert all(s.startswith('/committee/'+org+'/') for s in photos.evaluate_all('a=>a.map(i=>i.getAttribute("src"))')),org
+                    for photo in photos.all():
+                        photo.scroll_into_view_if_needed()
+                        assert photo.evaluate('async el=>{await el.decode();return el.naturalWidth>=232}'),org
                 else:
                     for photo in photos.all():
                         photo.scroll_into_view_if_needed()

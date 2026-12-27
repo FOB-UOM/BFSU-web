@@ -1,6 +1,6 @@
 import { DevelopmentNotice } from './DevelopmentNotice';
 import { siteConfig } from '../data/siteConfig';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { markWelcomeShown, shouldShowWelcome, WELCOME_TIMING } from '../utils/welcome';
 
 const prefersReducedMotion = () =>
@@ -21,13 +21,17 @@ const getInitialVisible = () => {
 };
 
 /**
- * Full-screen 10th Anniversary introductory experience.
- * Plays once per browsing session with a 1.4s choreographed reveal,
- * supports both Light (#FAF9F6) and Dark (#0A0A0A) themes, and respects
- * prefers-reduced-motion without delaying initial content access.
+ * BFSU V4.2 Crest-to-Masthead Welcome Sequence.
+ * Plays once per browsing session (~1.4s), sweeping a subtle liquid-gold reflection
+ * across the authentic BFSU crest before gliding it directly toward the compact
+ * masthead while the seasonal campus hero reveals behind it.
+ * Zero spinners or progress bars; immediately skippable via click or Escape;
+ * skipped automatically under prefers-reduced-motion.
  */
 export const WelcomeIntro = () => {
     const [phase, setPhase] = useState(() => (getInitialVisible() ? 'entering' : 'done'));
+    const [glide, setGlide] = useState(null);
+    const crestRef = useRef(null);
     const timersRef = useRef([]);
 
     const clearTimers = useCallback(() => {
@@ -35,77 +39,93 @@ export const WelcomeIntro = () => {
         timersRef.current = [];
     }, []);
 
-    const dismissEarly = useCallback(() => {
-        if (phase === 'done' || phase === 'exiting') return;
-        clearTimers();
-        setPhase('exiting');
-    }, [clearTimers, phase]);
-
-    useEffect(() => {
-        if (phase === 'exiting') {
-            const timer = setTimeout(() => setPhase('done'), 400);
-            return () => clearTimeout(timer);
+    const computeGlide = useCallback(() => {
+        const crestEl = crestRef.current;
+        const navCrest = document.querySelector('.masthead .signature img');
+        if (!crestEl || !navCrest) {
+            return { x: 0, y: -32, s: 0.42 };
         }
+        const from = crestEl.getBoundingClientRect();
+        const to = navCrest.getBoundingClientRect();
+        if (!from.width || !to.width) {
+            return { x: 0, y: -32, s: 0.42 };
+        }
+        const dx = (to.left + to.width / 2) - (from.left + from.width / 2);
+        const dy = (to.top + to.height / 2) - (from.top + from.height / 2);
+        const s = Math.max(0.28, Math.min(0.6, to.width / from.width));
+        return { x: Math.round(dx), y: Math.round(dy), s: Number(s.toFixed(3)) };
+    }, []);
+
+    const beginExit = useCallback(() => {
+        setPhase((prev) => {
+            if (prev === 'done' || prev === 'exiting') return prev;
+            clearTimers();
+            setGlide(computeGlide());
+            return 'exiting';
+        });
+    }, [clearTimers, computeGlide]);
+
+    useLayoutEffect(() => {
         if (phase !== 'entering') return undefined;
-
         markWelcomeShown(session());
-
-        const exitTimer = setTimeout(() => setPhase('exiting'), WELCOME_TIMING.exitStartMs);
+        const exitTimer = setTimeout(beginExit, WELCOME_TIMING.exitStartMs);
         timersRef.current = [exitTimer];
 
         const onKey = (e) => {
-            if (e.key === 'Escape') dismissEarly();
+            if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                beginExit();
+            }
         };
         window.addEventListener('keydown', onKey);
-
         return () => {
             clearTimers();
             window.removeEventListener('keydown', onKey);
         };
-    }, [clearTimers, dismissEarly, phase]);
+    }, [beginExit, clearTimers, phase]);
+
+    useEffect(() => {
+        if (phase !== 'exiting') return undefined;
+        const duration = Math.max(240, WELCOME_TIMING.unmountMs - WELCOME_TIMING.exitStartMs);
+        const timer = setTimeout(() => setPhase('done'), duration);
+        return () => clearTimeout(timer);
+    }, [phase]);
 
     if (phase === 'done') return siteConfig.developmentNotice ? <DevelopmentNotice /> : null;
 
     const isExiting = phase === 'exiting';
+    const crestStyle = isExiting && glide
+        ? { '--glide-x': `${glide.x}px`, '--glide-y': `${glide.y}px`, '--glide-s': String(glide.s) }
+        : undefined;
 
     return (
         <div
             role="presentation"
             aria-hidden="true"
-            onClick={dismissEarly}
-            className={`welcome-overlay fixed inset-0 z-[100] flex flex-col items-center justify-center px-6 text-center select-none bg-[#FAF9F6] dark:bg-[#0A0A0A] ${
+            onClick={beginExit}
+            className={`welcome-overlay welcome-v42 fixed inset-0 z-[100] flex flex-col items-center justify-center px-6 text-center select-none ${
                 isExiting ? 'welcome-overlay--exiting pointer-events-none' : ''
             }`}
         >
-
-            <div className="relative flex w-full max-w-lg flex-col items-center">
-                {/* 0–350ms: Large gold serif numeral "10" (~125px on desktop) */}
-                <div className="welcome-numeral font-serif text-[clamp(4.75rem,13vw,7.8125rem)] font-normal leading-[0.9] tracking-[-0.04em] text-bfsu-gold-text">
-                    10
+            <div className="welcome-aura" />
+            <div className="welcome-stage">
+                <div ref={crestRef} className="welcome-crest-wrap" style={crestStyle}>
+                    <img
+                        src="/images/logo.png"
+                        alt=""
+                        width="112"
+                        height="112"
+                        decoding="sync"
+                        fetchPriority="high"
+                        className="welcome-crest-img"
+                    />
+                    <span className="welcome-gold-sheen" />
                 </div>
 
-                {/* 200–650ms: Sequential academic typography */}
-                <p className="welcome-step-1 mt-4 text-xs font-medium text-[#8A5A00]/90 sm:text-[13px] dark:text-[#D4AF37]/90">
-                    2017–2027
-                </p>
-
-                <h2 className="welcome-step-3 mt-3 font-serif text-[clamp(2rem,5.5vw,3.15rem)] font-semibold leading-[1.12] tracking-[-0.015em] text-[#2D1B10] dark:text-[#F5F5F4]">
-                    {siteConfig.name}
-                </h2>
-
-                <p className="welcome-step-4 mt-2.5 text-sm font-normal tracking-[0.06em] text-[#574E49] sm:text-base dark:text-[#A8A29E]">
-                    University of Moratuwa
-                </p>
-
-                {/* 350–1000ms: Thin animated gold progress line */}
-                <div className="mt-9 h-px w-40 overflow-hidden bg-[#2D1B10]/10 sm:w-48 dark:bg-white/10">
-                    <div className="welcome-progress h-full w-full origin-left bg-gradient-to-r from-[#B8860B]/80 via-[#D4AF37] to-[#F3D88B]" />
+                <div className="welcome-identity">
+                    <p className="welcome-wordmark">BFSU</p>
+                    <p className="welcome-subtitle">{siteConfig.university}</p>
                 </div>
-
-                {/* Small attribution */}
-                <p className="welcome-step-5 mt-6 text-[11px] font-medium text-[#574E49]/75 dark:text-[#A8A29E]/75">
-                    10 years of the Faculty of Business
-                </p>
             </div>
         </div>
     );

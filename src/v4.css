@@ -1,16 +1,20 @@
-/* BFSU V4.1 — Fluid Negative-Space Architecture, Cinematic 16:9 Media Showcase,
-   Quiet Obsidian/Ivory Atmosphere, Signature Liquid-Gold Footer & Editorial Polish. */
+/* BFSU V4.2 — Compact Weightless Navigation, Crest-to-Masthead Welcome,
+   Floating Departmental Society Logos, Balanced Fluid Spacing,
+   Cinematic Section Continuity, 16:9 Media Showcase & Liquid-Gold Footer. */
 
-/* ── 1. Fluid Negative Space System & Calm Obsidian/Ivory Palette ─────── */
+/* ── 1. Balanced Fluid Negative-Space System & Calm Obsidian/Ivory Palette ─ */
 :root {
-  --space-section: clamp(4.75rem, 9.5vw, 10rem); /* ~76px mobile -> 128-160px desktop */
+  --nav-h: 64px;
+  --nav-h-scrolled: 56px;
+  --nav-h-mobile: 56px;
+  --space-section: clamp(3.25rem, 6vw, 5.75rem); /* ~52px mobile -> ~84-92px desktop per side */
   --space: var(--space-section);
   --radiance: 196 146 58;
   --bg: 250 247 240;
   --bg-subtle: 241 236 224;
   --ink: 30 28 23;
   --muted: 85 78 68;
-  --line: rgb(30 28 23 / .12);
+  --line: rgb(30 28 23 / .11);
 }
 .dark, .scope-dark {
   --bg: 7 7 6;
@@ -20,158 +24,992 @@
   --muted: 190 185 174;
   --radiance: 204 162 82;
   --gold-text: 234 203 142;
-  --line: rgb(250 238 212 / .12);
+  --line: rgb(250 238 212 / .11);
 }
 
-/* Quieter, museum-calm atmospheric light behind reading-heavy areas */
+/* Prevent reduced-motion global 0.01ms transition override from stalling Radix Popper placement */
+[data-radix-popper-content-wrapper] {
+  transition: none !important;
+}
+
+/* Updated anchor & sticky offsets calibrated for the compact 56px scrolled masthead */
+[id] {
+  scroll-margin-top: 5rem; /* 80px */
+}
+.news-intro,
+.directory-heading,
+.role-grid figure {
+  top: 84px;
+}
+@media (min-width: 1024px) {
+  section[aria-labelledby=timeline] .frame > div {
+    top: 84px;
+  }
+}
+
+/* ── 2. Compact, Almost Weightless Masthead Navigation ──────────────────── */
+.masthead {
+  background: rgb(var(--bg));
+  border-bottom: 1px solid rgb(30 28 23 / .07);
+  transition: background-color .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease);
+}
+.dark .masthead {
+  background: rgb(var(--bg));
+  border-bottom-color: rgb(250 238 212 / .08);
+}
+/* Introduce subtle optical glass specifically when scrolling over content.
+   Under prefers-reduced-motion: reduce, use a calm high-legibility surface without blur stall. */
+.masthead.is-scrolled:not(.over-window) {
+  background: rgb(var(--bg) / .96);
+  border-bottom-color: rgb(30 28 23 / .09);
+  box-shadow: 0 10px 30px -22px rgb(0 0 0 / .42);
+}
+.dark .masthead.is-scrolled:not(.over-window) {
+  background: rgb(var(--bg) / .95);
+  border-bottom-color: rgb(250 238 212 / .1);
+}
+.masthead.over-window {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+.masthead.over-window::before {
+  background: rgb(var(--bg) / .96);
+  backdrop-filter: none;
+  border-bottom: 1px solid rgb(30 28 23 / .09);
+}
+.dark .masthead.over-window::before {
+  background: rgb(var(--bg) / .95);
+  border-bottom-color: rgb(250 238 212 / .1);
+}
+.masthead.over-window.past-hero-top::before {
+  background: rgb(var(--bg) / .96);
+  backdrop-filter: none;
+}
+.dark .masthead.over-window.past-hero-top::before {
+  background: rgb(var(--bg) / .95);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .masthead.is-scrolled:not(.over-window),
+  .masthead.over-window::before,
+  .masthead.over-window.past-hero-top::before {
+    background: rgb(var(--bg) / .82);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .dark .masthead.is-scrolled:not(.over-window),
+  .dark .masthead.over-window::before,
+  .dark .masthead.over-window.past-hero-top::before {
+    background: rgb(var(--bg) / .78);
+  }
+}
+.masthead.over-window.past-hero-top {
+  box-shadow: 0 10px 30px -22px rgb(0 0 0 / .42);
+}
+/* Remove any reading-progress bar beneath nav or at viewport top */
+.masthead > nav::after,
+.story::before {
+  content: none !important;
+  display: none !important;
+}
+
+.mast-inner {
+  height: var(--nav-h);
+  transition: height .28s var(--ease);
+}
+.masthead.is-scrolled .mast-inner {
+  height: var(--nav-h-scrolled);
+}
+.masthead .signature {
+  gap: .55rem;
+  min-height: 44px;
+}
+.masthead .signature img {
+  width: 34px;
+  height: 34px;
+  transition: width .28s var(--ease), height .28s var(--ease);
+}
+.masthead .signature span {
+  font: 400 1.36rem / 1 var(--display);
+  letter-spacing: .03em;
+  padding-top: .14em;
+  transition: font-size .28s var(--ease);
+}
+.masthead.is-scrolled .signature img {
+  width: 30px;
+  height: 30px;
+}
+.masthead.is-scrolled .signature span {
+  font-size: 1.24rem;
+}
+.masthead .main-links {
+  gap: clamp(1rem, 1.9vw, 2.25rem);
+}
+.masthead .nav-item {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  font-size: .91rem;
+  letter-spacing: .005em;
+}
+.masthead .nav-item > span[aria-hidden="true"] {
+  bottom: 8px;
+}
+.masthead .dropdown {
+  max-height: calc(100dvh - 76px);
+  background: rgb(var(--surface-solid) / .96);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+}
+@media (max-width: 1023px) {
+  .mast-inner,
+  .masthead.is-scrolled .mast-inner,
+  .over-window .mast-inner {
+    height: var(--nav-h-mobile);
+  }
+  .masthead .signature img,
+  .masthead.is-scrolled .signature img {
+    width: 30px;
+    height: 30px;
+  }
+  .masthead .signature span,
+  .masthead.is-scrolled .signature span {
+    font-size: 1.22rem;
+  }
+}
+
+/* Light-mode transparent hero scrim */
+:root:not(.dark) .masthead.over-window::after {
+  background: linear-gradient(rgb(252 248 238 / .68), rgb(252 248 238 / .4) 48%, transparent 100%);
+  backdrop-filter: blur(3px);
+}
+.morning::before {
+  background:
+    var(--sky),
+    radial-gradient(ellipse 56% 42% at 50% 46%, #fcfaeeda 4%, #f6f5e5bd 42%, transparent 93%),
+    linear-gradient(0deg, rgb(12 18 14 / .84) 0%, rgb(12 18 14 / .52) 11%, transparent 25%);
+}
+[data-season=christmas] .morning::before {
+  background:
+    var(--sky),
+    radial-gradient(ellipse 58% 40% at 50% 47%, #fffef2e0, #fffdf2ac 47%, transparent 89%),
+    linear-gradient(0deg, rgb(10 16 13 / .86) 0%, rgb(10 16 13 / .54) 12%, transparent 26%);
+}
+@media (max-width: 1023px) {
+  .morning::before,
+  [data-season=christmas] .morning::before {
+    background:
+      var(--sky),
+      radial-gradient(ellipse 90% 32% at 50% 47%, #fffdf5e8 6%, #fffdf5ad 49%, transparent 96%),
+      linear-gradient(0deg, rgb(10 16 13 / .88) 0%, rgb(10 16 13 / .52) 12%, transparent 25%);
+  }
+}
+
+/* Full-height mobile navigation sheet calibrated to 56px mobile masthead */
+.mobile-sheet {
+  min-height: calc(100dvh - 56px);
+  border-top: 1px solid var(--line);
+  background: rgb(var(--bg) / .97);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.mobile-sheet > div {
+  padding-block: 1.5rem 2.5rem;
+  gap: .35rem;
+}
+.mobile-sheet details {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-block: .6rem;
+  padding-block: .3rem;
+}
+
+/* ── 3. Premium Crest-to-Masthead Welcome Animation (.welcome-v42) ──────── */
+.welcome-v42 {
+  background: rgb(var(--bg));
+  transition: opacity 400ms var(--ease), background-color 400ms var(--ease);
+  transform: none !important; /* override legacy slide-up from edition.css */
+}
+.welcome-v42.welcome-overlay--exiting {
+  background: transparent;
+  opacity: 0;
+}
+.welcome-aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 42% at 50% 48%, rgb(var(--radiance) / .14), transparent 72%);
+  animation: welcome-aura-pulse 950ms var(--ease) both;
+  transition: opacity 320ms var(--ease);
+}
+.welcome-overlay--exiting .welcome-aura {
+  opacity: 0;
+}
+.welcome-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.welcome-crest-wrap {
+  position: relative;
+  width: clamp(92px, 14vw, 116px);
+  height: clamp(92px, 14vw, 116px);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  will-change: transform, opacity;
+  animation: welcome-crest-in 520ms var(--ease) both;
+  transition: transform 400ms cubic-bezier(.32, .72, 0, 1), opacity 380ms var(--ease);
+}
+.welcome-overlay--exiting .welcome-crest-wrap {
+  transform: translate3d(var(--glide-x, 0px), var(--glide-y, -32px), 0) scale(var(--glide-s, .42));
+  opacity: .2;
+}
+.welcome-crest-img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 26px rgb(var(--radiance) / .24));
+}
+/* Liquid-gold diagonal reflection sweeping across the authentic BFSU crest */
+.welcome-gold-sheen {
+  position: absolute;
+  inset: -25%;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    transparent 32%,
+    rgb(255 244 206 / .06) 42%,
+    rgb(245 210 124 / .52) 50%,
+    rgb(255 248 224 / .78) 52.5%,
+    rgb(218 172 78 / .36) 56%,
+    transparent 67%
+  );
+  mix-blend-mode: screen;
+  transform: translate3d(-115%, 0, 0);
+  animation: welcome-sheen-sweep 760ms cubic-bezier(.25, .65, .25, 1) 160ms both;
+}
+:root:not(.dark) .welcome-gold-sheen {
+  mix-blend-mode: soft-light;
+  background: linear-gradient(
+    118deg,
+    transparent 30%,
+    rgb(212 162 56 / .55) 49%,
+    rgb(255 248 220 / .85) 53%,
+    transparent 68%
+  );
+}
+.welcome-identity {
+  margin-top: 1.35rem;
+  transition: opacity 260ms var(--ease), transform 300ms var(--ease);
+}
+.welcome-overlay--exiting .welcome-identity {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0);
+}
+.welcome-wordmark {
+  font: 400 clamp(1.75rem, 3.2vw, 2.35rem) / 1 var(--display);
+  letter-spacing: .12em;
+  padding-left: .12em;
+  color: rgb(var(--ink));
+  animation: welcome-mask-up 440ms var(--ease) 180ms both;
+}
+.welcome-subtitle {
+  margin-top: .55rem;
+  font-size: .84rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: rgb(var(--gold-text));
+  animation: welcome-mask-up 440ms var(--ease) 280ms both;
+}
+@keyframes welcome-aura-pulse {
+  from { opacity: 0; transform: scale(.88); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes welcome-crest-in {
+  from { opacity: 0; transform: scale(.9) translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+}
+@keyframes welcome-sheen-sweep {
+  from { transform: translate3d(-115%, 0, 0); }
+  to { transform: translate3d(115%, 0, 0); }
+}
+@keyframes welcome-mask-up {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* ── 4. Development Popup — Permanently Visible Footer & Rock-Solid Layout ── */
+/* Release scroll lock the instant closing starts via lightweight data attribute (zero :has() overhead) */
+html[data-notice-open="1"],
+html[data-notice-open="1"] body {
+  overflow: hidden;
+}
+
+.development {
+  margin: auto;
+  padding: 0;
+  width: min(56rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: hidden;
+  border-radius: 1rem;
+  background: linear-gradient(142deg, rgb(var(--radiance) / .08), transparent 62%), rgb(var(--surface-solid) / .96);
+  color: rgb(var(--ink));
+  border: 1px solid rgb(var(--radiance) / .28);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 28px 90px -20px rgb(0 0 0 / .62);
+}
+.development[open] {
+  display: flex;
+}
+.development::backdrop {
+  background: rgb(6 6 5 / .68);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.development-shell {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  width: 100%;
+  max-height: calc(100dvh - 2rem);
+  overflow: hidden;
+}
+.development-close {
+  position: absolute;
+  top: .65rem;
+  right: .65rem;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: rgb(var(--muted));
+  transition: color .22s var(--ease), background-color .22s var(--ease);
+}
+.development-close:is(:hover, :focus-visible) {
+  color: rgb(var(--ink));
+  background: rgb(var(--ink) / .08);
+}
+.development-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(.75rem, 1.5vw, 1.15rem);
+  min-height: 0;
+}
+.development-media img {
+  width: 100%;
+  height: 100%;
+  max-height: calc(100dvh - 4.4rem);
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: .65rem;
+  display: block;
+}
+.development-copy {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: clamp(2rem, 3.6vw, 3rem) clamp(1.5rem, 3.2vw, 2.75rem) clamp(1.25rem, 2.4vw, 2rem);
+}
+.development-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: .25rem;
+}
+.development h2 {
+  font: 400 clamp(2rem, 3.6vw, 3.1rem) / 1.02 var(--display);
+  letter-spacing: -.038em;
+  margin: 0 0 .9rem;
+}
+.development em {
+  display: block;
+  color: rgb(var(--gold-text));
+}
+.development p {
+  color: rgb(var(--muted));
+  font-size: clamp(.94rem, 1.05vw, 1.02rem);
+  line-height: 1.64;
+  text-wrap: pretty;
+  margin: 0;
+}
+/* Permanently pinned footer — always visible above the fold on desktop, 125% scaling & mobile */
+.development-footer {
+  flex: 0 0 auto;
+  margin-top: clamp(1.1rem, 2.2vh, 1.75rem);
+  padding-top: clamp(.95rem, 1.8vh, 1.25rem);
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+}
+.development-footer .development-cta {
+  width: 100%;
+  min-height: 46px;
+}
+.development-footer .development-continue {
+  width: 100%;
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .7rem 1.25rem;
+  border-radius: .35rem;
+  border: 1px solid var(--line);
+  background: rgb(var(--ink) / .035);
+  color: rgb(var(--ink));
+  font-size: .94rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .22s var(--ease), color .22s var(--ease), background-color .22s var(--ease), transform .16s var(--ease);
+}
+.development-footer .development-continue:hover {
+  border-color: rgb(var(--gold-text) / .55);
+  color: rgb(var(--gold-text));
+  background: rgb(var(--radiance) / .1);
+}
+.development-footer .development-continue:active {
+  transform: scale(.98);
+}
+.development-footer .development-continue:focus-visible {
+  border-color: rgb(var(--gold-text) / .65);
+  outline: 2px solid rgb(var(--gold-text));
+  outline-offset: 3px;
+  border-radius: .35rem;
+}
+.development-footer .development-continue:focus:not(:focus-visible) {
+  outline: none;
+}
+
+@media (max-width: 760px) {
+  .development {
+    width: min(26rem, calc(100vw - 1.5rem));
+    max-height: calc(100dvh - 1.5rem);
+  }
+  .development-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    max-height: calc(100dvh - 1.5rem);
+  }
+  .development-media {
+    padding: .75rem .75rem 0;
+  }
+  .development-media img {
+    width: min(100%, 30dvh);
+    max-height: 30dvh;
+    margin-inline: auto;
+  }
+  .development-copy {
+    padding: 1rem 1.15rem 1.05rem;
+    text-align: center;
+  }
+  .development-body {
+    justify-content: flex-start;
+  }
+  .development h2 {
+    font-size: clamp(1.55rem, 6.4vw, 2rem);
+    margin-bottom: .55rem;
+  }
+  .development em {
+    display: inline;
+  }
+  .development p {
+    font-size: .93rem;
+    line-height: 1.5;
+  }
+  .development-footer {
+    margin-top: .9rem;
+    padding-top: .8rem;
+    gap: .5rem;
+  }
+  .development-close {
+    top: .5rem;
+    right: .5rem;
+    background: rgb(10 9 7 / .82);
+    color: #fff6da;
+  }
+}
+@media (max-height: 540px) and (min-width: 600px) {
+  .development {
+    width: min(50rem, 96vw);
+    max-height: 94dvh;
+  }
+  .development-shell {
+    grid-template-columns: min(40%, calc(94dvh - 2rem)) minmax(0, 1fr);
+    max-height: 94dvh;
+  }
+  .development-copy {
+    padding: 1.1rem 1.35rem 1rem;
+  }
+  .development h2 {
+    font-size: clamp(1.45rem, 3.2vw, 1.9rem);
+    margin-bottom: .45rem;
+  }
+  .development em { display: inline; }
+  .development p { font-size: .9rem; line-height: 1.42; }
+  .development-footer {
+    margin-top: .75rem;
+    padding-top: .65rem;
+    flex-direction: row;
+  }
+}
+
+/* ── 5. Floating Departmental Society Logos Composition (/societies) ─────── */
+.page-title.societies-hero {
+  padding: clamp(5.5rem, 8.5vw, 7.25rem) 0 clamp(2.25rem, 4.2vw, 3.75rem);
+}
+.societies-hero-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 1.25rem clamp(1.75rem, 4vw, 4rem);
+  align-items: end;
+}
+.societies-hero-head .type-h1 {
+  font-size: clamp(2.65rem, 5.2vw, 5.25rem);
+  line-height: 1.01;
+}
+.societies-hero-lead .type-lead {
+  margin-top: 0;
+  font-size: clamp(1rem, 1.25vw, 1.18rem);
+  line-height: 1.6;
+}
+@media (max-width: 900px) {
+  .societies-hero-head {
+    grid-template-columns: 1fr;
+    gap: .9rem;
+  }
+}
+
+.society-orbit-stage {
+  position: relative;
+  margin-top: clamp(2.25rem, 4.8svh, 3.75rem);
+  padding: clamp(1.5rem, 3.4svh, 2.75rem) 0 clamp(.75rem, 2svh, 1.5rem);
+  --gx: 50%;
+  --gy: 50%;
+}
+.society-orbit-glow {
+  position: absolute;
+  inset: -14% -6%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 42% 48% at var(--gx) var(--gy), rgb(var(--radiance) / .13), transparent 70%),
+    radial-gradient(ellipse 76% 52% at 50% 52%, rgb(var(--radiance) / .065), transparent 74%);
+  transition: opacity .4s var(--ease);
+}
+.society-orbit-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3.4vw, 3.5rem);
+  align-items: center;
+}
+.society-orbit-item {
+  --mx: 0px;
+  --my: 0px;
+  --mr: 0deg;
+  transform: translate3d(var(--mx), var(--my), 0) rotate(var(--mr));
+  will-change: transform;
+  transition: opacity .38s var(--ease);
+}
+/* Subtle asymmetric editorial elevation across the three logos on desktop */
+@media (min-width: 820px) {
+  .society-orbit-item--soba { margin-top: 1.15rem; }
+  .society-orbit-item--fss { margin-top: -.85rem; }
+  .society-orbit-item--bpmss { margin-top: .75rem; }
+}
+/* Focus-dimming: when hovering/focusing one society, siblings step softly back */
+.society-orbit-grid:has(.society-orbit-link:is(:hover, :focus-visible)) .society-orbit-item:not(:has(.society-orbit-link:is(:hover, :focus-visible))) {
+  opacity: .58;
+}
+
+.society-orbit-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  padding: clamp(.75rem, 1.6vw, 1.25rem) .5rem;
+  border-radius: 14px;
+  outline-offset: 6px;
+}
+.society-orbit-float {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: clamp(94px, 12.5svh, 128px);
+}
+/* Asynchronous organic float (paused on reduced-motion or effects paused) */
+@media (prefers-reduced-motion: no-preference) {
+  .society-orbit-stage[data-paused="false"] .society-orbit-item--soba .society-orbit-float {
+    animation: society-drift-a 6.8s ease-in-out infinite;
+  }
+  .society-orbit-stage[data-paused="false"] .society-orbit-item--fss .society-orbit-float {
+    animation: society-drift-b 7.6s ease-in-out infinite;
+  }
+  .society-orbit-stage[data-paused="false"] .society-orbit-item--bpmss .society-orbit-float {
+    animation: society-drift-c 6.3s ease-in-out infinite;
+  }
+}
+@keyframes society-drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+@keyframes society-drift-b {
+  0%, 100% { transform: translate3d(0, -4px, 0); }
+  50% { transform: translate3d(0, 6px, 0); }
+}
+@keyframes society-drift-c {
+  0%, 100% { transform: translate3d(0, 3px, 0); }
+  50% { transform: translate3d(0, -7px, 0); }
+}
+
+.society-orbit-aura {
+  position: absolute;
+  inset: -24% -12%;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 68% 64% at 50% 50%, rgb(var(--radiance) / .22), transparent 72%);
+  opacity: .38;
+  transform: scale(.92);
+  transition: opacity .42s var(--ease), transform .48s var(--ease);
+}
+.society-orbit-link:is(:hover, :focus-visible) .society-orbit-aura {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+/* Optically balanced floating logo emblems across SOBA, FSS and BPMSS.
+   Zero white boxes, zero generic cards — pure authentic marks floating in open space
+   with soft golden backlight in both Dark and Light themes. */
+.society-orbit-emblem {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .42s var(--ease), filter .38s var(--ease);
+}
+.society-orbit-link:is(:hover, :focus-visible) .society-orbit-emblem {
+  transform: translate3d(0, -5px, 0) scale(1.05);
+  filter: drop-shadow(0 12px 26px rgb(var(--radiance) / .24));
+}
+.society-orbit-link:active .society-orbit-emblem {
+  transform: scale(.97);
+  transition-duration: .14s;
+}
+.society-orbit-emblem img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* SOBA: rounded midnight-navy emblem in Light; pure transparent white emblem in Dark */
+.society-orbit-emblem--soba {
+  width: clamp(192px, 19.5vw, 248px);
+  aspect-ratio: 2.35 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #060834;
+  box-shadow: 0 14px 34px -18px rgb(0 0 0 / .45);
+}
+.society-orbit-emblem--soba img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.05);
+}
+.dark .society-orbit-emblem--soba {
+  width: clamp(192px, 19.5vw, 250px);
+  aspect-ratio: auto;
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+}
+.dark .society-orbit-emblem--soba img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transform: none;
+  filter: drop-shadow(0 8px 24px rgb(var(--radiance) / .14));
+}
+
+/* FSS: pure borderless transparent deep-teal emblem on Light; pure luminous pearl emblem on Dark */
+.society-orbit-emblem--fss {
+  width: clamp(206px, 21.5vw, 276px);
+}
+.society-orbit-emblem--fss img {
+  width: 100%;
+}
+.dark .society-orbit-emblem--fss img {
+  filter: drop-shadow(0 8px 24px rgb(var(--radiance) / .14));
+}
+
+/* BPMSS: pure borderless transparent vermilion/gold/navy emblem on Light; vermilion/gold/ivory on Dark */
+.society-orbit-emblem--bpmss {
+  width: clamp(214px, 22.5vw, 290px);
+}
+.society-orbit-emblem--bpmss img {
+  width: 100%;
+}
+.dark .society-orbit-emblem--bpmss img {
+  filter: drop-shadow(0 8px 24px rgb(var(--radiance) / .14));
+}
+
+.society-orbit-meta {
+  margin-top: clamp(.85rem, 1.8svh, 1.25rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .22rem;
+}
+.society-orbit-code {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  font: 600 .86rem / 1.2 Outfit, system-ui, sans-serif;
+  letter-spacing: .12em;
+  color: rgb(var(--gold-text));
+}
+.society-orbit-code svg {
+  transition: transform .26s var(--ease);
+}
+.society-orbit-link:is(:hover, :focus-visible) .society-orbit-code svg {
+  transform: translate(2px, -2px);
+}
+.society-orbit-name {
+  font: 400 clamp(1.08rem, 1.35vw, 1.28rem) / 1.22 var(--display);
+  color: rgb(var(--ink));
+  transition: color .24s var(--ease);
+}
+.society-orbit-link:is(:hover, :focus-visible) .society-orbit-name {
+  color: rgb(var(--gold-text));
+}
+.society-orbit-dept {
+  font-size: .84rem;
+  color: rgb(var(--muted));
+}
+
+@media (max-width: 819px) {
+  .society-orbit-stage {
+    margin-top: 1.5rem;
+    padding: .75rem 0 .25rem;
+  }
+  .society-orbit-grid {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+  .society-orbit-link {
+    padding: .85rem .5rem;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+  }
+  .society-orbit-float {
+    min-height: 72px;
+  }
+  .society-orbit-emblem--soba { width: min(68vw, 220px); }
+  .society-orbit-emblem--fss,
+  .dark .society-orbit-emblem--fss { width: min(74vw, 240px); }
+  .society-orbit-emblem--bpmss,
+  .dark .society-orbit-emblem--bpmss { width: min(76vw, 248px); }
+}
+
+/* ── 6. Quieter Obsidian/Ivory Atmospheric Depth ────────────────────────── */
 .atmosphere {
   contain: strict;
   background:
-    radial-gradient(ellipse 66% 56% at 94% -8%, rgb(var(--radiance) / .095), transparent 72%),
-    radial-gradient(ellipse 48% 64% at -10% 92%, rgb(var(--radiance) / .07), transparent 74%),
+    radial-gradient(ellipse 66% 56% at 94% -8%, rgb(var(--radiance) / .09), transparent 72%),
+    radial-gradient(ellipse 48% 64% at -10% 92%, rgb(var(--radiance) / .068), transparent 74%),
     linear-gradient(128deg, transparent 28%, rgb(var(--radiance) / .02) 56%, transparent 82%);
 }
 .dark .atmosphere {
   background:
-    radial-gradient(ellipse 64% 54% at 92% -10%, rgb(var(--radiance) / .085), transparent 70%),
-    radial-gradient(ellipse 46% 62% at -10% 90%, rgb(var(--radiance) / .058), transparent 72%),
+    radial-gradient(ellipse 64% 54% at 92% -10%, rgb(var(--radiance) / .082), transparent 70%),
+    radial-gradient(ellipse 46% 62% at -10% 90%, rgb(var(--radiance) / .055), transparent 72%),
     linear-gradient(132deg, rgb(7 7 6), rgb(10 9 8) 54%, rgb(7 7 6));
 }
 .atmosphere > div {
   background:
-    radial-gradient(ellipse 36% 28% at 55% 42%, rgb(var(--radiance) / .098), rgb(var(--radiance) / .038) 48%, transparent 76%),
-    radial-gradient(ellipse 28% 24% at 54% 40%, rgb(252 232 178 / .034), transparent 64%);
+    radial-gradient(ellipse 36% 28% at 55% 42%, rgb(var(--radiance) / .095), rgb(var(--radiance) / .036) 48%, transparent 76%),
+    radial-gradient(ellipse 28% 24% at 54% 40%, rgb(252 232 178 / .032), transparent 64%);
 }
 .atmosphere-counter {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 32% 32% at 34% 64%, rgb(var(--radiance) / .048), transparent 74%);
+    radial-gradient(ellipse 32% 32% at 34% 64%, rgb(var(--radiance) / .046), transparent 74%);
 }
 .atmosphere::after {
-  opacity: .028;
+  opacity: .026;
 }
 :root:not(.dark) .atmosphere::after {
-  opacity: .024;
+  opacity: .022;
 }
 
-/* ── 2. Generous Editorial Spacing & Reading Rhythm Across All Routes ─── */
-/* Homepage vertical breathing room (120–160px desktop, 76–96px mobile) */
+/* ── 7. Site-Wide Balanced Spacing & Cinematic Section Continuity ───────── */
 .union-lead {
-  padding-block: clamp(4.75rem, 9vw, 9.25rem) clamp(5rem, 9.5vw, 9.75rem);
+  padding-block: clamp(3.5rem, 6.2vw, 6rem) clamp(3.75rem, 6.5vw, 6.25rem);
 }
 .union-lead .frame {
-  gap: clamp(2rem, 6vw, 6rem);
+  gap: clamp(1.75rem, 5vw, 5rem);
 }
 #anniversary > .frame > div {
-  padding-block: clamp(5rem, 9.5vw, 9.5rem);
-  gap: clamp(3rem, 6vw, 5.5rem);
+  padding-block: clamp(3.75rem, 6.5vw, 6.25rem);
+  gap: clamp(2.5rem, 5vw, 4.75rem);
 }
 main > section:not(.window):not(.life):not(.page-title):not(#anniversary):not(.union-lead):not(#committee):not(.union-role) {
   padding-block: var(--space-section);
 }
-/* Keep the first content section immediately below a PageHeader connected without double padding */
 main > header.page-title + section {
   padding-top: 0;
   padding-bottom: var(--space-section);
 }
-/* Prevent doubled hairline borders between stacked sections */
 main > section.border-y + section.border-y,
 main > section.life + section.border-y {
   border-top-width: 0;
 }
 #quick-links {
-  padding-bottom: clamp(5.5rem, 10vw, 10.5rem);
+  padding-bottom: clamp(3.5rem, 6vw, 5.75rem);
 }
 
-/* Inner page header breathing room (preserving compact .society-intro for 1366x768 EXCO fit) */
-.page-title:not(.society-intro) {
-  padding: clamp(8.75rem, 13.5vw, 14.5rem) 0 clamp(3.5rem, 6.5vw, 6.25rem);
+/* Balanced inner page header spacing so real content enters within the first viewport */
+.page-title:not(.society-intro):not(.societies-hero) {
+  padding: clamp(6rem, 8.8vw, 8.25rem) 0 clamp(2rem, 3.8vw, 3.25rem);
 }
 .page-intro .type-lead {
   max-width: 58ch;
-  margin-top: 1.5rem;
-  line-height: 1.68;
+  margin-top: 1.15rem;
+  line-height: 1.65;
 }
 main .type-lead {
-  line-height: 1.68;
+  line-height: 1.65;
 }
 .prose {
   max-width: 62ch;
-  line-height: 1.82;
+  line-height: 1.8;
 }
 .prose p + p {
-  margin-top: 1.35em;
+  margin-top: 1.3em;
 }
 .story {
-  padding-block: clamp(8.5rem, 12vw, 13rem) var(--space-section);
+  padding-block: clamp(6rem, 8.5vw, 8.25rem) var(--space-section);
 }
 .story-row,
-.event-row {
-  padding-block: clamp(2.1rem, 3.6vw, 3.1rem);
-}
+.event-row,
 .event-row:first-child {
-  padding-block: clamp(2.1rem, 3.6vw, 3.1rem);
+  padding-block: clamp(1.75rem, 2.8vw, 2.5rem);
 }
 .society-spread {
-  padding-block: clamp(3.75rem, 7vw, 6.75rem);
+  padding-block: clamp(2.5rem, 4.5vw, 4.25rem);
 }
 .union-role {
   padding-block: var(--space-section);
 }
 .role-grid {
-  margin-top: clamp(2.75rem, 5vw, 4.5rem);
+  margin-top: clamp(2.25rem, 4vw, 3.5rem);
 }
 .role-grid p {
-  margin: .9rem 0 2.5rem;
+  margin: .85rem 0 2rem;
   max-width: 58ch;
 }
 .contact-block {
-  padding-block: clamp(2.5rem, 5vw, 4.75rem);
+  padding-block: clamp(2rem, 3.8vw, 3.25rem);
 }
 main [aria-label="Filters"] {
-  margin-bottom: clamp(2.5rem, 5vw, 4.25rem);
+  margin-bottom: clamp(1.75rem, 3.2vw, 2.75rem);
 }
 .gallery-spread {
-  gap: clamp(3rem, 6vw, 6.5rem);
+  gap: clamp(2.5rem, 5vw, 5.25rem);
 }
-/* Give society list articles generous breathing room */
 main article[id].border-t {
-  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
 }
 
-/* ── 3. Cinematic 16:9 Video & Media Previews (.media-showcase) ───────── */
+/* Cinematic scroll-linked section continuity (native compositor view-timelines, zero scroll-hijacking) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Subtle golden ambient seam traveling from Anniversary into Life & across major transitions */
+    #anniversary:not(:focus-within) {
+      animation: v42-open-spread ease-out backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 38%;
+    }
+    @keyframes v42-open-spread {
+      from { clip-path: inset(0 var(--gutter) round 6px); }
+      to { clip-path: inset(0 round 0); }
+    }
+    /* Editorial photographic reveal with subtle scale settle */
+    .media-frame img {
+      animation: v42-photo-settle linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    @keyframes v42-photo-settle {
+      from { transform: scale(1.06); }
+      to { transform: scale(1); }
+    }
+    /* Subtle horizon elevation connecting Student Portal into the dark University entrance & liquid gold footer */
+    #quick-links {
+      animation: v42-portal-drift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes v42-portal-drift {
+      from { opacity: 1; transform: translate3d(0, 0, 0); }
+      to { opacity: .68; transform: translate3d(0, -14px, 0); }
+    }
+  }
+}
+
+/* ── 8. Cinematic 16:9 Video & Media Previews (.media-showcase) ─────────── */
 .recordings.media-showcase {
-  padding-block: clamp(3.5rem, 6.5vw, 6.25rem);
+  padding-block: clamp(2.75rem, 5vw, 4.5rem);
 }
 .recordings.media-showcase > h2 {
-  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  margin-bottom: clamp(1.5rem, 2.6vw, 2.15rem);
 }
 .recordings.media-showcase.mt-14 {
-  margin-top: clamp(3.5rem, 6vw, 5.5rem);
-  padding-block: clamp(2.5rem, 4.5vw, 3.75rem) 0;
+  margin-top: clamp(2.75rem, 4.5vw, 4rem);
+  padding-block: clamp(2rem, 3.8vw, 3rem) 0;
   border-top: 1px solid var(--line);
 }
 .media-groups {
   display: grid;
-  gap: clamp(2.75rem, 5vw, 4.5rem);
+  gap: clamp(2.25rem, 4vw, 3.5rem);
 }
 .media-group-title {
-  font: 400 clamp(1.5rem, 2.2vw, 2.15rem) / 1.18 var(--display);
+  font: 400 clamp(1.45rem, 2.1vw, 2.05rem) / 1.18 var(--display);
   letter-spacing: -.03em;
   color: rgb(var(--ink));
-  margin-bottom: clamp(1.35rem, 2.5vw, 2rem);
+  margin-bottom: clamp(1.15rem, 2.2vw, 1.75rem);
 }
 .media-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 19.5rem), 1fr));
-  gap: clamp(1.85rem, 3.2vw, 2.85rem) clamp(1.5rem, 2.8vw, 2.4rem);
+  gap: clamp(1.65rem, 2.8vw, 2.45rem) clamp(1.4rem, 2.4vw, 2.15rem);
 }
 .media-grid--single {
   grid-template-columns: minmax(0, 34rem);
 }
-/* Override legacy table-row .recordings a styling from refinement.css */
 .recordings.media-showcase a.media-card {
   display: flex;
   flex-direction: column;
@@ -239,7 +1077,7 @@ main article[id].border-t {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  padding-left: 2px; /* optical center for play triangle */
+  padding-left: 2px;
   background: rgb(11 10 8 / .74);
   color: #f7e4b4;
   border: 1px solid rgb(247 228 180 / .38);
@@ -273,10 +1111,10 @@ main article[id].border-t {
   display: flex;
   flex-direction: column;
   gap: .3rem;
-  margin-top: .95rem;
+  margin-top: .85rem;
 }
 .media-title {
-  font: 400 clamp(1.08rem, 1.35vw, 1.28rem) / 1.32 var(--display);
+  font: 400 clamp(1.08rem, 1.35vw, 1.26rem) / 1.32 var(--display);
   color: rgb(var(--ink));
   transition: color .24s var(--ease);
 }
@@ -302,73 +1140,7 @@ main article[id].border-t {
   border-radius: 6px;
 }
 
-/* ── 4. Masthead Scroll Progress Thread & Light-Mode Hero Scrims ──────── */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    .masthead > nav::after {
-      content: '';
-      position: absolute;
-      inset: auto 0 0;
-      height: 1.5px;
-      pointer-events: none;
-      background: linear-gradient(90deg, rgb(var(--gold-text) / .3), rgb(var(--gold-text) / .88));
-      transform-origin: left;
-      animation: mast-progress linear both;
-      animation-timeline: scroll(root);
-      opacity: .8;
-    }
-    @keyframes mast-progress {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
-    }
-  }
-}
-
-:root:not(.dark) .masthead.over-window::after {
-  background: linear-gradient(rgb(252 248 238 / .72), rgb(252 248 238 / .48) 46%, transparent 100%);
-  backdrop-filter: blur(4px);
-}
-.morning::before {
-  background:
-    var(--sky),
-    radial-gradient(ellipse 56% 42% at 50% 46%, #fcfaeeda 4%, #f6f5e5bd 42%, transparent 93%),
-    linear-gradient(0deg, rgb(12 18 14 / .84) 0%, rgb(12 18 14 / .52) 11%, transparent 25%);
-}
-[data-season=christmas] .morning::before {
-  background:
-    var(--sky),
-    radial-gradient(ellipse 58% 40% at 50% 47%, #fffef2e0, #fffdf2ac 47%, transparent 89%),
-    linear-gradient(0deg, rgb(10 16 13 / .86) 0%, rgb(10 16 13 / .54) 12%, transparent 26%);
-}
-@media (max-width: 1023px) {
-  .morning::before,
-  [data-season=christmas] .morning::before {
-    background:
-      var(--sky),
-      radial-gradient(ellipse 90% 32% at 50% 47%, #fffdf5e8 6%, #fffdf5ad 49%, transparent 96%),
-      linear-gradient(0deg, rgb(10 16 13 / .88) 0%, rgb(10 16 13 / .52) 12%, transparent 25%);
-  }
-}
-
-/* ── 5. Full-Height Mobile Navigation Sheet ───────────────────────────── */
-.mobile-sheet {
-  min-height: calc(100dvh - 74px);
-  border-top: 1px solid var(--line);
-  background: rgb(var(--bg) / .97);
-  backdrop-filter: blur(18px);
-}
-.mobile-sheet > div {
-  padding-block: 1.75rem 2.75rem;
-  gap: .35rem;
-}
-.mobile-sheet details {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  margin-block: .65rem;
-  padding-block: .35rem;
-}
-
-/* ── 6. Direction-Aware Tactile Button Micro-Interactions ─────────────── */
+/* ── 9. Direction-Aware Tactile Button Micro-Interactions ───────────────── */
 .action-primary,
 .action-secondary {
   position: relative;
@@ -404,27 +1176,7 @@ main article[id].border-t {
   }
 }
 
-/* ── 7. Contribution Notice Breathing Room & Laptop Fit ───────────────── */
-.development {
-  padding: clamp(.75rem, 1.4vw, 1.1rem);
-}
-.development-copy p {
-  line-height: 1.68;
-  margin-bottom: 1.75rem;
-}
-@media (min-width: 721px) and (max-height: 920px) {
-  .development {
-    width: min(54rem, calc(100vw - 2rem));
-  }
-  .development img {
-    max-height: calc(100dvh - 4.5rem);
-  }
-  .development-copy {
-    padding: 2rem clamp(1.75rem, 3.2vw, 3rem) 1.5rem;
-  }
-}
-
-/* ── 8. Editorial Image Neutral 1px Outlines & Tabular Numerals ───────── */
+/* ── 10. Editorial Image Outlines & Tabular Numerals ────────────────────── */
 .event-date,
 .programme-fact,
 .countdown-digit,
@@ -444,14 +1196,12 @@ main article[id].border-t {
 .dark .story .zoom img {
   outline-color: oklch(1 0 0 / .1);
 }
-
 .org-mark--crest {
   box-shadow: inset 0 0 0 1px rgb(var(--gold-text) / .22);
 }
 .org-mark--plate {
   box-shadow: inset 0 0 0 1px oklch(0 0 0 / .08);
 }
-
 .viewer::backdrop {
   background: rgb(7 7 6 / .94);
   backdrop-filter: blur(8px);
@@ -461,23 +1211,23 @@ main article[id].border-t {
   box-shadow: 0 24px 72px rgb(0 0 0 / .65);
 }
 
-/* ── 9. Spacious Closing Footer & Signature Liquid-Gold BFSU Wordmark ─── */
+/* ── 11. Closing Footer & Signature Liquid-Gold BFSU Wordmark ───────────── */
 .colophon {
   background: linear-gradient(180deg, #100f0c 0%, #090806 62%, #050504 100%);
-  padding-block: clamp(4.5rem, 8vw, 8.5rem) clamp(2.5rem, 4vw, 3.5rem);
+  padding-block: clamp(3.75rem, 6.5vw, 6.75rem) clamp(2.25rem, 3.5vw, 3rem);
 }
 .colophon.home-end {
   padding-top: 0;
   background: linear-gradient(180deg, #090806 0%, #0d0c0a 36%, #070705 74%, #040403 100%);
 }
 .home-end .footer-title {
-  padding-top: clamp(2.75rem, 5vw, 4.5rem);
+  padding-top: clamp(2.25rem, 4vw, 3.75rem);
 }
 .footer-links {
-  padding-block: clamp(3.5rem, 6vw, 5.25rem);
+  padding-block: clamp(2.75rem, 5vw, 4.25rem);
 }
 .gateway {
-  height: clamp(320px, 38vw, 620px);
+  height: clamp(300px, 36vw, 560px);
 }
 .gateway-caption {
   position: absolute;
@@ -488,7 +1238,7 @@ main article[id].border-t {
   pointer-events: none;
 }
 .gateway-caption span {
-  font: 400 clamp(.85rem, 1vw, .98rem)/1.4 Outfit, system-ui, sans-serif;
+  font: 400 clamp(.85rem, 1vw, .98rem) / 1.4 Outfit, system-ui, sans-serif;
   letter-spacing: .04em;
   color: rgb(249 243 228 / .72);
   text-shadow: 0 1px 10px rgb(0 0 0 / .85);
@@ -503,19 +1253,18 @@ main article[id].border-t {
   );
 }
 @media (max-width: 650px) {
-  .home-end .gateway { height: clamp(230px, 68vw, 370px); }
+  .home-end .gateway { height: clamp(220px, 64vw, 350px); }
   .gateway-caption { justify-content: flex-start; bottom: .9rem; }
 }
 
 .colophon-wordmark-band {
   position: relative;
   width: min(calc(100% - 2 * var(--gutter)), 1480px);
-  margin: clamp(1.75rem, 4vw, 3.5rem) auto clamp(1.25rem, 2.5vw, 2.25rem);
-  padding-block: clamp(.5rem, 1.5vw, 1.25rem);
+  margin: clamp(1.5rem, 3.5vw, 3rem) auto clamp(1rem, 2.2vw, 2rem);
+  padding-block: clamp(.5rem, 1.4vw, 1.1rem);
 }
-
 .colophon .imprint {
-  padding-top: clamp(2rem, 3.5vw, 2.75rem);
+  padding-top: clamp(1.75rem, 3vw, 2.4rem);
 }
 .colophon .imprint::before {
   animation: none !important;
@@ -535,7 +1284,6 @@ main article[id].border-t {
   user-select: none;
   contain: layout style;
 }
-
 .gold-wordmark-halo {
   position: absolute;
   inset: -12% -4%;
@@ -545,7 +1293,6 @@ main article[id].border-t {
     radial-gradient(ellipse 68% 58% at 50% 56%, rgb(212 172 86 / .11), transparent 72%),
     radial-gradient(ellipse 40% 44% at 50% 50%, rgb(245 218 148 / .05), transparent 68%);
 }
-
 .gold-wordmark-fallback {
   position: relative;
   z-index: 1;
@@ -566,7 +1313,6 @@ main article[id].border-t {
   filter: drop-shadow(0 10px 28px rgb(0 0 0 / .72));
   transition: opacity .45s var(--ease);
 }
-
 .gold-wordmark-canvas {
   position: absolute;
   inset: 0;
@@ -577,7 +1323,6 @@ main article[id].border-t {
   opacity: 0;
   transition: opacity .5s var(--ease);
 }
-
 .gold-wordmark-stage.is-ready .gold-wordmark-canvas {
   opacity: 1;
 }
@@ -585,7 +1330,6 @@ main article[id].border-t {
   opacity: 0;
   pointer-events: none;
 }
-
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .colophon-wordmark-band {
@@ -605,7 +1349,6 @@ main article[id].border-t {
     }
   }
 }
-
 @media (forced-colors: active) {
   .gold-wordmark-canvas { display: none; }
   .gold-wordmark-fallback {

@@ -118,17 +118,21 @@ export function LifeSection() {
         <section id="life" className="life" aria-labelledby="life-title">
             <div className="life-stage">
                 <div className="frame life-heading">
-                    <h2 id="life-title"><em>Life</em> at BFSU</h2>
+                    <h2 id="life-title">
+                        <span className="life-title-top"><em>Life</em> at the</span>
+                        <span className="life-title-bottom">Faculty of Business</span>
+                    </h2>
                     <Link to="/gallery" className="life-link">Full gallery</Link>
                 </div>
-                <PhotoViewer images={photos} title="Life at BFSU" details={details}>
+                <PhotoViewer images={photos} title="Life at the Faculty of Business" details={details}>
                     {open => <div ref={railRef} className="life-window" role="region" aria-label={photos.length ? 'Photographic collection' : 'Planned photographs'} tabIndex={0}>
                         <div className="life-track">
                             {lifeFrames.map(({ box: [x, y, w, h], label, photo, tone }, i) => {
                                 const Tag = photo ? 'button' : 'div';
-                                const depthClass = i % 4 === 1 ? ' life-depth-a' : i % 4 === 3 ? ' life-depth-b' : '';
+                                const depthClass = i % 3 === 1 ? ' life-depth-a' : i % 3 === 2 ? ' life-depth-b' : ' life-depth-c';
+                                const drift = w < 20 ? '4.4%' : i % 3 === 2 ? '-3.4%' : '2.1%';
                                 return <Tag className={`life-print ${tone}${depthClass}`} key={label}
-                                    style={{ '--x': x, '--y': y, '--w': w, '--h': h, '--drift': w < 20 ? '4.2%' : '-2.8%' }}
+                                    style={{ '--x': x, '--y': y, '--w': w, '--h': h, '--drift': drift }}
                                     {...(photo ? { type: 'button', 'aria-haspopup': 'dialog', onFocus: focusPrint,
                                         onClick: () => open(photos.indexOf(photo)) } : {})}>
                                     <span className="life-paper">
@@ -143,7 +147,6 @@ export function LifeSection() {
                         </div>
                     </div>}
                 </PhotoViewer>
-                <div className="frame life-index" aria-hidden="true">01<span />{number(lifeFrames.length - 1)}</div>
             </div>
         </section>
     );

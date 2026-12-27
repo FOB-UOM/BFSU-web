@@ -74,7 +74,7 @@ export const AcademicsPage = () => {
                                     ['Focus areas', (d) => d.specialization.focusAreas.join('; ')],
                                     ['Minors', (d) => (d.minors.length ? d.minors.map((m) => `${m.name} (${m.code})`).join('; ') : 'None listed')],
                                     ['Postgraduate', (d) => d.postgraduate.map((x) => x.name).join('; ')],
-                                    ['Student society', (d) => <Link className="link-underline text-bfsu-gold-text" to={'/societies/' + d.society}>{d.society.toUpperCase()}</Link>],
+                                    ['Departmental society', (d) => <Link className="link-underline text-bfsu-gold-text" to={'/societies/' + d.society}>{d.society.toUpperCase()}</Link>],
                                 ].map(([label, fn]) => (
                                     <tr key={label} className="border-b border-bfsu-line">
                                         <th scope="row" className="py-4 pr-4 text-xs font-semibold text-bfsu-ink">{label}</th>

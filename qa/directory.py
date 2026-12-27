@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright, expect
 base = os.environ.get('BFSU_REVIEW', 'http://127.0.0.1:5438')
 assert urlparse(base).hostname in ('localhost', '127.0.0.1')
 shots = os.getenv('BFSU_PRIVATE_SHOTS')
-teams = {'bfsu': 11, 'soba': 12, 'fss': 14, 'bpmss': 8}
+teams = {'soba': 12, 'fss': 14, 'bpmss': 8}
 sizes = [(1366, 768), (1536, 864), (1920, 1080), (820, 1180), (390, 844), (320, 640)]
 
 
@@ -77,9 +77,11 @@ with sync_playwright() as pw:
             expect(page).to_have_url(base + '/societies/' + org)
             page.locator('.society-intro .org-mark').click()
             expect(page).to_have_url(base + '/societies/' + org + '#leadership')
-            page.get_by_role('link', name='All societies', exact=True).first.click()
+            page.get_by_role('link', name='All departmental societies', exact=True).first.click()
             expect(page).to_have_url(base + '/societies#' + org)
             expect(page.locator('#' + org)).to_be_in_viewport()
+        visit('/societies/bfsu')
+        expect(page).to_have_url(base + '/about#committee')
         for path in ['/', '/academics/ds', '/academics/im', '/academics/mot',
                      '/academics', '/events', '/news', '/contact']:
             visit(path)
@@ -87,7 +89,7 @@ with sync_playwright() as pw:
             href = link.get_attribute('href')
             link.click()
             expect(page).to_have_url(base + href)
-            expect(page.locator('.leaders')).to_be_visible()
+            expect(page.locator('.leaders, #committee').first).to_be_visible()
         page.close()
     # Observe computed values after easing settles, independent of React state.
     page = browser.new_page(viewport={'width': 1366, 'height': 768})

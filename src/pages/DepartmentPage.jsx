@@ -206,7 +206,7 @@ export const DepartmentPage = () => {
 
                             {society && (
                                 <div className="department-note">
-                                    <p className="text-[0.7rem] font-semibold text-bfsu-gold-text">Student society</p>
+                                    <p className="text-[0.7rem] font-semibold text-bfsu-gold-text">Departmental society</p>
                                     <Link to={`/societies/${society.id}`} className="society-entry group mt-3 flex items-center gap-4">
                                         <OrgMark name={society.name} short={society.shortName} logo={society.logo} />
                                         <span className="min-w-0">
