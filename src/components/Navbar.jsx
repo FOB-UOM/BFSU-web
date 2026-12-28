@@ -4,6 +4,7 @@ import React, { useLayoutEffect, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, Check, Menu, X, CloudRain, Snowflake, Wind, Play, Pause } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
+import { SiteSearch } from './SiteSearch';
 import { navLinks, moreLinks, contactLink } from '../data/linksData';
 import { siteConfig } from '../data/siteConfig';
 
@@ -18,7 +19,7 @@ export const Navbar = () => {
     const action = (paused ? 'Resume' : 'Pause') + (winter ? ' snow' : season === 'rain' ? ' rain' : ' seasonal') + ' effects';
     const [moreOpen, setMoreOpen] = useState(false);
     const moreRef = useRef(null);
-    const { pathname } = useLocation();
+    const { pathname, key } = useLocation();
     const wrapRef = useRef(null);
     const buttonRef = useRef(null);
 
@@ -180,6 +181,7 @@ export const Navbar = () => {
                     </div>
 
                     <div className="utilities">
+                        <SiteSearch key={key} onOpen={() => { setIsOpen(false); setMoreOpen(false); }} />
                         <button className="effects-toggle utility liquid" {...glassEvents} type="button" aria-label={action} title={action} onClick={toggleEffects}>
                             <Icon size={19} aria-hidden="true" />
                             {paused ? <Play size={10} /> : <Pause size={10} />}
